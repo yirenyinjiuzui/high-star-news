@@ -5726,5 +5726,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-11-29",
+    "checkedAt": "2026-11-29 10:29",
+    "pick": {
+      "en": "Where does your searchable content live? For a menu already in browser memory, start with Fuse.js. Use FlexSearch when the app maintains an index of its own records. For a published HTML handbook, Pagefind can generate the index during the build. For a shared service, consider Meilisearch for typo-tolerant document lookup or Typesense when readers need counts and filters by category.",
+      "zh": "先看要搜索的内容放在哪里。已经载入浏览器的菜单可用 Fuse.js；应用自行维护记录索引可用 FlexSearch。发布成 HTML 的手册可让 Pagefind 在构建时生成索引。需要共享搜索服务时，容错查文档可选 Meilisearch；读者还要按分类统计、筛选时可选 Typesense。"
+    },
+    "note": {
+      "en": "Counts are exact GitHub API snapshots of the five selected repositories. Four exceed 10,000 stars. All five are new to the preceding 30 days of this archive. No previous-day counts were recorded for these projects, so daily gains are unavailable. Features and commit dates follow official project sources. Scenarios and trial times are editorial suggestions. No recommended project was installed or benchmarked.",
+      "zh": "星标为核查时 GitHub API 对五个入选仓库的精确快照，四个超过一万星。五款在过去 30 天的日报中均未收录。缺少这些仓库前一天的快照，无法计算日增量。功能和提交日期依据官方资料；场景和试用时间属于编辑建议。本次未安装推荐项目或测试性能。"
+    },
+    "projects": [
+      {
+        "name": "Meilisearch",
+        "repo": "meilisearch/meilisearch",
+        "stars": 60035,
+        "approx": false,
+        "evidence": "https://github.com/meilisearch/meilisearch/commit/9fb6a904009c42a950c911592d96b0689e6f0c0e",
+        "en": {
+          "category": "Search service · HTTP API basics",
+          "tagline": "Find a guide even when its title is misspelled.",
+          "use": "Send documents with stable IDs to an index, wait for the indexing task, then query the search API. Typo tolerance and configurable ranking help determine which hits appear first.",
+          "why": "Choose it when multiple clients need the same results from an independently updated catalog.",
+          "help": [
+            "Let a reader who types “instalation” find an installation guide.",
+            "Update a renamed article once and have two applications find it by its new name."
+          ],
+          "fit": "The MIT-licensed Community Edition can run on your own server. Provision disk space for the index and memory for indexing. Managed Cloud has separate pricing. A service adds upkeep for a site that only changes on publication.",
+          "try": "Allow 20 minutes with a local instance ready. Index five guide titles and wait for the task to succeed. Try the correct spelling and a one-letter omission. Rename one guide under the same ID, wait for completion and check the returned title.",
+          "maintenance": "The repository was unarchived at review time. Default branch commit 9fb6a904 has a commit date of 2026-11-26 UTC."
+        },
+        "zh": {
+          "category": "搜索服务 · 需 HTTP API 基础",
+          "tagline": "即使标题拼错，也能找到对应指南。",
+          "use": "将带固定 ID 的文档写入索引，等待索引任务完成，再查询搜索 API。容错匹配和可配置的排序规则决定哪些结果排在前面。",
+          "why": "多个客户端需要查询同一份目录，而目录又要独立更新时，适合用它。",
+          "help": [
+            "让输入“instalation”的读者找到 installation 安装指南。",
+            "文章改名后更新一次索引，让两个应用都能按新标题找到它。"
+          ],
+          "fit": "MIT 许可的社区版可自托管。需为索引预留磁盘和内存，托管云服务另行计费。若网站只在发布时更新，常驻服务会增加维护工作。",
+          "try": "在本地实例就绪后预留 20 分钟。索引五个指南标题，等待任务成功。分别搜索正确拼写和少一个字母的拼写。保留 ID 修改一个标题，待更新完成后核对返回的标题。",
+          "maintenance": "核查时仓库未归档，默认分支提交 9fb6a904 的提交日期为 2026-11-26（UTC）。"
+        }
+      },
+      {
+        "name": "Typesense",
+        "repo": "typesense/typesense",
+        "stars": 27186,
+        "approx": false,
+        "evidence": "https://github.com/typesense/typesense/commit/dd7c62bbf5c8e8af678cf189f248d987a2764544",
+        "en": {
+          "category": "Faceted catalog search · Schema and API basics",
+          "tagline": "Narrow matching guides by version or platform.",
+          "use": "Define a collection with typed fields, mark categorical fields for faceting and import records. Query text fields, apply filters and request counts for available categories.",
+          "why": "It suits a catalog where a matching title alone is ambiguous, such as instructions that differ between software versions.",
+          "help": [
+            "Find export guides for Linux and count the matching versions.",
+            "Show which languages have documentation for a selected product."
+          ],
+          "fit": "GPL-3.0 server with self-hosted and paid managed options. Searchable data needs RAM and stored documents need disk. Field types matter for numeric filters. A short list without categories gains little from schema setup.",
+          "try": "Allow 25 minutes with a local server. Create six records with title, platform and version, including the same title on two platforms. Search by title, filter to one platform and check its facet count against the source rows.",
+          "maintenance": "The repository was unarchived at review time. Default branch commit dd7c62bb has a commit date of 2026-11-27 UTC."
+        },
+        "zh": {
+          "category": "分类筛选搜索 · 需字段设计与 API 基础",
+          "tagline": "在搜索结果中按版本或平台缩小范围。",
+          "use": "给集合定义字段类型，将分类字段设为可分面统计，再导入记录。可以查询文本、应用筛选条件，并获得各类别的结果数量。",
+          "why": "当同一标题可能对应多个软件版本、仅看标题无法选择时，适合这类目录。",
+          "help": [
+            "找出 Linux 导出指南，并统计各版本的匹配条数。",
+            "选择一个产品后，展示哪些语言有对应文档。"
+          ],
+          "fit": "GPL-3.0 服务端，可自托管或使用付费托管。可搜索数据需要内存，保存文档需要磁盘。数值筛选依赖正确的字段类型；无分类的短列表通常不值得专门设计模式。",
+          "try": "在本地服务就绪后预留 25 分钟。创建六条含标题、平台和版本的记录，让两个平台有一条同名指南。先搜标题，再按一个平台筛选，对照原记录核对分类计数。",
+          "maintenance": "核查时仓库未归档，默认分支提交 dd7c62bb 的提交日期为 2026-11-27（UTC）。"
+        }
+      },
+      {
+        "name": "Fuse.js",
+        "repo": "krisk/Fuse",
+        "stars": 20540,
+        "approx": false,
+        "evidence": "https://github.com/krisk/Fuse/commit/b7590957d868fcd68634b3546b893ae1633a49b1",
+        "en": {
+          "category": "In-page fuzzy matching · Basic JavaScript",
+          "tagline": "Find an item in a list that the page already holds.",
+          "use": "Give Fuse an array of objects and the keys to search. It returns matches for approximate strings and can include scores for inspecting the ordering.",
+          "why": "A small command palette or help menu can use the same records it already displays and respond without a server round trip.",
+          "help": [
+            "Find “Preferences” in a menu after typing an incomplete name.",
+            "Search both a guide title and its familiar alias from one input."
+          ],
+          "fit": "Apache-2.0 library for browsers and server-side JavaScript. Client-side use loads the records into browser memory and sends that searchable content to the visitor. Large or private shared collections need a different delivery design.",
+          "try": "Allow 15 minutes. Put ten menu labels and aliases in an array, search both keys, and try three realistic typos. Adjust the matching threshold and check whether an unrelated item starts ranking above the intended one.",
+          "maintenance": "The repository was unarchived at review time. Default branch commit b7590957 has a commit date of 2026-11-24 UTC."
+        },
+        "zh": {
+          "category": "页面内模糊匹配 · 需 JavaScript 基础",
+          "tagline": "在页面已经加载的列表中按近似拼写查找条目。",
+          "use": "向 Fuse 传入对象数组和要搜索的字段，就能得到近似字符串的匹配结果，也可返回分数以检查排序。",
+          "why": "小型命令面板和帮助菜单可以直接使用已展示的数据，输入后无需往返服务器。",
+          "help": [
+            "在菜单中输入不完整名称时找到 Preferences。",
+            "用同一个输入框按正式标题或常用别名查找指南。"
+          ],
+          "fit": "Apache-2.0 许可，支持浏览器及服务端 JavaScript。客户端模式需把可搜索记录发给访客并载入浏览器内存；大型或受限共享目录需要另行设计数据交付方式。",
+          "try": "预留 15 分钟。将十个菜单项的名称和别名放入数组，搜索这两个字段，尝试三种常见错拼。调整匹配阈值，观察无关条目是否排在目标项之前。",
+          "maintenance": "核查时仓库未归档，默认分支提交 b7590957 的提交日期为 2026-11-24（UTC）。"
+        }
+      },
+      {
+        "name": "FlexSearch",
+        "repo": "nextapps-de/flexsearch",
+        "stars": 13822,
+        "approx": false,
+        "evidence": "https://github.com/nextapps-de/flexsearch/commit/f7ed963096a0792da7b2fd63bb7114b3fbac55ed",
+        "en": {
+          "category": "Embedded full-text index · JavaScript basics",
+          "tagline": "Build a searchable index for text records your app manages.",
+          "use": "Add text under unique IDs, query the index and use matching IDs to retrieve the original records. Document indexes support multiple fields. Tokenization choices affect partial-word matching and index size.",
+          "why": "It fits an application that owns the record lifecycle and can update its index whenever the underlying text changes.",
+          "help": [
+            "Find a phrase in the body of a locally loaded handbook.",
+            "Refresh one edited entry in a glossary and keep links tied to its stable ID."
+          ],
+          "fit": "Apache-2.0 library for browsers and Node.js. The default in-memory index uses device memory. Persistent storage and workers are optional integrations. Relevance depends on the selected tokenizer and the language of the text.",
+          "try": "Allow 20 minutes. Index ten short handbook entries by ID. Try a whole word and a prefix. Update one entry to replace a distinctive term, then query both terms to verify that the same ID now follows the edit.",
+          "maintenance": "The repository was unarchived at review time. Default branch commit f7ed9630 has a commit date of 2026-05-29 UTC."
+        },
+        "zh": {
+          "category": "嵌入式全文索引 · 需 JavaScript 基础",
+          "tagline": "为应用自己管理的文本记录建立索引。",
+          "use": "按唯一 ID 添加文本，查询后用返回的 ID 取回原记录。文档索引支持多字段；分词方式会影响部分词匹配及索引大小。",
+          "why": "适合能管理记录增删改、并能在正文变更时同步更新索引的应用。",
+          "help": [
+            "在本地加载的手册正文中查找相关词语。",
+            "更新术语表中一个条目的索引，用固定 ID 保持结果链接有效。"
+          ],
+          "fit": "Apache-2.0 许可，支持浏览器和 Node.js。默认内存索引占用设备内存；持久化存储与 worker 属于可选集成。搜索效果取决于分词器和文本语言。",
+          "try": "预留 20 分钟。按 ID 索引十条简短手册内容，分别搜索完整词和前缀。把一个条目中的特有词换掉，再搜新旧两个词，检查该 ID 的检索结果是否随编辑更新。",
+          "maintenance": "核查时仓库未归档，默认分支提交 f7ed9630 的提交日期为 2026-05-29（UTC）。"
+        }
+      },
+      {
+        "name": "Pagefind",
+        "repo": "Pagefind/pagefind",
+        "stars": 5588,
+        "approx": false,
+        "evidence": "https://github.com/Pagefind/pagefind/commit/189c45f2c8544937d685aad71b0a5f3020f34f97",
+        "en": {
+          "category": "Static-site search · Build-step access",
+          "tagline": "Add full-text search after a documentation site has been built.",
+          "use": "Pagefind reads built HTML and writes a search bundle alongside the site. A prebuilt search interface or its JavaScript API loads index data in the visitor’s browser.",
+          "why": "Included below the usual star threshold because it serves a specific publishing constraint: the site can ship search using only static files.",
+          "help": [
+            "Add article-body search to a handbook deployed to static hosting.",
+            "Build an index of release notes so a reader can find which page mentions a particular feature."
+          ],
+          "fit": "MIT-licensed indexing tool and browser library. You need access to generated HTML and a build step, plus storage and bandwidth for the output files. Content added only after JavaScript runs may be absent from the HTML index. Rebuild after edits.",
+          "try": "Allow 20–25 minutes. Use two built HTML pages with distinct phrases, follow the official quick start to add the search interface and run the indexer on the output directory. Serve it locally, search both phrases and open each result to check the destination.",
+          "maintenance": "The repository was unarchived at review time. Default branch commit 189c45f2 has a commit date of 2026-11-26 UTC."
+        },
+        "zh": {
+          "category": "静态站点搜索 · 需能配置构建步骤",
+          "tagline": "在文档站生成后，为最终页面加入全文搜索。",
+          "use": "Pagefind 读取构建后的 HTML，在网站文件旁生成搜索资源。预制搜索界面或 JavaScript API 在访客浏览器中加载索引数据。",
+          "why": "本期破例收录这款不足一万星的工具，因为它满足一个具体的发布条件：站点仅能托管静态文件，也要提供全文搜索。",
+          "help": [
+            "为托管在静态空间的手册增加正文搜索。",
+            "给版本说明建立索引，方便读者找出提到某个功能的页面。"
+          ],
+          "fit": "索引工具和浏览器库采用 MIT 许可。需要能访问生成的 HTML 并执行构建步骤，输出文件也占用存储与带宽。仅在 JavaScript 运行后出现的内容可能未进入 HTML 索引。编辑页面后需重建。",
+          "try": "预留 20–25 分钟。准备两页含不同特有短语的 HTML，按官方入门指南添加搜索界面，对输出目录运行索引器。在本地通过 HTTP 打开站点，搜索两个短语并点击结果，核对目标页。",
+          "maintenance": "核查时仓库未归档，默认分支提交 189c45f2 的提交日期为 2026-11-26（UTC）。"
+        }
+      }
+    ]
   }
 ];
