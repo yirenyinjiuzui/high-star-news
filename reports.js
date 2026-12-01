@@ -5905,5 +5905,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "checkedAt": "2026-12-01 18:18",
+    "pick": {
+      "en": "Choose by the problem you need to solve. For an SSH job that must survive a dropped connection, start with tmux on the remote host. For a repeatable pane layout with visible key hints, try Zellij. On a desktop, WezTerm includes splits while Alacritty pairs well with an existing multiplexer. If you just lose track of your Git branch, Starship can help in the terminal you already use.",
+      "zh": "按手头的问题选一个就够了。SSH 断线后还要回到正在运行的任务，可先在远程主机上试 tmux。想复用窗格布局、边用边看快捷键提示，可试 Zellij。桌面上，WezTerm 自带分屏，Alacritty 则适合配合已有的终端复用器。如果只是容易忘记当前 Git 分支，在现有终端里试 Starship 就行。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts were collected on December 1 between 18:17 and 18:18 Shanghai time. All five exceed 10,000 stars and are new to the archive. No previous-day snapshots are available for these repositories, so daily gains cannot be calculated. Features and maintenance were checked against official project material. Scenarios and exercises are editorial suggestions. No recommended software was installed or run.",
+      "zh": "Star 数为北京时间 12 月 1 日 18:17 至 18:18 读取的 GitHub API 精确快照。五个项目均超过一万 star，且均为本日报首次推荐。这些仓库缺少前一天的快照，无法计算日增量。功能与维护情况依据官方项目资料核查，使用场景和练习为编辑建议。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "tmux",
+        "repo": "tmux/tmux",
+        "stars": 50721,
+        "approx": false,
+        "evidence": "https://github.com/tmux/tmux/commit/d9c6b615d6e739bc34ee39d0fe22d091a198a261",
+        "en": {
+          "category": "Persistent sessions · basic shell skills",
+          "tagline": "Reconnect to the same running terminal work after an SSH connection drops.",
+          "use": "A tmux server owns named sessions. Each session has windows, and each window can split into panes with independent shells.",
+          "why": "Start here if losing your connection means losing sight of a long job. The session lives on the machine that runs tmux.",
+          "help": [
+            "Start a data import inside tmux on a remote host, detach and return later to inspect its progress.",
+            "Keep a test command in one pane and its application log in another while reproducing a failed test."
+          ],
+          "fit": "ISC-licensed and free to run on Linux, macOS and other supported Unix-like hosts. It needs a running host and shell. A host reboot ends live processes. Occasional single-command users may find the prefix keys unnecessary.",
+          "try": "In 15 minutes, run `tmux new -s practice`, print a recognizable message, then press Ctrl-b followed by d. Run `tmux attach -t practice` and find the message before exiting the shell.",
+          "maintenance": "The repository was active and unarchived. Its latest default-branch commit at review time was d9c6b615, dated 2026-12-01 UTC."
+        },
+        "zh": {
+          "category": "持久会话 · 需要基本命令行经验",
+          "tagline": "SSH 连接断开后，可以回到原先仍在运行的终端任务。",
+          "use": "tmux 服务进程管理命名会话。每个会话可开多个窗口，窗口还能分成多个各自运行 shell 的窗格。",
+          "why": "如果断线后很难找回长任务的输出，可以先试它。会话留在运行 tmux 的主机上。",
+          "help": [
+            "在远程主机的 tmux 中启动数据导入，分离会话，稍后重新连接查看进度。",
+            "复查失败的测试时，在一格运行测试命令，另一格查看应用日志。"
+          ],
+          "fit": "采用 ISC 许可证，可在 Linux、macOS 等受支持的类 Unix 主机上免费运行。主机和 shell 需要持续运行，主机重启会结束进程。偶尔只执行一条命令的人可能用不上前缀快捷键。",
+          "try": "花 15 分钟运行 `tmux new -s practice`，输出一条容易辨认的消息。按 Ctrl-b，松开后按 d，再运行 `tmux attach -t practice`，找回那条消息后退出 shell。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 d9c6b615 的日期为 2026-12-01（UTC）。"
+        }
+      },
+      {
+        "name": "Zellij",
+        "repo": "zellij-org/zellij",
+        "stars": 36384,
+        "approx": false,
+        "evidence": "https://github.com/zellij-org/zellij/commit/793aa6145de71ea46a4ce2b5344a065ae29cb1b0",
+        "en": {
+          "category": "Terminal layouts · beginner with a shell",
+          "tagline": "Keep the editor, tests and logs in a layout you can reuse tomorrow.",
+          "use": "Zellij groups panes into tabs, shows key hints in its default layout and reads pane arrangements from KDL layout files.",
+          "why": "On-screen hints make a first split easier to discover. A saved layout becomes worthwhile when you repeatedly assemble the same workspace.",
+          "help": [
+            "Give a workshop group the same three-pane arrangement so that everyone can find the test output.",
+            "Keep a documentation preview running in one pane while editing its source in a second."
+          ],
+          "fit": "Free MIT-licensed releases for Linux, macOS and Windows. A prebuilt binary avoids a Rust build. The bottom hints use a few rows on small screens, and mode shortcuts can overlap with editor bindings.",
+          "try": "In 20 minutes, open a practice session, use the visible hints to create two panes and a tab, then open a bundled layout and compare how much space each command gets.",
+          "maintenance": "The repository was active and unarchived. Its latest default-branch commit at review time was 793aa614, dated 2026-11-30 UTC."
+        },
+        "zh": {
+          "category": "终端布局 · 会用 shell 即可入门",
+          "tagline": "把编辑器、测试和日志放进下次还能复用的布局。",
+          "use": "Zellij 用标签页组织窗格，在默认布局显示按键提示，还能从 KDL 文件读取窗格布局。",
+          "why": "屏幕上的提示方便初次分屏。如果经常手动拼出同一套工作区，把布局保存下来就值得。",
+          "help": [
+            "为工作坊准备统一的三窗格布局，让参与者知道去哪里看测试结果。",
+            "在一个窗格运行文档预览，在另一格编辑源文件。"
+          ],
+          "fit": "提供 Linux、macOS 和 Windows 的免费 MIT 许可版本。使用预编译包可省去 Rust 编译过程。小屏幕上底部提示会占几行，模式快捷键也可能与编辑器冲突。",
+          "try": "花 20 分钟打开练习会话，按屏幕提示创建两个窗格和一个标签页，再打开一套内置布局，比较每个命令能分到多少显示空间。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 793aa614 的日期为 2026-11-30（UTC）。"
+        }
+      },
+      {
+        "name": "WezTerm",
+        "repo": "wezterm/wezterm",
+        "stars": 29761,
+        "approx": false,
+        "evidence": "https://github.com/wezterm/wezterm/commit/b65608c35ff43c8cc746945b48f1f6d96472e116",
+        "en": {
+          "category": "Desktop terminal · optional Lua configuration",
+          "tagline": "Put several shells in one desktop window and tune it with Lua.",
+          "use": "WezTerm provides a GPU-accelerated terminal, tabs, split panes and a Lua configuration file for fonts, colors and key assignments.",
+          "why": "A useful choice when you want integrated panes and a configuration you can carry between desktop systems.",
+          "help": [
+            "Read test failures alongside the shell that edits the project, keeping the two views in one window.",
+            "Reuse a font-size setting across two laptops, checking that the selected font exists on both."
+          ],
+          "fit": "Free local desktop application for Windows, macOS and Linux among other platforms. Check graphics support on your machine. The defaults work without Lua, but scripted key bindings require some Lua. Headless servers alone gain little from its desktop window.",
+          "try": "In 20 minutes, open two panes, run a different shell command in each and use the official Lua configuration example to change the font size. Check whether logs remain legible in both panes.",
+          "maintenance": "The repository was active and unarchived. Its latest default-branch commit at review time was b65608c3, dated 2026-11-29 UTC."
+        },
+        "zh": {
+          "category": "桌面终端 · 可选 Lua 配置",
+          "tagline": "在一个桌面窗口中使用多个 shell，通过 Lua 调整显示和按键。",
+          "use": "WezTerm 提供 GPU 加速终端、标签页与分屏，可以通过 Lua 配置文件设定字体、颜色和快捷键。",
+          "why": "适合既想用内置分屏，又想在不同桌面系统间复用配置的人。",
+          "help": [
+            "把失败的测试输出和用于编辑项目的 shell 并排放在同一窗口。",
+            "在两台笔记本间复用字号设置，并检查两台电脑是否都安装了所选字体。"
+          ],
+          "fit": "这是可免费在本地使用的桌面应用，支持 Windows、macOS、Linux 等平台。需确认本机图形环境兼容。默认设置无需 Lua，编写快捷键配置则需要一点 Lua 知识。只使用无图形界面服务器时，桌面窗口的价值有限。",
+          "try": "花 20 分钟打开两个窗格，各运行一条不同的命令，再参照官方 Lua 配置示例调整字号，检查两格的日志是否都容易阅读。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 b65608c3 的日期为 2026-11-29（UTC）。"
+        }
+      },
+      {
+        "name": "Alacritty",
+        "repo": "alacritty/alacritty",
+        "stars": 66410,
+        "approx": false,
+        "evidence": "https://github.com/alacritty/alacritty/commit/791efff6d74c66bee390c259e322626ca93aadb6",
+        "en": {
+          "category": "Desktop terminal · basic configuration",
+          "tagline": "A focused OpenGL terminal for people who already arrange their own windows.",
+          "use": "Alacritty renders terminal output with OpenGL and offers scrollback search and text configuration. A window manager or separate multiplexer handles tabs and splits.",
+          "why": "It makes sense to evaluate rendering on your own logs, especially if tmux already supplies your session layout.",
+          "help": [
+            "Search a long build transcript for the first error while keeping the shell on the final output.",
+            "Try an existing tmux layout in a second terminal and compare how dense text looks at the same font size."
+          ],
+          "fit": "Free Apache-2.0 terminal for Windows, macOS, Linux and BSD. A compatible graphics environment is needed. If you depend on a graphical settings editor or built-in splits, factor in the extra configuration or tools.",
+          "try": "In 15 minutes, display the same saved build log in Alacritty and your current terminal. Match font size and window dimensions, then search for a known warning and compare readability.",
+          "maintenance": "The repository was active and unarchived. Its latest default-branch commit at review time was 791efff6, dated 2026-11-18 UTC."
+        },
+        "zh": {
+          "category": "桌面终端 · 需要基本配置能力",
+          "tagline": "适合已经有窗口管理习惯、只想换一个 OpenGL 终端的人。",
+          "use": "Alacritty 使用 OpenGL 绘制终端输出，支持搜索回滚缓冲区和文本配置。标签页与分屏交给窗口管理器或单独的终端复用器。",
+          "why": "如果已经用 tmux 管理会话布局，可以保留这套习惯，用自己的日志判断显示体验。",
+          "help": [
+            "在较长的构建输出里向上搜索第一个错误，同时保留 shell 结束时的输出。",
+            "在另一款终端打开现有 tmux 布局，以相同字号比较密集文本的显示效果。"
+          ],
+          "fit": "采用 Apache-2.0 许可证，可免费用于 Windows、macOS、Linux 和 BSD。需要兼容的图形环境。依赖图形设置界面或内置分屏的人，要考虑额外的配置或工具。",
+          "try": "花 15 分钟在 Alacritty 和当前终端中显示同一份构建日志，统一字号和窗口大小，搜索一条已知警告，比较辨读体验。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 791efff6 的日期为 2026-11-18（UTC）。"
+        }
+      },
+      {
+        "name": "Starship",
+        "repo": "starship/starship",
+        "stars": 61050,
+        "approx": false,
+        "evidence": "https://github.com/starship/starship/commit/64e9fea1d5423ba3fb4e3c043411a1a03b17cb28",
+        "en": {
+          "category": "Shell prompt · basic shell setup",
+          "tagline": "See the current directory and Git branch before typing your next command.",
+          "use": "Starship builds a prompt from modules for directory, Git and language environments. Supported shells load it through their own initialization settings and share a TOML configuration.",
+          "why": "A small change for people who repeatedly run status checks just to remember where they are working.",
+          "help": [
+            "Distinguish two project checkouts by glancing at the directory and branch before starting a build.",
+            "Show a familiar prompt in PowerShell and Bash while retaining the native commands of each shell."
+          ],
+          "fit": "Free ISC-licensed executable for Windows, macOS and Linux. Each shell needs its own initialization line. Some symbols need a compatible font, and large repositories can make Git status checks noticeable.",
+          "try": "In 15 minutes, follow the official setup for one shell. Visit an ordinary folder and a Git checkout, compare the displayed modules, then disable one you do not use in `starship.toml`.",
+          "maintenance": "The repository was active and unarchived. Its latest default-branch commit at review time was 64e9fea1, dated 2026-11-30 UTC."
+        },
+        "zh": {
+          "category": "命令提示符 · 需要基本 shell 配置经验",
+          "tagline": "输入下一条命令前，就能看到当前目录和 Git 分支。",
+          "use": "Starship 用目录、Git、语言环境等模块组成提示符。各受支持的 shell 通过自己的初始化设置加载它，并可共用一份 TOML 配置。",
+          "why": "如果经常为了确认自己在哪个目录或分支而执行查询命令，可以先从提示符这个小改动入手。",
+          "help": [
+            "开始构建前看一眼目录和分支，分清两个项目检出目录。",
+            "在 PowerShell 和 Bash 中显示熟悉的提示信息，同时继续使用各自的命令。"
+          ],
+          "fit": "采用 ISC 许可证，可在 Windows、macOS 和 Linux 免费运行。每种 shell 都要单独配置初始化语句。部分符号需要兼容字体，大型仓库的 Git 状态查询可能有明显耗时。",
+          "try": "花 15 分钟按官方说明配置一种 shell。分别进入普通文件夹和 Git 仓库，比较出现的模块，然后在 `starship.toml` 里关闭一个用不到的模块。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 64e9fea1 的日期为 2026-11-30（UTC）。"
+        }
+      }
+    ]
   }
 ];
