@@ -6084,5 +6084,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "checkedAt": "2026-12-02 19:57",
+    "pick": {
+      "en": "What should your 3D model do? Choose Blender to light a still image or FreeCAD to resize a part by editing a dimension. If the input is a scan, try Open3D to see how much detail survives simplification. For the finished model, three.js lets a reader rotate it in a browser, while Godot lets a player move and collide with it.",
+      "zh": "你希望这个三维模型用来做什么？为静帧布光可用 Blender，想改一个尺寸就生成另一规格的零件可用 FreeCAD。如果手头是扫描数据，用 Open3D 看简化后还保留了多少细节。成品需要读者在网页里转动查看时可用 three.js，需要玩家在场景里移动和碰撞时可用 Godot。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts for the five listed repositories were checked at 19:57 Shanghai time on December 2. All five exceed 10,000 stars and appear here for the first time. Previous-day snapshots for these repositories are unavailable, so daily gains cannot be calculated. Features come from official project material. Scenarios and exercises are editorial suggestions. No recommended software was installed or run.",
+      "zh": "五个仓库的 star 数均为 12 月 2 日北京时间 19:57 核查的 GitHub API 精确值。五项均超过一万 star，且均为本日报首次推荐。缺少这些仓库前一天的快照，无法计算日增量。功能依据官方项目资料核查，使用场景与练习为编辑建议。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "Blender",
+        "repo": "blender/blender",
+        "stars": 22926,
+        "approx": false,
+        "evidence": "https://github.com/blender/blender/commit/9f1b533cf6acaa0120fa84a91abe1281559af89c",
+        "en": {
+          "category": "3D art · beginner with a desktop editor",
+          "tagline": "Frame and light a model to make a still image.",
+          "use": "Edit a mesh, assign materials and frame it with a camera. Keyframes can animate the same scene once a still looks right.",
+          "why": "A single scene lets you compare how shape, light and camera angle affect what a reader can see.",
+          "help": [
+            "Make two illustrations of the same object for a lesson, one from the front and one from above.",
+            "Move a lamp across a beveled edge and compare which image reveals its profile more clearly."
+          ],
+          "fit": "Free GPL desktop suite for Windows, macOS and Linux. A supported graphics device is needed. Complex scenes and high-resolution renders use more memory and time. For a dimensioned manufacturing drawing, FreeCAD is a closer fit.",
+          "try": "Allow 20 minutes. Scale the default cube into a low block, render it with the default camera, then move only the light and render again. Compare the shadow that tells you how tall the block is.",
+          "maintenance": "The repository was unarchived at review time. Its latest default-branch commit was 9f1b533c, dated 2026-12-02 UTC."
+        },
+        "zh": {
+          "category": "三维美术 · 图形界面入门",
+          "tagline": "给模型布光、取景，渲染一张静帧。",
+          "use": "可以编辑网格、赋予材质，再用相机取景。静帧效果满意后，可给同一场景添加关键帧制作动画。",
+          "why": "保留同一场景，逐项改动形状、灯光或机位，就能判断哪个因素影响了读者看到的细节。",
+          "help": [
+            "为课程制作同一物体的正视和俯视插图。",
+            "在带倒角的边缘附近移动灯光，比较哪张图更容易看清轮廓。"
+          ],
+          "fit": "免费的 GPL 桌面套件，支持 Windows、macOS 和 Linux，需要兼容的图形设备。复杂场景与高分辨率渲染需要更多内存和时间。要出带尺寸的制造图，FreeCAD 更合适。",
+          "try": "留出 20 分钟。把默认立方体缩放成矮方块，用默认相机渲染，再只移动灯光，重新渲染。对比两张图中帮助判断方块高度的阴影。",
+          "maintenance": "核查时仓库未归档，默认分支最近提交 9f1b533c 的日期为 2026-12-02（UTC）。"
+        }
+      },
+      {
+        "name": "FreeCAD",
+        "repo": "FreeCAD/FreeCAD",
+        "stars": 35972,
+        "approx": false,
+        "evidence": "https://github.com/FreeCAD/FreeCAD/commit/b2f7b0e94bddcfd6d9ed7d835ea6482bf7881532",
+        "en": {
+          "category": "Parametric CAD · sketching basics",
+          "tagline": "Change a dimension and rebuild the part that depends on it.",
+          "use": "Sketcher applies geometric and dimensional constraints to a profile. Part Design can turn a closed profile into a solid with Pad, and a drawing can reference the resulting model.",
+          "why": "If a design will come in several sizes, its editable dimensions can save you from redrawing each outline.",
+          "help": [
+            "Adjust the width of a drawer divider after measuring the actual drawer and inspect the updated solid.",
+            "Generate two thickness variants of a spacer by changing the pad length in copies of the part."
+          ],
+          "fit": "Free local desktop application for Windows, macOS and Linux. A simple part is a manageable start on a normal CAD-capable desktop. Large assemblies need more memory. Expect to learn constraints, especially if you mainly use freehand drawing tools.",
+          "try": "In 25 minutes, create a Body and a rectangular sketch. Dimension its horizontal edge to 40 mm and pad it 5 mm. Change the sketch width to 50 mm and check the solid still measures 5 mm thick.",
+          "maintenance": "The repository was unarchived at review time. Its latest default-branch commit was b2f7b0e9, dated 2026-12-01 UTC."
+        },
+        "zh": {
+          "category": "参数化 CAD · 从草图入门",
+          "tagline": "修改一个尺寸，让依赖它的零件随之重建。",
+          "use": "Sketcher 给轮廓添加几何和尺寸约束。Part Design 的 Pad（凸台）可将闭合轮廓拉伸成实体，工程图可引用生成的模型。",
+          "why": "同一设计要做成多种规格时，保留可编辑尺寸，就能复用轮廓。",
+          "help": [
+            "实测抽屉后修改分隔板宽度，检查实体是否随尺寸更新。",
+            "复制垫片设计，分别修改拉伸长度，得到两种厚度规格。"
+          ],
+          "fit": "提供免费的 Windows、macOS 和 Linux 本地桌面版。普通能运行 CAD 的电脑可从简单零件入手，大型装配需要更多内存。习惯自由绘图的人需要花时间学习约束。",
+          "try": "用 25 分钟创建实体容器 Body 和矩形草图，将水平边标为 40 毫米，拉伸 5 毫米。把草图宽度改成 50 毫米，再检查实体厚度是否仍为 5 毫米。",
+          "maintenance": "核查时仓库未归档，默认分支最近提交 b2f7b0e9 的日期为 2026-12-01（UTC）。"
+        }
+      },
+      {
+        "name": "Open3D",
+        "repo": "isl-org/Open3D",
+        "stars": 14274,
+        "approx": false,
+        "evidence": "https://github.com/isl-org/Open3D/commit/2ce4f7e0270a53694e2be651496313256e453c89",
+        "en": {
+          "category": "Point-cloud processing · basic Python or C++",
+          "tagline": "Turn a dense set of measured 3D points into a smaller sample you can inspect.",
+          "use": "Open3D reads point clouds and triangle meshes. Voxel downsampling groups nearby points in grid cells. Its visualization and registration tools help inspect geometry and align overlapping scans.",
+          "why": "A point count and a side-by-side inspection give you two ways to see what detail a smaller dataset gives up.",
+          "help": [
+            "Choose a preview resolution for a room scan by checking whether thin chair legs survive downsampling.",
+            "Inspect two overlapping scans from different angles before deciding whether alignment needs refinement."
+          ],
+          "fit": "Free open-source library for supported Python or C++ environments on Linux, Windows and macOS. Small samples work on CPU. Large clouds can exhaust RAM, and an oversized voxel erases fine features. People who want to draw objects by hand will find a model editor simpler.",
+          "try": "Spend 20 minutes with the official point-cloud tutorial and its sample. Record the original point count, run voxel downsampling at two cell sizes, then compare the counts and inspect the same edge in all three views.",
+          "maintenance": "The repository was unarchived at review time. Its latest default-branch commit was 2ce4f7e0, dated 2026-11-14 UTC."
+        },
+        "zh": {
+          "category": "点云处理 · 需要 Python 或 C++ 基础",
+          "tagline": "把密集的三维测量点精简为便于检查的样本。",
+          "use": "Open3D 可读取点云和三角网格。体素降采样将相邻点按网格单元归组。可视化和配准工具可用于检查几何形状、对齐有重叠区域的扫描。",
+          "why": "对比点数，再并排观察轮廓，可以判断缩小数据集牺牲了哪些细节。",
+          "help": [
+            "检查降采样后细椅腿是否仍可辨认，据此选择室内扫描的预览分辨率。",
+            "从不同角度检查两份有重叠区域的扫描，判断是否需要进一步细化配准。"
+          ],
+          "fit": "免费的开源库，适用于 Linux、Windows 和 macOS 上受支持的 Python 或 C++ 环境。小样本可用 CPU 处理，大点云可能耗尽内存，体素过大会抹去细节。想手工绘制物体时，建模编辑器更直接。",
+          "try": "花 20 分钟使用官方点云教程及样本。记下原始点数，分别用两种单元大小做体素降采样，比较点数，再在三种视图中检查同一条边缘。",
+          "maintenance": "核查时仓库未归档，默认分支最近提交 2ce4f7e0 的日期为 2026-11-14（UTC）。"
+        }
+      },
+      {
+        "name": "three.js",
+        "repo": "mrdoob/three.js",
+        "stars": 120053,
+        "approx": false,
+        "evidence": "https://github.com/mrdoob/three.js/commit/66a2604bdbe0ba766392c8a77a785a2169022398",
+        "en": {
+          "category": "Browser 3D · JavaScript basics",
+          "tagline": "Put a model on a web page so a reader can inspect its shape.",
+          "use": "JavaScript defines the scene, camera and renderer. Geometry and materials describe the visible objects. Add-ons include OrbitControls for rotating the view and GLTFLoader for loading a model.",
+          "why": "A web page is convenient when viewers need to turn an object themselves using a familiar browser.",
+          "help": [
+            "Embed a rotatable model of a ceramic cup so readers can inspect the handle attachment.",
+            "Use a rectangular box and a perspective camera to demonstrate how apparent depth changes with the viewpoint."
+          ],
+          "fit": "MIT-licensed JavaScript library with no library fee. A compatible browser and graphics support are needed. Large textures cost bandwidth and GPU memory. For a single fixed illustration, a rendered image needs less setup.",
+          "try": "In 15 minutes, open the live rotating-cube example linked from the README. Double one box dimension, then move the camera farther away. Check which edit changes the object's proportions and which changes only its apparent size.",
+          "maintenance": "The repository was unarchived at review time. Its latest default-branch commit was 66a2604b, dated 2026-12-02 UTC."
+        },
+        "zh": {
+          "category": "网页三维展示 · 需要 JavaScript 基础",
+          "tagline": "把模型放进网页，方便读者观察形状。",
+          "use": "用 JavaScript 定义场景、相机和渲染器，用几何体和材质描述可见物体。扩展组件包括旋转视角的 OrbitControls 和加载模型的 GLTFLoader。",
+          "why": "读者想自己转动物体时，网页可以直接在熟悉的浏览器中提供这种交互。",
+          "help": [
+            "在网页上嵌入可旋转的陶杯模型，让读者看清杯柄连接处。",
+            "用长方体和透视相机演示改变视角怎样影响纵深感。"
+          ],
+          "fit": "采用 MIT 许可证，库本身免费。需要兼容的浏览器和图形支持。大纹理会占用带宽和显存。若只需一个固定视角，使用渲染好的图片准备工作更少。",
+          "try": "花 15 分钟打开 README 链接的旋转立方体在线示例。把方块某一边长度加倍，再把相机移远，观察哪次改动改变了物体比例，哪次只改变了画面中的大小。",
+          "maintenance": "核查时仓库未归档，默认分支最近提交 66a2604b 的日期为 2026-12-02（UTC）。"
+        }
+      },
+      {
+        "name": "Godot Engine",
+        "repo": "godotengine/godot",
+        "stars": 121316,
+        "approx": false,
+        "evidence": "https://github.com/godotengine/godot/commit/40be60ed71f431c4907e4e3f82607fd2d62f4387",
+        "en": {
+          "category": "Interactive 3D · editor and scripting basics",
+          "tagline": "Give a model input, movement and collision in a playable scene.",
+          "use": "Godot organizes cameras, meshes, physics bodies and scripts into reusable scenes. Its introductory 3D tutorial builds an arena and maps input actions to character movement.",
+          "why": "Use it when the question depends on what someone does inside a space, such as whether a passage is easy to navigate.",
+          "help": [
+            "Walk a character through a rough room layout before spending time on detailed art.",
+            "Test two camera angles on the same obstacle course and see which keeps the next obstacle visible."
+          ],
+          "fit": "Free MIT-licensed engine with desktop editors for Windows, macOS and Linux. Graphics requirements depend on the renderer. Interaction takes scripting, and newcomers may find the official 2D introduction easier. A static model viewer needs less machinery.",
+          "try": "Set aside 30 minutes for the game-area section of the official first 3D game tutorial. Build the floor and add the camera, run the scene, then change its angle and check whether the whole floor stays in view.",
+          "maintenance": "The repository was unarchived at review time. Its latest default-branch commit was 40be60ed, dated 2026-12-02 UTC."
+        },
+        "zh": {
+          "category": "三维交互 · 需要编辑器和脚本基础",
+          "tagline": "为模型加入输入、移动与碰撞，在场景中实际操作。",
+          "use": "Godot 将相机、网格、物理体和脚本组织成可复用的场景。官方三维入门教程从搭建场地开始，再把输入动作映射为角色移动。",
+          "why": "当问题取决于人在空间中怎样行动时可以试它，例如一条通道是否容易通过。",
+          "help": [
+            "在给场景绘制精细美术素材前，让角色先走一遍房间草模。",
+            "在同一段障碍路线上试两个机位，检查哪一个能让下一个障碍保持可见。"
+          ],
+          "fit": "免费 MIT 许可引擎，Windows、macOS 和 Linux 均有桌面编辑器。图形要求取决于渲染器。交互需要脚本，新手可能更容易从官方二维教程入手。只需静态查看模型时，可选更简单的工具。",
+          "try": "为官方首个三维游戏教程的场地搭建部分留出 30 分钟。搭建地面并添加相机，运行场景，再改变相机角度，检查整块地面是否都在画面内。",
+          "maintenance": "核查时仓库未归档，默认分支最近提交 40be60ed 的日期为 2026-12-02（UTC）。"
+        }
+      }
+    ]
   }
 ];
