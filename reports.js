@@ -6263,5 +6263,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-03",
+    "checkedAt": "2026-12-03 17:05",
+    "pick": {
+      "en": "Choose by what you want to have at the end of a study session. For a first page with feedback, try freeCodeCamp. To build a website in your own files, use The Odin Project. OSSU helps plan a longer computer science education, while roadmap.sh helps choose a single topic for a current project. If you already write code and want to understand Rust ownership, start with one example from The Rust Programming Language.",
+      "zh": "按这次学习结束时想拿到的成果来选。想写出第一页并收到反馈，可以从 freeCodeCamp 开始。想在自己的文件夹里搭网站，可试 The Odin Project。OSSU 适合安排长期的计算机科学学习，roadmap.sh 适合为手头项目挑一个知识点。已有编程基础、想弄懂 Rust 所有权的人，可以先读《The Rust Programming Language》里的一个例子。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts were checked between 17:04 and 17:05 Shanghai time on December 3. All five repositories exceed 10,000 stars and appear here for the first time. Previous-day counts are unavailable for these projects, so daily gains cannot be calculated. Course descriptions and maintenance checks use official sources. The suggested exercises are editorial. No recommended software was installed or run.",
+      "zh": "五个仓库的 star 数均为 12 月 3 日北京时间 17:04 至 17:05 读取的 GitHub API 精确值。五项均超过一万 star，且均为本日报首次推荐。缺少这些项目的前日快照，无法计算日增量。课程内容与维护情况依据官方资料核查，练习为编辑建议。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "freeCodeCamp",
+        "repo": "freeCodeCamp/freeCodeCamp",
+        "stars": 459885,
+        "approx": false,
+        "evidence": "https://github.com/freeCodeCamp/freeCodeCamp/commit/7e61c589ed90d9f5d9bc67782c50cc4d044f5011",
+        "en": {
+          "category": "Guided coding exercises · beginner",
+          "tagline": "Write a few lines, run the checks and use the feedback to revise them.",
+          "use": "The curriculum combines interactive lessons with workshops, labs and projects. Responsive Web Design starts with HTML and CSS. Other tracks cover topics including JavaScript, Python and relational databases.",
+          "why": "Start here if you have one short study session and want a concrete result. A failing check gives you a specific piece of markup to revisit.",
+          "help": [
+            "Practise the difference between a page heading and a paragraph by marking up the opening of a recipe.",
+            "After completing a workshop, recreate one small component in an empty file to see which steps you remember."
+          ],
+          "fit": "Free, self-paced online curriculum. A browser, internet connection and keyboard are sufficient for the introductory HTML exercises. Learners looking for practice choosing their own requirements will need independent projects too.",
+          "try": "Spend 20 minutes on an introductory HTML lesson in Responsive Web Design. Complete one checked task, then rewrite the example with your own heading and paragraph and explain why each tag belongs there.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was 7e61c589, dated 2026-12-03 UTC."
+        },
+        "zh": {
+          "category": "引导式编程练习 · 零基础可尝试",
+          "tagline": "写几行代码，运行检查，再根据反馈修改。",
+          "use": "课程把交互课、工作坊、实验和项目结合起来。响应式网页设计从 HTML 和 CSS 开始，其他方向涵盖 JavaScript、Python 和关系型数据库等主题。",
+          "why": "如果今天只学一小会儿，又想看到具体成果，可以从这里开始。检查未通过时，可以带着具体问题回看写过的标记。",
+          "help": [
+            "给食谱开头加上标记，练习区分标题和段落。",
+            "做完工作坊后，在空文件里重做其中一个小组件，看看哪些步骤已经记住。"
+          ],
+          "fit": "免费的在线自定进度课程。入门 HTML 练习有浏览器、网络和键盘即可。想练习自己定义需求的人，还需要独立项目。",
+          "try": "用 20 分钟做响应式网页设计中的一节 HTML 入门课。完成一项有检查反馈的任务，再用自己的标题和段落改写示例，解释为什么要选这两个标签。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 7e61c589 的日期为 2026-12-03（UTC）。"
+        }
+      },
+      {
+        "name": "The Odin Project",
+        "repo": "TheOdinProject/curriculum",
+        "stars": 13309,
+        "approx": false,
+        "evidence": "https://github.com/TheOdinProject/curriculum/commit/dd2f314af03491849dec93aa4d8f44c7f7aa1d12",
+        "en": {
+          "category": "Project-based web development · beginner with a computer",
+          "tagline": "Build a small website in your own editor from a written brief.",
+          "use": "Foundations introduces the command line, Git, HTML, CSS and JavaScript through lessons and projects. The Recipes assignment asks you to connect an index page to individual recipe pages.",
+          "why": "This is a practical next step when guided exercises feel comfortable but an empty project folder still feels unfamiliar.",
+          "help": [
+            "Use the recipe assignment to practise choosing file names and fixing a relative link after moving a page.",
+            "Rebuild a reference layout using CSS and compare it with the reference at two window widths."
+          ],
+          "fit": "Free online curriculum. The projects assume a desktop or laptop with a browser, editor, terminal and Git. Allow time for the course's environment setup. A phone alone is a poor fit for the project work.",
+          "try": "With the editor ready, spend 25 minutes on the first slice of Recipes. Create an index and one recipe with an ingredients list. Open the index locally and follow the link in both directions after adding a return link.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was dd2f314a, dated 2026-12-02 UTC."
+        },
+        "zh": {
+          "category": "项目式网页开发 · 有电脑即可起步",
+          "tagline": "读项目要求，在自己的编辑器里搭一个小网站。",
+          "use": "Foundations 通过课程与项目介绍命令行、Git、HTML、CSS 和 JavaScript。Recipes 作业要求用首页链接到各个食谱页面。",
+          "why": "如果能跟着练习写代码，却不知道拿到空文件夹后从何下手，这套课程提供了合适的下一步。",
+          "help": [
+            "借食谱作业练习给文件命名，以及在移动页面后修复相对链接。",
+            "参照样图用 CSS 搭页面，在两种窗口宽度下比较结果。"
+          ],
+          "fit": "免费的在线课程。做项目需要有浏览器、编辑器、终端和 Git 的台式机或笔记本。按课程说明配置环境需要时间，仅靠手机很难完成项目。",
+          "try": "准备好编辑器后，用 25 分钟做 Recipes 的第一小步。创建首页和一张附有食材清单的食谱页，加上返回链接，再在本地打开首页，检查能否往返。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 dd2f314a 的日期为 2026-12-02（UTC）。"
+        }
+      },
+      {
+        "name": "OSSU Computer Science",
+        "repo": "ossu/computer-science",
+        "stars": 212062,
+        "approx": false,
+        "evidence": "https://github.com/ossu/computer-science/commit/8f8272b1d378d31494240aa1d667aa6b045c6552",
+        "en": {
+          "category": "Computer science curriculum · self-directed study",
+          "tagline": "Use prerequisites and workload estimates to choose a course you can finish.",
+          "use": "OSSU organizes courses and books into introductory, core and advanced study, with topics such as programming, mathematics, theory and systems. Entries link to the actual course providers.",
+          "why": "Useful when one tutorial has ended and you want to understand which foundations a later course will assume.",
+          "help": [
+            "Check the mathematics expected by an algorithms course before committing several evenings to it.",
+            "Compare the weekly workload of two core courses and reserve a realistic slot for one of them."
+          ],
+          "fit": "The curriculum is freely readable in a browser. External providers set their own access and certificate terms, and some assignments require local tools. It suits sustained independent study. Completing the list does not award a university degree.",
+          "try": "Spend 20 minutes opening one core course and its prerequisites. Check access with the provider, read the first assignment and put the first study block on your calendar. If a prerequisite is missing, schedule that instead.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was 8f8272b1, dated 2026-11-09 UTC."
+        },
+        "zh": {
+          "category": "计算机科学课程体系 · 需要自主规划",
+          "tagline": "根据先修要求和预计学习量，选出一门能学完的课。",
+          "use": "OSSU 把课程与书籍编排为入门、核心和进阶阶段，覆盖编程、数学、理论和系统等方向。条目链接到实际提供课程的机构。",
+          "why": "学完一份教程后，如果想知道后续课程默认你已经掌握什么，可以顺着这里的先修关系往回看。",
+          "help": [
+            "在为算法课预留多个晚上的时间前，查清它要求哪些数学基础。",
+            "比较两门核心课每周的学习量，只为其中一门预留切实可行的时段。"
+          ],
+          "fit": "课程清单可在浏览器中免费阅读。外部平台自行决定访问和证书条件，部分作业需要本地工具。适合长期自主学习，完成清单不会获得大学学位。",
+          "try": "用 20 分钟打开一门核心课和它的先修说明。到课程平台核对访问条件，读第一份作业，把第一段学习时间排进日历；如果还缺先修知识，就先为它留出时间。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 8f8272b1 的日期为 2026-11-09（UTC）。"
+        }
+      },
+      {
+        "name": "roadmap.sh",
+        "repo": "nilbuild/developer-roadmap",
+        "stars": 373243,
+        "approx": false,
+        "evidence": "https://github.com/nilbuild/developer-roadmap/commit/e8beaffbb1874a2a7342d5cc4f20eafbfa6b0fc6",
+        "en": {
+          "category": "Learning roadmaps · beginner and returning learners",
+          "tagline": "Find the next topic your project needs on an interactive map.",
+          "use": "Role maps such as Frontend and skill maps such as Git and GitHub break broad topics into clickable nodes with explanations and resources.",
+          "why": "It helps turn an open-ended question like what to learn next into one action you can try on an existing project.",
+          "help": [
+            "Choose the HTML forms topic before adding a label and input to a contact page.",
+            "Use the Git map to find branching material before practising a branch and merge in a disposable local repository."
+          ],
+          "fit": "Public roadmaps can be browsed free on the web. Following external resources may require separate tools or accounts. The map works best with a specific goal. Checking off a topic gives little evidence that you can use it independently.",
+          "try": "Spend 15 minutes on the beginner Frontend map. Open one unfamiliar topic, read a linked resource and write a one-sentence task that would demonstrate the skill. Stop when you have a task small enough to attempt today.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was e8beaffb, dated 2026-12-02 UTC."
+        },
+        "zh": {
+          "category": "学习路线图 · 适合入门或重新开始学习的人",
+          "tagline": "在交互式路线图中找到手头项目接下来要用的知识点。",
+          "use": "Frontend 等岗位路线图，以及 Git and GitHub 等技能路线图，把大主题拆为可以点击查看说明和资料的知识点。",
+          "why": "面对“接下来学什么”这样范围很大的问题，可以借它选定一个能在现有项目上试用的动作。",
+          "help": [
+            "准备给联系页面添加标签和输入框时，先定位到 HTML 表单主题。",
+            "先在 Git 路线图里找到分支资料，再用一次性本地仓库练习建分支和合并。"
+          ],
+          "fit": "公开路线图可在网页上免费浏览，外链资料可能需要其他工具或账号。带着具体目标使用效果更好。勾选一个主题不足以判断自己能否独立应用。",
+          "try": "花 15 分钟查看前端入门路线图。打开一个陌生主题，阅读一份关联资料，用一句话写下能验证这项技能的小任务。把范围缩到今天能动手就够了。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 e8beaffb 的日期为 2026-12-02（UTC）。"
+        }
+      },
+      {
+        "name": "The Rust Programming Language",
+        "repo": "rust-lang/book",
+        "stars": 18665,
+        "approx": false,
+        "evidence": "https://github.com/rust-lang/book/commit/c976903459e37407cfa6964530ea3469957b3549",
+        "en": {
+          "category": "Language textbook · some programming experience",
+          "tagline": "Learn ownership by predicting which uses of a value the compiler will accept.",
+          "use": "The official book develops concepts through code examples. Its ownership chapter connects moves, references and borrowing. The stable edition is available online.",
+          "why": "A compiler diagnostic is easier to interpret when you can point to the line where ownership changed. The short examples make that reasoning manageable.",
+          "help": [
+            "Explain why assigning a String to a second variable can make a later use of the first variable fail to compile.",
+            "Change a function that only reads text to take a reference and check whether the caller can still use its string."
+          ],
+          "fit": "The online book is free to read in a browser. Running examples locally requires the Rust toolchain on a supported system. It assumes familiarity with basic programming. A first-time programmer may find a guided introductory course easier.",
+          "try": "Take 20 minutes with the ownership chapter. Trace a String through a move, predict the compiler's response to using it again, and compare your prediction with the book. Repeat with a shared reference and explain the difference.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was c9769034, dated 2026-11-25 UTC."
+        },
+        "zh": {
+          "category": "编程语言教材 · 适合已有编程经验的人",
+          "tagline": "先预测哪些用法会被编译器接受，再理解 Rust 的所有权。",
+          "use": "官方教材用代码示例逐步讲解概念。所有权一章把移动、引用和借用联系起来，稳定版可在线阅读。",
+          "why": "如果能指出所有权在哪一行发生变化，编译器的诊断就更好理解。书中的短示例适合逐行推理。",
+          "help": [
+            "解释为什么把 String 赋给第二个变量后，再使用第一个变量可能无法通过编译。",
+            "让只读取文本的函数接收引用，检查调用方随后能否继续使用原字符串。"
+          ],
+          "fit": "在线教材可在浏览器中免费阅读，本地运行示例需要在受支持的系统上配置 Rust 工具链。教材默认读者了解基本编程概念，初次编程的人可能更容易从引导式入门课开始。",
+          "try": "用 20 分钟阅读所有权一章。追踪一个 String 被移动的过程，预测再次使用它时编译器会怎样响应，然后对照书中说明。把移动改为共享引用，再解释两者的差异。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 c9769034 的日期为 2026-11-25（UTC）。"
+        }
+      }
+    ]
   }
 ];
