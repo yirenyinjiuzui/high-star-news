@@ -6442,5 +6442,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-04",
+    "checkedAt": "2026-12-04 09:10",
+    "pick": {
+      "en": "If you have six notes and want to search them today, start with Chroma. Choose Sentence Transformers to test whether different wording retrieves the right passage. Faiss is useful once you already have vectors, Qdrant when the query must respect fields such as edition or language, and Haystack when you want to compare retrieval methods on the same questions.",
+      "zh": "手头有六条笔记，今天就想搜起来，可先用 Chroma。想验证换个说法还能否找到原文，可试 Sentence Transformers。已经有向量、要找最近的几条时用 Faiss。结果必须符合版次或语言条件时看 Qdrant。想用同一组问题比较多种检索方法时看 Haystack。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts for the five repositories were checked at 09:10 Shanghai time on December 4. All five exceed 10,000 stars and are new to this archive. No previous-day snapshots are available for these projects, so daily gains cannot be calculated. Features and maintenance were checked against official sources. Scenarios and exercises are editorial suggestions. No recommended software was installed or run.",
+      "zh": "五个仓库的 star 数均为 12 月 4 日北京时间 09:10 核查的 GitHub API 精确值，均超过一万 star，且均为本日报首次推荐。缺少这些项目的前日快照，无法计算日增量。功能和维护情况依据官方资料核查，场景与练习为编辑建议。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "Sentence Transformers",
+        "repo": "huggingface/sentence-transformers",
+        "stars": 19333,
+        "approx": false,
+        "evidence": "https://github.com/huggingface/sentence-transformers/commit/8dd46a1d98917739e4ef9503483ded1b5ae46d2a",
+        "en": {
+          "category": "Text embeddings · basic Python",
+          "tagline": "Find a relevant passage even when the question uses different words.",
+          "use": "Encode queries and passages with a retrieval model and compare their vectors. A cross-encoder can then score each query alongside a shortlisted passage.",
+          "why": "Start here to test whether a model understands the vocabulary in your own collection.",
+          "help": [
+            "Try finding a paragraph headed “returns” with the question “How do I send this back?”",
+            "Check whether an English query retrieves the intended Chinese FAQ with a model that supports both languages."
+          ],
+          "fit": "The Apache-2.0 Python library runs locally. A small model can run on CPU and needs disk space for its weights. Each model has its own language coverage and license. Exact identifiers are better tested separately.",
+          "try": "In 20 minutes with a model ready, label the expected answer for three paraphrased questions. Rank six FAQ passages and record where each expected answer appears.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was 8dd46a1d, dated 2026-12-03 UTC."
+        },
+        "zh": {
+          "category": "文本向量 · 需要 Python 基础",
+          "tagline": "即使提问和原文用词不同，也能按语义寻找相关段落。",
+          "use": "用检索模型把问题和段落编码为向量并比较。还可用交叉编码器将问题与每条候选段落配对，重新评分。",
+          "why": "如果想知道模型能否理解自己资料里的用语，可先从这里验证。",
+          "help": [
+            "试着用“怎么把商品寄回去”找到标题为“退货”的段落。",
+            "选支持中英文的模型，检查英文问题能否找到预期的中文问答。"
+          ],
+          "fit": "Python 库采用 Apache-2.0 许可，可本地运行。小模型可用 CPU，权重需要磁盘空间。各模型的适用语言与许可证不同，精确编号应单独测试。",
+          "try": "模型就绪后，用 20 分钟为三道换过措辞的问题标出预期答案。对六条问答做检索，记下每条预期答案的排名。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 8dd46a1d 的日期为 2026-12-03（UTC）。"
+        }
+      },
+      {
+        "name": "Faiss",
+        "repo": "facebookresearch/faiss",
+        "stars": 42027,
+        "approx": false,
+        "evidence": "https://github.com/facebookresearch/faiss/commit/f4ce4d72da4d18485d70426c00b9ba6916f13a1c",
+        "en": {
+          "category": "Vector indexing · NumPy or C++",
+          "tagline": "Find the closest stored vectors and check their distances.",
+          "use": "Faiss accepts dense numeric vectors. A flat index checks every vector, while other index types trade memory, search time or accuracy. Keep a mapping from each result ID to its source passage.",
+          "why": "An exact index gives you a reference ranking when you want to measure what a faster index misses.",
+          "help": [
+            "Find the three closest passages to a question using embeddings you have already generated.",
+            "Compare the top ten IDs from an approximate index with an exact result before adopting it for a larger collection."
+          ],
+          "fit": "MIT-licensed C++ library with Python bindings. A CPU build works for small arrays. Flat indexes hold the vectors in memory. If you need a ready-made document store, you would have to supply that layer.",
+          "try": "Spend 15 minutes adding the points (0,0), (1,0) and (3,0) to IndexFlatL2. Query (0,0) for all three neighbors and compare the returned squared distances with 0, 1 and 9.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was f4ce4d72, dated 2026-12-04 UTC."
+        },
+        "zh": {
+          "category": "向量索引 · 需要 NumPy 或 C++ 基础",
+          "tagline": "找出距离查询向量最近的记录，并查看距离。",
+          "use": "Faiss 接收稠密数值向量。平面索引逐个比较向量，其他索引可在内存、查询耗时与精度间取舍。需要保存结果 ID 与原始段落的对应关系。",
+          "why": "需要判断加速索引漏掉了哪些近邻时，精确索引可以提供对照排名。",
+          "help": [
+            "用已生成的向量，找出离问题最近的三段原文。",
+            "把近似索引的前十个 ID 与精确结果对照，再决定是否用于更大的资料库。"
+          ],
+          "fit": "采用 MIT 许可的 C++ 库，提供 Python 接口。小数组可用 CPU 版本，平面索引需要将向量放入内存。若需要成套的文档存储，还要自行补上这一层。",
+          "try": "用 15 分钟把 (0,0)、(1,0)、(3,0) 加入 IndexFlatL2。用 (0,0) 查询三个近邻，将返回的平方距离与手算的 0、1、9 对照。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 f4ce4d72 的日期为 2026-12-04（UTC）。"
+        }
+      },
+      {
+        "name": "Qdrant",
+        "repo": "qdrant/qdrant",
+        "stars": 35877,
+        "approx": false,
+        "evidence": "https://github.com/qdrant/qdrant/commit/0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6",
+        "en": {
+          "category": "Filtered vector search · service or API basics",
+          "tagline": "Limit a similarity search to records that meet an explicit condition.",
+          "use": "Each point carries a vector and can carry a payload with fields such as language or edition. A query can filter on those fields while selecting neighbors.",
+          "why": "Two editions of a manual can have nearly identical wording. An edition filter makes the requested version a condition of retrieval.",
+          "help": [
+            "Restrict a support query to the release installed by the person asking.",
+            "Search a bilingual catalog for similar descriptions among entries available in the selected language."
+          ],
+          "fit": "Apache-2.0 server, available locally via Docker or as a managed cloud service with separate terms. Hosting needs storage and memory. Records need consistent tags for filters to work reliably. A small one-off list rarely needs a server.",
+          "try": "In a prepared local collection, spend 20 minutes adding four sample points tagged v1 or v2. Search once without a filter and once for v2. Inspect the returned version field on every hit.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was 0e7061a7, dated 2026-12-01 UTC."
+        },
+        "zh": {
+          "category": "带条件的向量检索 · 需要服务或 API 基础",
+          "tagline": "只在满足指定条件的记录里寻找相似内容。",
+          "use": "每条记录包含向量，还可附带语言、版次等字段。查询可在选择近邻时按这些字段过滤。",
+          "why": "两版手册可能措辞几乎相同。按版次过滤，可确保候选结果来自指定版本。",
+          "help": [
+            "回答支持问题时，将查询限定在提问者安装的版本。",
+            "在双语目录里，只从所选语言的条目中查找相似描述。"
+          ],
+          "fit": "服务端采用 Apache-2.0 许可，可用 Docker 本地运行，也可选按单独条款提供的托管服务。自托管需要存储和内存。可靠过滤依赖一致的标签，一次性小清单通常用不上服务器。",
+          "try": "在已准备的本地集合中，用 20 分钟添加四条标为 v1 或 v2 的样本。分别做无条件查询与限定 v2 的查询，逐条检查结果的版本字段。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 0e7061a7 的日期为 2026-12-01（UTC）。"
+        }
+      },
+      {
+        "name": "Chroma",
+        "repo": "chroma-core/chroma",
+        "stars": 29831,
+        "approx": false,
+        "evidence": "https://github.com/chroma-core/chroma/commit/de23e66316caa9edbc571427c9d9e617a8abf458",
+        "en": {
+          "category": "Local document search · basic Python",
+          "tagline": "Build a searchable collection from a handful of text passages.",
+          "use": "Add documents with unique IDs and metadata to a collection. Query it with text using an embedding function, or supply vectors yourself. Python supports an in-memory client for short experiments.",
+          "why": "A small collection makes it easy to inspect the actual text returned when you change how a note is split.",
+          "help": [
+            "Compare a recipe indexed as one document with the same recipe split into ingredients and instructions.",
+            "Attach a source label to each meeting note and retrieve only passages from planning meetings."
+          ],
+          "fit": "Apache-2.0 local software, also offered as a separately priced cloud service. An in-memory collection lasts for the running process. Local text embeddings may require a model download. Use persistent storage if you need to reopen the collection.",
+          "try": "With the embedding model available, spend 20 minutes adding six short notes with unique IDs. Ask two questions, read the top two passages for each and record which note you would split differently.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was de23e663, dated 2026-11-28 UTC."
+        },
+        "zh": {
+          "category": "本地文档检索 · 需要 Python 基础",
+          "tagline": "用几条文本建一个可以直接提问检索的小资料库。",
+          "use": "向集合添加文本、唯一 ID 和元数据。可借助嵌入函数直接用文本查询，也可提供自己的向量。Python 的内存客户端适合短期试验。",
+          "why": "用一个小集合就能逐条核对返回的原文，观察笔记的分段方式怎样影响结果。",
+          "help": [
+            "比较整篇录入的食谱和按食材、步骤分段录入的同一份食谱。",
+            "给会议笔记加来源标签，只检索规划会议中的段落。"
+          ],
+          "fit": "本地软件采用 Apache-2.0 许可，另有单独计费的云服务。内存集合只在进程运行期间保留。本地生成文本向量可能需要下载模型，要再次打开集合应选持久化存储。",
+          "try": "嵌入模型就绪后，用 20 分钟添加六条带唯一 ID 的短笔记。问两个问题，分别阅读排名前二的原文，记下哪条笔记值得重新分段。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 de23e663 的日期为 2026-11-28（UTC）。"
+        }
+      },
+      {
+        "name": "Haystack",
+        "repo": "deepset-ai/haystack",
+        "stars": 27164,
+        "approx": false,
+        "evidence": "https://github.com/deepset-ai/haystack/commit/3cbe2dd9c0bdd4ed34320adfd5400f8e15de503e",
+        "en": {
+          "category": "Retrieval pipelines · intermediate Python",
+          "tagline": "Compare ways to retrieve evidence before adding answer generation.",
+          "use": "Haystack connects components into pipelines. The in-memory BM25 retriever scores documents by query terms. Embedding retrievers, rankers and generators can be added when the use case calls for them.",
+          "why": "A keyword baseline shows which questions are already answered by matching the wording of the source.",
+          "help": [
+            "Compare results for an exact product code and for a paraphrased description of the same product.",
+            "Inspect the retrieved passages behind a wrong answer to see whether the relevant passage reached the generator."
+          ],
+          "fit": "Apache-2.0 Python framework. A small in-memory BM25 example needs CPU and RAM but no model service. External generators may charge per request. For a single list lookup, assembling a pipeline adds setup time.",
+          "try": "Spend 25 minutes following the InMemoryBM25Retriever example with five short passages. Set the result count to two, compare an exact-term query with a paraphrase and mark whether the expected passage appears in each pair.",
+          "maintenance": "The repository was unarchived when checked. The latest default-branch commit was 3cbe2dd9, dated 2026-12-03 UTC."
+        },
+        "zh": {
+          "category": "检索流程 · 需要一定 Python 经验",
+          "tagline": "先比较怎样找到依据，再决定是否接入答案生成。",
+          "use": "Haystack 可将组件连接成流程。内存 BM25 检索器按查询词给文档评分；还可按需接入向量检索器、重排器和生成器。",
+          "why": "先做关键词检索，就能找出哪些问题仅凭原文用词便能准确定位。",
+          "help": [
+            "分别用精确产品编号和换过措辞的产品描述查询，对比结果。",
+            "答案有误时先检查检索结果，看相关段落是否进入了生成器。"
+          ],
+          "fit": "采用 Apache-2.0 许可的 Python 框架。小型内存 BM25 示例只需 CPU 和内存，无需模型服务。外部生成服务可能按请求收费。只做一次列表查找时，搭建流程会额外耗时。",
+          "try": "用 25 分钟参照 InMemoryBM25Retriever 示例录入五段短文，将返回数量设为二。分别用原文词汇和同义改写查询，检查两组结果是否包含预期段落。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 3cbe2dd9 的日期为 2026-12-03（UTC）。"
+        }
+      }
+    ]
   }
 ];
