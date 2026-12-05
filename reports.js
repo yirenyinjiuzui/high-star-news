@@ -6621,5 +6621,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-05",
+    "checkedAt": "2026-12-05 16:32",
+    "pick": {
+      "en": "Start with the question the drawing should answer. To show who handles a step, arrange swimlanes in draw.io Desktop. To show which message arrives first, use PlantUML. D2 suits a changing set of dependencies, Markmap turns an existing outline into a mind map, and Diagrams lets you reuse Python code across infrastructure drawings.",
+      "zh": "先想清楚读者看图要解决的问题。要看每一步由谁处理，可用 draw.io Desktop 手工排泳道。要看消息先后，用 PlantUML。经常变化的依赖关系适合用 D2，已有层级提纲可交给 Markmap。多张基础设施图要复用同一套组件时，可用 Diagrams 写成 Python。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts for these five repositories were checked between 16:30 and 16:32 Shanghai time on December 5. All five exceed 10,000 stars and are new to this archive. Previous-day snapshots are unavailable, so daily gains cannot be calculated. Features and maintenance were checked against official project sources. Scenarios and exercises are editorial suggestions. No recommended software was installed or run.",
+      "zh": "12 月 5 日北京时间 16:30 至 16:32 核查了五个仓库的 GitHub API 精确 star 数。五个项目均超过一万 star，且均为本日报首次推荐。缺少这些项目的前日快照，无法计算日增量。功能与维护情况依据官方项目资料核查，场景与练习为编辑建议。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "draw.io Desktop",
+        "repo": "jgraph/drawio-desktop",
+        "stars": 64289,
+        "approx": false,
+        "evidence": "https://github.com/jgraph/drawio-desktop/commit/729a0ea81db9e5397c8aad95c6dd013fc758829a",
+        "en": {
+          "category": "Visual diagram editor · beginner",
+          "tagline": "Place boxes, decisions and connectors by hand on a local canvas.",
+          "use": "The desktop app packages the draw.io editor for offline work. Save the editable drawing locally and export an SVG or PNG for a document.",
+          "why": "A manual layout is handy when the space between two steps conveys a handoff or when labels must fit a fixed page.",
+          "help": [
+            "Put the author and reviewer in separate lanes to show who handles each revision.",
+            "Draw a troubleshooting flowchart and move the most common outcome close to the first decision."
+          ],
+          "fit": "Free GPL-3.0 desktop app for Windows, macOS and Linux. A computer and local disk space suffice for a small drawing. Frequent line-by-line reviews are awkward with a visually edited file.",
+          "try": "In 15 minutes, draw a four-step review process with one decision and a return arrow. Save the editable file, export it and check whether the arrow labels remain legible at document width.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 729a0ea8, dated 2026-12-03 UTC."
+        },
+        "zh": {
+          "category": "可视化绘图 · 入门",
+          "tagline": "在本地画布上摆放步骤、判断框和连接线。",
+          "use": "桌面版可离线使用 draw.io 编辑器。可在本地保存可编辑的图，再导出 SVG 或 PNG 插入文档。",
+          "why": "如果要用位置表现部门交接，或需要让标签适应固定页面尺寸，手动布局更容易控制。",
+          "help": [
+            "把作者和审阅者分置两条泳道，画清每次修改由谁处理。",
+            "绘制故障排查流程图，把最常见的结果放在第一个判断框附近。"
+          ],
+          "fit": "免费的 GPL-3.0 桌面应用，支持 Windows、macOS 和 Linux。小图只需电脑和本地存储空间。如果经常要逐行审查改动，可视化绘图文件不够方便。",
+          "try": "用 15 分钟画一个四步审阅流程，加入一个判断框和一条退回箭头。保存可编辑文件并导出，按文档正文宽度查看箭头标签是否清晰。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 729a0ea8 的日期为 2026-12-03（UTC）。"
+        }
+      },
+      {
+        "name": "PlantUML",
+        "repo": "plantuml/plantuml",
+        "stars": 13468,
+        "approx": false,
+        "evidence": "https://github.com/plantuml/plantuml/commit/7b14a90cf89767dd776ef9b9826b7ce17ab447f6",
+        "en": {
+          "category": "Sequence diagrams · basic text editing",
+          "tagline": "Describe who sends a message to whom and in what order.",
+          "use": "In a sequence diagram, participant names and message lines determine the conversation. Alternatives and loops describe branches and repeated steps. The source can live beside the design notes.",
+          "why": "It is particularly helpful when a disagreement concerns the order of events. Reviewers can point to the exact message line that should move.",
+          "help": [
+            "Show whether a booking system confirms a reservation before or after receiving payment confirmation.",
+            "Add a missing-item response to a catalog lookup and check which participant reports the failure."
+          ],
+          "fit": "Free software. The Java distribution runs locally on systems with a compatible Java runtime. A small sequence diagram needs little setup once Java is ready. Precise hand placement of each element is a poor fit.",
+          "try": "Spend 20 minutes drawing three participants for a booking. Add a request, a confirmation and a failure branch. Read the rendered arrows from top to bottom and identify who learns the outcome first.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 7b14a90c, dated 2026-12-04 UTC."
+        },
+        "zh": {
+          "category": "时序图 · 会编辑文本即可",
+          "tagline": "用文字描述谁向谁发送消息，以及消息的先后顺序。",
+          "use": "在时序图中，参与者名称和消息行决定交互过程。可用分支与循环表示备选路径和重复步骤，源文件可与设计说明一起保存。",
+          "why": "适合讨论事件顺序有分歧的情况。审阅者可以直接指出需要移动的是哪一行消息。",
+          "help": [
+            "画清预订系统是在收到支付确认前还是之后确认预订。",
+            "给目录查询补上条目缺失的响应，检查由哪个参与者报告失败。"
+          ],
+          "fit": "软件可免费使用。Java 发行版可在具备兼容 Java 运行时的系统上本地运行。Java 就绪后，小型时序图的准备工作较少。需要逐项手动定位元素时不太适合。",
+          "try": "花 20 分钟画出预订过程的三个参与者，添加请求、确认和失败分支。从上往下读图中箭头，确认谁最先知道结果。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 7b14a90c 的日期为 2026-12-04（UTC）。"
+        }
+      },
+      {
+        "name": "D2",
+        "repo": "d2lang/d2",
+        "stars": 26027,
+        "approx": false,
+        "evidence": "https://github.com/d2lang/d2/commit/cc402ad07af7eb7fc86e6aa0a4603ed132705dc9",
+        "en": {
+          "category": "Text-to-diagram · beginner with text files",
+          "tagline": "Write down the connections and let a layout engine place the shapes.",
+          "use": "D2 converts a text file into a diagram. Arrow expressions connect named objects, containers group related objects, and watch mode previews changes while editing.",
+          "why": "The compact source makes a changed dependency easy to spot during documentation review.",
+          "help": [
+            "Sketch the route from a submitted form through validation to a stored record.",
+            "Group a website and its API inside one boundary while showing an external payment service outside it."
+          ],
+          "fit": "MPL-2.0 command-line tool for Windows, macOS and Linux, with a browser playground. Small SVGs can be generated locally with the standard layout engines. Automatic placement can shift when a new edge is added.",
+          "try": "In 15 minutes, enter `form -> validator -> database` in the playground. Add `validator -> errors`, render again and check that both outcomes can be traced without crossing a label.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was cc402ad0, dated 2026-12-04 UTC."
+        },
+        "zh": {
+          "category": "文本生成图 · 会编辑文本文件即可",
+          "tagline": "写下节点之间的连接，让布局引擎安排图形位置。",
+          "use": "D2 把文本文件转换为图。用箭头表达式连接命名对象，用容器归组相关对象，编辑时可通过监视模式预览变化。",
+          "why": "源文件简短，审阅文档时容易发现哪条依赖关系变了。",
+          "help": [
+            "画出表单从提交、校验到存储成记录的路径。",
+            "把网站和 API 放在同一边界内，把外部支付服务放在边界外。"
+          ],
+          "fit": "命令行工具采用 MPL-2.0 许可，支持 Windows、macOS 和 Linux，也有浏览器练习环境。使用标准布局引擎即可本地生成小型 SVG。新增一条边时，自动布局可能调整已有节点的位置。",
+          "try": "用 15 分钟在练习环境输入 `form -> validator -> database`，再加上 `validator -> errors`。重新生成后，检查两条路径是否都能一路读下去，且没有连线穿过标签。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 cc402ad0 的日期为 2026-12-04（UTC）。"
+        }
+      },
+      {
+        "name": "Markmap",
+        "repo": "markmap/markmap",
+        "stars": 13335,
+        "approx": false,
+        "evidence": "https://github.com/markmap/markmap/commit/f5c2f161f2ad1d02da48a5fedfe3a0fc0cf9e772",
+        "en": {
+          "category": "Mind maps · basic Markdown",
+          "tagline": "Turn the headings and lists in an outline into a map with folding branches.",
+          "use": "Markmap interprets Markdown hierarchy as a tree. Readers can pan, zoom and fold branches. The same outline can be edited in the web editor or previewed in VS Code.",
+          "why": "It saves a second round of drawing when your notes already express a clear parent-child structure.",
+          "help": [
+            "Turn a lecture outline into a review map and collapse the sections already covered.",
+            "Organize trip preparations by stage and expand just the departure checklist on the day of travel."
+          ],
+          "fit": "MIT-licensed tools. A browser is enough for the online editor. Local command-line use needs Node.js. Material with many cross-links is difficult to express as one hierarchy.",
+          "try": "Spend 15 minutes pasting a short outline into the editor. Add two second-level headings and three bullets under each. Move one bullet to its correct heading, then fold the other branch to verify the grouping.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was f5c2f161, dated 2026-12-01 UTC."
+        },
+        "zh": {
+          "category": "思维导图 · 需要基本 Markdown 经验",
+          "tagline": "把大纲中的标题和列表变成可折叠分支的思维导图。",
+          "use": "Markmap 将 Markdown 层级解析成树。读者可以平移、缩放、折叠分支，还可以用网页编辑器修改大纲或在 VS Code 中预览。",
+          "why": "笔记已有清楚的上下级结构时，可以直接复用大纲，省去再画一遍的工作。",
+          "help": [
+            "把讲课提纲转成复习图，折叠已经复习过的章节。",
+            "按阶段整理行程准备事项，出发当天只展开出发清单。"
+          ],
+          "fit": "工具采用 MIT 许可。在线编辑器只需浏览器，本地命令行使用需要 Node.js。存在大量交叉引用的内容很难用单一层级清楚表达。",
+          "try": "花 15 分钟把一份短提纲粘入编辑器。添加两个二级标题，各放三条列表项，把其中一项移到合适的标题下，再折叠另一分支，检查归类是否正确。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 f5c2f161 的日期为 2026-12-01（UTC）。"
+        }
+      },
+      {
+        "name": "Diagrams",
+        "repo": "mingrammer/diagrams",
+        "stars": 42841,
+        "approx": false,
+        "evidence": "https://github.com/mingrammer/diagrams/commit/5a9e8af2d4e48ae2bbd002a4c0ca714d5b9219e1",
+        "en": {
+          "category": "Infrastructure diagrams · basic Python",
+          "tagline": "Describe services and their connections in a small Python program.",
+          "use": "Provider-specific nodes represent cloud and on-premises components. Python expressions link them, clusters group them and Graphviz renders the drawing.",
+          "why": "If several environments share a design, a loop or function can keep the repeated part consistent across drawings.",
+          "help": [
+            "Draw a load balancer feeding two application instances and a shared database for an architecture review.",
+            "Reuse one service group to illustrate what differs between a staging environment and production."
+          ],
+          "fit": "MIT-licensed Python library. Local rendering needs Python and Graphviz, and the free browser playground handles the setup for a trial. The picture reflects the script, so checking it against running infrastructure is a separate task.",
+          "try": "In 20 minutes, adapt the playground example to show one application node and one database. Add a second application node and verify both paths reach the same database in the exported image.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 5a9e8af2, dated 2026-11-02 UTC."
+        },
+        "zh": {
+          "category": "基础设施图 · 需要 Python 基础",
+          "tagline": "用一小段 Python 程序描述服务及其连接。",
+          "use": "可用各服务商的节点表示云端或本地组件，用 Python 表达式连线，用集群分组，再交给 Graphviz 绘图。",
+          "why": "多个环境采用相同设计时，可用循环或函数让多张图中重复出现的部分保持一致。",
+          "help": [
+            "为架构审阅绘制一个负载均衡器、两个应用实例和共享数据库的连接关系。",
+            "复用同一组服务，突出预发布与生产环境的差别。"
+          ],
+          "fit": "采用 MIT 许可的 Python 库。本地绘图需要 Python 和 Graphviz，初次体验可使用免费的浏览器练习环境。图中呈现的是脚本描述的结构，需要另行核对它与实际基础设施是否一致。",
+          "try": "用 20 分钟修改在线示例，先画一个应用节点和一个数据库，再添加第二个应用节点，检查导出的图上两条路径是否都通往同一数据库。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 5a9e8af2 的日期为 2026-11-02（UTC）。"
+        }
+      }
+    ]
   }
 ];
