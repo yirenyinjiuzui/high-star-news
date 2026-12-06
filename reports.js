@@ -6800,5 +6800,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-06",
+    "checkedAt": "2026-12-06 10:52",
+    "pick": {
+      "en": "If a blog already publishes a feed, subscribe directly with NetNewsWire on an Apple device. For a browser reader on your own server, choose FreshRSS for organizing and tagging articles or Miniflux for a focused unread queue. If the source lacks a feed, look for an RSSHub route. To combine two existing feeds or filter one by keyword, try RSS-Bridge.",
+      "zh": "博客本身提供订阅源时，在苹果设备上用 NetNewsWire 就能直接订阅。想把网页阅读器装在自己的服务器上，需要分类和标签可选 FreshRSS，重视未读队列与过滤可选 Miniflux。如果来源没有订阅源，可查 RSSHub 是否有对应路由。想把两个现成的源合起来，或按关键词筛选，可试 RSS-Bridge。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts for these five repositories were checked at 10:52 Shanghai time on December 6. All five are new to this archive. Four exceeded 10,000 stars. RSS-Bridge had 9,397 and was included for its feed transformations. Previous-day snapshots are unavailable, so daily gains cannot be calculated. Features and maintenance were checked against official project sources. Exercises are editorial suggestions. No recommended software was installed or run.",
+      "zh": "五个仓库的 star 数均为 12 月 6 日北京时间 10:52 核查的 GitHub API 精确值，均为本日报首次推荐。四个超过一万 star，RSS-Bridge 为 9,397，因其订阅转换功能破例收录。缺少这些项目的前日快照，无法计算日增量。功能与维护情况依据官方资料核查，练习为编辑建议。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "FreshRSS",
+        "repo": "FreshRSS/FreshRSS",
+        "stars": 16727,
+        "approx": false,
+        "evidence": "https://github.com/FreshRSS/FreshRSS/commit/8d879a5cef4338b6aa99d2d8f8ec4ef2c222f5bd",
+        "en": {
+          "category": "Self-hosted reader · basic server administration",
+          "tagline": "Collect updates from multiple publications and tag the articles worth keeping.",
+          "use": "FreshRSS collects feeds into a browser interface. It supports multiple users, categories, custom article tags and mobile clients through an API.",
+          "why": "Categories separate your sources by subject. Tags let you collect articles about one question across those categories.",
+          "help": [
+            "Collect university and library announcements in separate categories, then tag individual notices with deadlines.",
+            "Give two readers on one server their own accounts so that each can keep a separate unread list."
+          ],
+          "fit": "AGPL-3.0 web app for a PHP-capable host and a supported database. Budget for storage, updates and backups. Someone who wants to read just two blogs on one device may prefer a local app.",
+          "try": "On a ready instance, spend 20 minutes adding two public feeds to separate categories. Tag one entry from each with the same topic, then open the tag and check that both entries appear.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 8d879a5c, dated 2026-12-05 UTC."
+        },
+        "zh": {
+          "category": "自托管阅读器 · 需要基本服务器管理经验",
+          "tagline": "集中收取多家刊物的更新，给值得保留的文章加标签。",
+          "use": "FreshRSS 将订阅源汇集到网页界面，支持多用户、订阅分类、文章自定义标签，也能通过 API 接入移动客户端。",
+          "why": "可按主题给信息来源分类，再用标签把不同来源中回答同一问题的文章放到一起。",
+          "help": [
+            "分别归类学校和图书馆公告，再给有截止日期的通知统一加标签。",
+            "让两人在同一台服务器上各用一个账号，分别维护自己的未读列表。"
+          ],
+          "fit": "采用 AGPL-3.0 许可，需要支持 PHP 的主机和兼容数据库。要为存储、更新和备份留出资源。如果只在一台设备上读两个博客，本地应用更省事。",
+          "try": "在已就绪的实例上花 20 分钟，把两个公开订阅源放进不同分类，分别挑一篇文章加上相同的主题标签，再打开标签确认两篇都能找到。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 8d879a5c 的日期为 2026-12-05（UTC）。"
+        }
+      },
+      {
+        "name": "Miniflux",
+        "repo": "miniflux/v2",
+        "stars": 10010,
+        "approx": false,
+        "evidence": "https://github.com/miniflux/v2/commit/d41059cdb8f8ec6db0b4a6e0c4b482b51a644f8c",
+        "en": {
+          "category": "Minimal web reader · server and database basics",
+          "tagline": "Work through an unread queue from a desktop or phone browser.",
+          "use": "Miniflux reads RSS, Atom and JSON Feed, imports subscription lists in OPML format and supports keyboard navigation. Per-feed rules can include or exclude entries based on their text.",
+          "why": "It suits a regular reading routine when a few busy feeds would otherwise drown out the rest.",
+          "help": [
+            "Import the subscription list from an old reader and check a sample of the imported feeds.",
+            "Filter recurring digest posts from a busy publication while keeping its individual articles."
+          ],
+          "fit": "Apache-2.0 software. The self-hosted service uses a Go binary and PostgreSQL. Browsing works on mobile and desktop. Database upkeep is a real cost for a small personal installation, and an overly broad rule can hide wanted items.",
+          "try": "Spend 20 minutes on a ready instance with a test feed. Identify a recurring title prefix, draft a filter and compare it against five sample titles, including one article you want to keep.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was d41059cd, dated 2026-12-05 UTC."
+        },
+        "zh": {
+          "category": "轻量网页阅读器 · 需要服务器与数据库基础",
+          "tagline": "在电脑或手机浏览器里逐篇处理未读文章。",
+          "use": "Miniflux 支持 RSS、Atom 和 JSON Feed，可导入 OPML 格式的订阅清单，支持键盘导航，还能按单个订阅源的文本匹配规则保留或排除条目。",
+          "why": "如果少数高频订阅源容易淹没其他更新，用它过滤内容，再集中阅读会更方便。",
+          "help": [
+            "导入旧阅读器的订阅清单，抽查几个来源是否正常更新。",
+            "从高频刊物中过滤定期汇总帖，保留单篇文章。"
+          ],
+          "fit": "采用 Apache-2.0 许可，自托管服务使用 Go 可执行文件和 PostgreSQL。电脑和手机都可用浏览器阅读。个人部署也要维护数据库，过滤规则过宽还可能漏掉想看的内容。",
+          "try": "在已就绪的实例上花 20 分钟选一个测试订阅源，找出重复出现的标题前缀，拟一条过滤规则，用五个样例标题核对，其中包含一篇必须保留的文章。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 d41059cd 的日期为 2026-12-05（UTC）。"
+        }
+      },
+      {
+        "name": "NetNewsWire",
+        "repo": "Ranchero-Software/NetNewsWire",
+        "stars": 10597,
+        "approx": false,
+        "evidence": "https://github.com/Ranchero-Software/NetNewsWire/commit/09437a9208bf2d9e12b59d83928bfc1a6bffea65",
+        "en": {
+          "category": "Apple-device reader · beginner",
+          "tagline": "Follow blogs directly on a Mac, iPhone or iPad.",
+          "use": "The app downloads feeds, tracks unread articles and offers folders and stars. Optional sync services include iCloud and FreshRSS.",
+          "why": "Direct downloading makes this the simplest first trial in this edition for someone with a supported Apple device.",
+          "help": [
+            "Follow a low-volume personal blog and see its next post in the unread view.",
+            "Star a long essay during a quick scan, then reopen it from the starred list later."
+          ],
+          "fit": "Free MIT-licensed app for supported Apple operating systems. Direct subscriptions need network access to refresh and space for local articles. Optional third-party sync services have their own terms. Windows and Android users need another client.",
+          "try": "Spend 15 minutes subscribing to two blogs and placing them in one folder. Star an article, mark it read and find it again in Starred after it leaves the unread view.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 09437a92, dated 2026-12-06 UTC."
+        },
+        "zh": {
+          "category": "苹果设备阅读器 · 入门",
+          "tagline": "直接在 Mac、iPhone 或 iPad 上订阅博客。",
+          "use": "应用可直接下载订阅源，跟踪已读状态，并用文件夹和星标整理文章。需要同步时，可选择 iCloud 或 FreshRSS 等服务。",
+          "why": "已经有受支持的苹果设备时，直接下载订阅内容即可开始，是本期准备工作最少的选择。",
+          "help": [
+            "订阅更新不频繁的个人博客，下次发文时从未读视图找到它。",
+            "快速浏览时给一篇长文加星，稍后从星标列表重新打开。"
+          ],
+          "fit": "采用 MIT 许可的免费应用，适用于受支持的苹果操作系统。直接订阅需要联网刷新，并在本机留出文章存储空间。第三方同步服务另有条款，Windows 和 Android 用户需选其他客户端。",
+          "try": "用 15 分钟订阅两个博客并放入同一文件夹。给一篇文章加星、标为已读，等它移出未读视图后，再从星标列表找回。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 09437a92 的日期为 2026-12-06（UTC）。"
+        }
+      },
+      {
+        "name": "RSSHub",
+        "repo": "DIYgod/RSSHub",
+        "stars": 47547,
+        "approx": false,
+        "evidence": "https://github.com/DIYgod/RSSHub/commit/9eb89b934ca0d62da255cecb47cfca7b36ebd1ce",
+        "en": {
+          "category": "Feed generation · route parameters",
+          "tagline": "Turn a supported source into a feed URL your current reader can follow.",
+          "use": "RSSHub routes describe how to fetch entries from particular sources. Select a documented route, supply its parameters and subscribe to its URL on an instance that supports it.",
+          "why": "Useful when you want updates from one particular page or section and already have a reader you like.",
+          "help": [
+            "Follow new entries in a public publication section covered by a documented route.",
+            "Use two different section identifiers from the same route to keep their updates separate in your reader."
+          ],
+          "fit": "AGPL-3.0 service. A hosted instance needs only a browser and reader on your side. Self-hosting needs a running server and network access to the source. Availability varies by route and instance, and a source redesign can interrupt updates.",
+          "try": "Spend 20 minutes finding a documented route for a public source you read. Preview it, compare the latest three titles and links against the source page, then save the feed if it matches your intended section.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 9eb89b93, dated 2026-12-05 UTC."
+        },
+        "zh": {
+          "category": "生成订阅源 · 需要理解路由参数",
+          "tagline": "把受支持的信息来源转换为现有阅读器可订阅的网址。",
+          "use": "RSSHub 用路由定义怎样从特定来源读取条目。选择已有文档的路由，填入参数，在支持该路由的实例上取得网址并订阅。",
+          "why": "如果只想追踪某个页面或栏目，而且已经有常用阅读器，可以用它补上订阅源。",
+          "help": [
+            "用文档中已有的栏目路由追踪某个公开刊物的新条目。",
+            "给同一路由填入两个不同的栏目编号，在阅读器里分别查看两组更新。"
+          ],
+          "fit": "服务采用 AGPL-3.0 许可。使用现成实例只需浏览器和阅读器；自托管需要持续运行的服务器，并能访问内容来源。可用性因路由和实例而异，来源改版可能中断更新。",
+          "try": "用 20 分钟为一个常读的公开来源查找已有路由。预览结果，拿最近三条标题和链接与原网页对照，确认对应所需栏目后再保存订阅。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 9eb89b93 的日期为 2026-12-05（UTC）。"
+        }
+      },
+      {
+        "name": "RSS-Bridge",
+        "repo": "RSS-Bridge/rss-bridge",
+        "stars": 9397,
+        "approx": false,
+        "evidence": "https://github.com/RSS-Bridge/rss-bridge/commit/f522d67d0ff12535587c163734181954c7aa62bc",
+        "en": {
+          "category": "Feed conversion and filtering · browser forms",
+          "tagline": "Combine feeds or select entries by keyword before they reach your reader.",
+          "use": "Each bridge performs a specific conversion. FeedMergeBridge combines feeds, FilterBridge selects entries by keyword, and site-specific bridges can produce feeds from supported pages.",
+          "why": "Included below the usual 10,000-star threshold because it offers a form-based way to filter or merge feeds even when a reader lacks those features.",
+          "help": [
+            "Merge notices from two small community groups into one subscription for a shared noticeboard.",
+            "Preview a keyword-filtered event feed to see whether it keeps only the workshops you want."
+          ],
+          "fit": "Public-domain software under the Unlicense. Use a hosted instance with the required bridge enabled, or run the PHP web app on your own host. Hosting and fetching use resources. Keyword filters miss entries that use different wording.",
+          "try": "On an instance offering FilterBridge, spend 15 minutes entering a public events feed and one distinctive keyword. Compare the preview with the original list and look for one relevant item your filter missed.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was f522d67d, dated 2026-12-05 UTC."
+        },
+        "zh": {
+          "category": "订阅转换与过滤 · 浏览器表单即可入门",
+          "tagline": "在内容进入阅读器前合并订阅源，或按关键词筛选条目。",
+          "use": "每个桥接器负责一种转换。FeedMergeBridge 合并订阅源，FilterBridge 按关键词筛选条目，针对特定网站的桥接器可从受支持的页面生成订阅源。",
+          "why": "本期破例收录这个不足一万 star 的项目，因为即使阅读器缺少合并或过滤功能，也能通过表单完成这两项操作。",
+          "help": [
+            "把两个社区小组的公告合成一个订阅源，供共用公告栏使用。",
+            "预览经过关键词筛选的活动订阅，检查是否留下了想看的工作坊。"
+          ],
+          "fit": "采用 Unlicense 的公有领域软件。可使用已启用相应桥接器的实例，也可在自己的主机上运行 PHP 网页应用。托管和抓取会消耗资源，关键词过滤可能漏掉使用不同措辞的条目。",
+          "try": "在启用 FilterBridge 的实例上，用 15 分钟填入一个公开活动订阅源和一个有区分度的关键词。把预览与原清单对照，找找是否有相关条目被漏掉。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 f522d67d 的日期为 2026-12-05（UTC）。"
+        }
+      }
+    ]
   }
 ];
