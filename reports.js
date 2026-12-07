@@ -6979,5 +6979,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-07 14:22",
+    "pick": {
+      "en": "If a batch seems silent, use tqdm to count completed items. Choose Rich when the results need a readable table and Loguru when you need a record after the terminal closes. To investigate slow code, start with py-spy to find a busy call path. Scalene can then help distinguish work in a Python loop from work inside a library on a particular source line.",
+      "zh": "批处理一直没动静时，可用 tqdm 查看完成了多少项。要把结果排成易读表格，可选 Rich；要在终端关闭后还原运行经过，可选 Loguru。若问题是速度慢，先用 py-spy 找到繁忙的调用路径，再用 Scalene 查看具体源码行，区分 Python 循环和库内部的耗时。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts were checked between 14:21 and 14:22 Shanghai time on December 7. All five repositories exceed 10,000 stars and are new to this archive. Previous-day snapshots are unavailable, so daily gains cannot be calculated. Features and maintenance were checked against official sources. Exercises are editorial suggestions. No recommended software was installed or run.",
+      "zh": "五个仓库的 star 数均为 12 月 7 日北京时间 14:21 至 14:22 核查的 GitHub API 精确值，均超过一万 star，且均为本日报首次推荐。缺少这些项目的前日快照，无法计算日增量。功能与维护情况依据官方资料核查，练习为编辑建议。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "tqdm",
+        "repo": "tqdm/tqdm",
+        "stars": 31404,
+        "approx": false,
+        "evidence": "https://github.com/tqdm/tqdm/commit/9cf5a12b1f955468a17f0ba3c59092b23e4258ac",
+        "en": {
+          "category": "Loop progress · introductory Python",
+          "tagline": "Show how much of a batch has finished.",
+          "use": "Wrap an iterable in tqdm to show completed iterations and processing rate. When a total is known, the display can also estimate remaining time.",
+          "why": "A count gives someone waiting at the terminal a way to tell whether a batch is still advancing.",
+          "help": [
+            "Count files as a folder of photos is resized.",
+            "Count records from a stream whose final length is unknown."
+          ],
+          "fit": "Free open-source Python package for terminals and notebooks. A CPU is sufficient. The time estimate is less useful when later files are much larger. People investigating a slow function need timing evidence beyond a progress bar.",
+          "try": "Spend 15 minutes wrapping a loop over ten sample files. Set the unit to files, check that the final count matches the inputs and note how one large file changes the estimate.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 9cf5a12b, dated 2026-09-11 UTC."
+        },
+        "zh": {
+          "category": "循环进度 · Python 入门",
+          "tagline": "显示一批任务已经完成了多少。",
+          "use": "用 tqdm 包装可迭代对象，即可显示已完成次数与处理速率。已知总量时，还能估算剩余时间。",
+          "why": "等在终端前的人可以通过计数判断任务是否仍在推进。",
+          "help": [
+            "批量缩放照片时，显示已经处理的文件数。",
+            "读取总长度未知的数据流时，显示已读记录数。"
+          ],
+          "fit": "免费的开源 Python 包，可用于终端和笔记本，普通 CPU 即可。后续文件明显偏大时，剩余时间估计的参考价值有限。若要定位慢函数，还需采集耗时数据。",
+          "try": "花 15 分钟给遍历十个样本文件的循环加上进度条，以文件为单位。核对最终计数，并观察其中一个大文件怎样影响剩余时间估算。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 9cf5a12b 的日期为 2026-09-11（UTC）。"
+        }
+      },
+      {
+        "name": "Rich",
+        "repo": "Textualize/rich",
+        "stars": 58065,
+        "approx": false,
+        "evidence": "https://github.com/Textualize/rich/commit/3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+        "en": {
+          "category": "Terminal reports · basic Python",
+          "tagline": "Put the results of a run in a table you can scan.",
+          "use": "Rich renders tables, styled text, tracebacks and progress displays from Python. Table columns can align numbers and wrap long names to fit a terminal window.",
+          "why": "Use it when a run already records the right numbers but comparing lines of output is tedious.",
+          "help": [
+            "Show a row per input file with accepted and skipped record counts.",
+            "Put results from two validation runs side by side so the changed total is visible."
+          ],
+          "fit": "MIT-licensed library for Linux, macOS and Windows. A local Python environment and terminal suffice. Available colors depend on the terminal. For machine-readable results, keep a separate structured output.",
+          "try": "In 20 minutes, turn three sample result dictionaries into a Rich table. Right-align the two count columns, narrow the terminal and check that each number can still be matched to its file.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 3a109ccd, dated 2026-11-07 UTC."
+        },
+        "zh": {
+          "category": "终端报告 · Python 基础",
+          "tagline": "把一次运行的结果整理成一眼能读懂的表格。",
+          "use": "Rich 可将 Python 数据展示为表格、带样式的文本、异常回溯和进度条。表格列能对齐数字，较长名称可随终端宽度换行。",
+          "why": "如果脚本已经算出了需要的数字，逐行比较却很费眼，适合用它改善展示。",
+          "help": [
+            "每个输入文件占一行，并列显示接受和跳过的记录数。",
+            "把两次校验的结果并排列出，让变化的总数容易找到。"
+          ],
+          "fit": "MIT 许可库，支持 Linux、macOS 和 Windows，本地 Python 和终端即可。颜色取决于终端能力，需要让其他程序读取结果时，应另留结构化输出。",
+          "try": "用 20 分钟将三条结果字典排成 Rich 表格。让两列计数右对齐，缩窄终端，检查每个数字是否仍能对应到正确文件。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 3a109ccd 的日期为 2026-11-07（UTC）。"
+        }
+      },
+      {
+        "name": "Loguru",
+        "repo": "Delgan/loguru",
+        "stars": 24181,
+        "approx": false,
+        "evidence": "https://github.com/Delgan/loguru/commit/24e0d718e2447fd704629c50f42e1f763131b259",
+        "en": {
+          "category": "Run history · basic Python",
+          "tagline": "Leave a readable record of the steps a script reached.",
+          "use": "A shared logger can write events to the console and files with different severity thresholds. File sinks support rotation, retention and compression.",
+          "why": "A few named events can answer what happened during an unattended run after the terminal has closed.",
+          "help": [
+            "Record each import stage so a failed run shows which stage finished last.",
+            "Keep warnings visible on screen while saving informational messages to a run log."
+          ],
+          "fit": "MIT-licensed Python library. Local file logging needs a writable directory and space for retained files. Logging every item in a tight loop can generate excessive output. It suits event history better than fine-grained timing.",
+          "try": "Spend 20 minutes logging a start, one skipped item and a completion in a sample import. Send warnings to the console and all three events to a file. Reconstruct the run using just the file.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 24e0d718, dated 2026-12-06 UTC."
+        },
+        "zh": {
+          "category": "运行日志 · Python 基础",
+          "tagline": "记录脚本执行到了哪些步骤，方便事后回看。",
+          "use": "同一日志器可以按不同级别向终端和文件写入事件。写入文件时支持轮换、保留期限和压缩。",
+          "why": "无人值守的任务结束、终端关闭后，几条有明确含义的事件记录就能帮助还原经过。",
+          "help": [
+            "记录导入任务的每个阶段，失败后可查到最后完成的是哪一步。",
+            "在屏幕上突出警告，同时把普通进度消息存进运行日志。"
+          ],
+          "fit": "采用 MIT 许可。本地写日志需要可写目录和存储空间。在紧密循环里逐项记录可能产生大量输出。它适合回看事件经过，精细计时要用其他方法。",
+          "try": "花 20 分钟给示例导入任务记录开始、跳过一项、完成三条事件。让终端显示警告，文件保留全部三条，再仅凭日志文件还原经过。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 24e0d718 的日期为 2026-12-06（UTC）。"
+        }
+      },
+      {
+        "name": "py-spy",
+        "repo": "benfred/py-spy",
+        "stars": 15682,
+        "approx": false,
+        "evidence": "https://github.com/benfred/py-spy/commit/dd52a68d37ffc8eb7a2b6da02f3c9c21dec0a043",
+        "en": {
+          "category": "CPU sampling · command-line familiarity",
+          "tagline": "See which call paths recur while a Python job runs.",
+          "use": "py-spy samples a supported CPython process from outside it. The top view shows active functions and record produces a flame graph from sampled stacks.",
+          "why": "It can narrow an investigation to one branch of the call tree before you edit any of the program's functions.",
+          "help": [
+            "Inspect your local batch conversion while it is busy to see which function appears repeatedly.",
+            "Save a flame graph for a representative workload and identify a wide stack to investigate."
+          ],
+          "fit": "MIT-licensed tool for supported CPython versions on Linux, macOS, Windows and FreeBSD. Sampling needs permission to inspect the process. Very short jobs may yield too few samples to rank functions reliably.",
+          "try": "Spend 20 minutes profiling a local script you own that works for several seconds. Launch it with `py-spy record -o profile.svg -- python myprogram.py`, open the SVG and trace a wide frame back to its caller.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was dd52a68d, dated 2026-11-19 UTC."
+        },
+        "zh": {
+          "category": "CPU 采样 · 需要命令行经验",
+          "tagline": "在 Python 任务运行时查看哪些调用路径反复出现。",
+          "use": "py-spy 从外部对受支持的 CPython 进程采样。top 视图显示活跃函数，record 把采样到的调用栈汇成火焰图。",
+          "why": "在改动函数之前，可以先把排查范围缩小到调用树上的某一条分支。",
+          "help": [
+            "在本地批量转换运行期间，观察哪个函数反复出现。",
+            "用有代表性的输入保存火焰图，选出一条较宽的调用路径进一步排查。"
+          ],
+          "fit": "MIT 许可工具，适用于 Linux、macOS、Windows 和 FreeBSD 上受支持的 CPython 版本。采样需要读取进程的权限，过短的任务可能得不到足够样本来可靠排序。",
+          "try": "花 20 分钟分析一个由自己控制、会持续工作数秒的本地脚本。通过 `py-spy record -o profile.svg -- python myprogram.py` 启动它，打开 SVG，沿着一个较宽的栈帧找到调用方。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 dd52a68d 的日期为 2026-11-19（UTC）。"
+        }
+      },
+      {
+        "name": "Scalene",
+        "repo": "plasma-umass/scalene",
+        "stars": 13575,
+        "approx": false,
+        "evidence": "https://github.com/plasma-umass/scalene/commit/df36d924c9284b9589cc21dd2bb0134d9d110f9d",
+        "en": {
+          "category": "Line-level profiling · intermediate Python",
+          "tagline": "Find which source lines use CPU time or allocate memory.",
+          "use": "Scalene attributes sampled work to source lines and distinguishes time in Python from time in native code. On supported platforms its memory profile can reveal allocations concentrated at a particular line.",
+          "why": "Useful after you know which function is slow but need to decide whether to investigate a Python loop or a call into a library.",
+          "help": [
+            "Check whether parsing rows or converting the parsed rows consumes most of the CPU time.",
+            "Inspect the allocation profile where a batch job builds an intermediate list."
+          ],
+          "fit": "Apache-2.0 Python profiler. A CPU-only local run suffices for the exercise. Profiling features vary by OS and hardware. Representative inputs matter, and external AI services for optional suggestions can have separate costs.",
+          "try": "Spend 25 minutes on a representative script using `scalene run myprogram.py` and `scalene view`. Pick the busiest line, identify whether its time is in Python or native code, then repeat with the same input to check consistency.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was df36d924, dated 2026-11-26 UTC."
+        },
+        "zh": {
+          "category": "逐行性能分析 · 需要一定 Python 经验",
+          "tagline": "查找哪些源码行消耗 CPU 时间或分配内存。",
+          "use": "Scalene 将采样到的工作归到源码行，并区分 Python 和原生代码的耗时。在支持内存分析的平台上，还能看到分配集中在哪一行。",
+          "why": "已经知道哪个函数慢，却不清楚应检查 Python 循环还是库调用时，适合用它进一步定位。",
+          "help": [
+            "检查逐行解析和转换解析结果这两个步骤，哪一步占用了更多 CPU 时间。",
+            "在批处理创建中间列表的位置，查看对应的内存分配记录。"
+          ],
+          "fit": "采用 Apache-2.0 许可。此处练习只需本地 CPU，分析能力因操作系统和硬件而异。输入需要有代表性，可选的外部 AI 建议服务可能另外收费。",
+          "try": "用 25 分钟对代表性脚本执行 `scalene run myprogram.py`，再用 `scalene view` 查看结果。选最忙的一行，判断时间花在 Python 还是原生代码，再用同一输入复测。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 df36d924 的日期为 2026-11-26（UTC）。"
+        }
+      }
+    ]
   }
 ];
