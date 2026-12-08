@@ -7158,5 +7158,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-08 14:20",
+    "pick": {
+      "en": "Choose by how readers use the content. Hugo gives them topic pages across a growing archive. Jekyll suits a chronological journal. Build Awesome (Eleventy) can bring existing Markdown and HTML under one layout. Astro fits an article that needs an interactive calculator, while Docusaurus lets readers choose instructions for their installed release.",
+      "zh": "按读者找内容的方式选工具。文章要按主题交叉归档，可用 Hugo；按日期读日志，可用 Jekyll。已有 Markdown 和 HTML 要统一版式，可选 Build Awesome（Eleventy）。文章里需要一个交互计算器，可选 Astro。读者要按已安装版本查操作说明，则适合 Docusaurus。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts were checked between 14:19 and 14:20 Shanghai time on December 8. All five repositories exceed 10,000 stars and appear here for the first time. Previous-day snapshots are unavailable, so daily gains cannot be calculated. Features and maintenance were checked against official project sources. Exercises are editorial suggestions. No recommended software was installed or run.",
+      "zh": "五个仓库的 star 数均为 12 月 8 日北京时间 14:19 至 14:20 核查的 GitHub API 精确值，均超过一万 star，且均为本日报首次推荐。缺少前日快照，无法计算日增量。功能与维护情况依据官方项目资料核查，练习为编辑建议。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "Hugo",
+        "repo": "gohugoio/hugo",
+        "stars": 90663,
+        "approx": false,
+        "evidence": "https://github.com/gohugoio/hugo/commit/2cb80348b17ecc7341d4f7cf1f1fe32f38346f03",
+        "en": {
+          "category": "Article archives · Markdown and a terminal",
+          "tagline": "Give an article several routes into the same archive.",
+          "use": "Hugo renders content with templates. Taxonomies such as tags group related pages, and language-specific content can be built into the same site.",
+          "why": "Choose it when the same item belongs in several reading lists. Editing its tags can update the lists without copying the article.",
+          "help": [
+            "Collect every field note tagged rainfall on one topic page.",
+            "Keep Chinese and English editions of a guide under separate language paths."
+          ],
+          "fit": "Apache-2.0 generator with local builds for Windows, macOS and Linux. A basic site needs the Hugo executable and suitable templates. Check theme dependencies before choosing one. Editing custom layouts requires familiarity with Go template syntax.",
+          "try": "In 20 minutes with a starter that displays tags, create two published posts sharing a tag. Preview its topic page, change one post's tag and check which article moves.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 2cb80348, dated 2026-12-07 UTC."
+        },
+        "zh": {
+          "category": "文章归档 · 需要 Markdown 和终端基础",
+          "tagline": "让读者能从不同入口找到同一篇文章。",
+          "use": "Hugo 用模板渲染内容。标签等分类体系可汇集相关页面，不同语言的内容也能构建到同一站点。",
+          "why": "如果一篇文章要进入多个专题，修改标签即可更新各专题列表，省去复制正文的工作。",
+          "help": [
+            "把所有标有“降雨”的观测笔记集中到一个专题页。",
+            "在不同语言路径下组织同一指南的中英文版本。"
+          ],
+          "fit": "采用 Apache-2.0 许可，可在 Windows、macOS 和 Linux 本地构建。基础站点需要 Hugo 可执行文件和相应模板，选主题前要看其依赖。自定义布局需要了解 Go 模板语法。",
+          "try": "用一个能显示标签的起始模板，花 20 分钟创建两篇共享同一标签的非草稿文章。预览专题页，再改其中一篇的标签，检查哪篇文章移出了列表。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 2cb80348 的日期为 2026-12-07（UTC）。"
+        }
+      },
+      {
+        "name": "Astro",
+        "repo": "withastro/astro",
+        "stars": 64605,
+        "approx": false,
+        "evidence": "https://github.com/withastro/astro/commit/5219908e0f09d31097b98c5952d5b341fe091709",
+        "en": {
+          "category": "Content sites with interactive components · web development basics",
+          "tagline": "Add a working control to an otherwise static article.",
+          "use": "Astro renders components into HTML. Client directives let a particular UI component load its browser-side code, for example when that component becomes visible.",
+          "why": "Useful when the text should be readable immediately and only one part of the page needs interaction.",
+          "help": [
+            "Put a unit converter beside a worked example so readers can try another input.",
+            "Add a filterable catalog to a site whose article pages consist mostly of text and images."
+          ],
+          "fit": "MIT-licensed framework. A supported Node.js environment builds the site, or a browser starter can be used for a trial. Interactive components add browser code and may need a framework integration. A plain journal has little need for that extra work.",
+          "try": "In 25 minutes, open a starter with a UI framework already configured. Place a counter beside a paragraph and enable it with `client:visible`. Check that the paragraph remains readable with JavaScript off and the counter works with it on.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 5219908e, dated 2026-12-07 UTC."
+        },
+        "zh": {
+          "category": "带交互组件的内容站 · 需要网页开发基础",
+          "tagline": "给一篇静态文章加一个可操作的小控件。",
+          "use": "Astro 把组件渲染成 HTML。通过客户端指令，可以让特定界面组件加载浏览器端代码，例如在该组件进入可视区域时加载。",
+          "why": "适合正文可以直接阅读、仅局部需要交互的页面。",
+          "help": [
+            "在计算示例旁放一个单位换算器，让读者换个数值试算。",
+            "给以图文为主的文章站添加一份可筛选的目录。"
+          ],
+          "fit": "采用 MIT 许可。构建需要受支持的 Node.js 环境，也可用在线模板试用。交互组件会增加浏览器端代码，可能还需配置框架集成。纯文字日记通常用不到这些额外步骤。",
+          "try": "花 25 分钟打开一个已配置界面框架的起始项目。在段落旁放一个计数器，用 `client:visible` 启用。关闭 JavaScript 检查正文能否阅读，再打开它测试计数器。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 5219908e 的日期为 2026-12-07（UTC）。"
+        }
+      },
+      {
+        "name": "Build Awesome (Eleventy)",
+        "repo": "11ty/buildawesome",
+        "stars": 20074,
+        "approx": false,
+        "evidence": "https://github.com/11ty/buildawesome/commit/69a4a10ffa9a51b9477e51026567f753ee34ca05",
+        "en": {
+          "category": "Markdown and HTML migration · basic templates",
+          "tagline": "Turn a folder of existing pages into a small, consistently formatted site.",
+          "use": "The generator accepts several template languages, including Markdown, HTML, Liquid and Nunjucks. Shared layouts wrap pages, and collections let an index list related entries.",
+          "why": "A good starting point when one folder already contains hand-written HTML and another contains Markdown notes.",
+          "help": [
+            "Reuse a navigation header on notes written by different contributors.",
+            "Generate a reading list from all pages tagged as book notes."
+          ],
+          "fit": "MIT-licensed core with a Node.js build step. The generated HTML can be served from static hosting, whose costs depend on the provider. You supply the navigation and layout rules, so a ready-made documentation portal takes less design work for some teams.",
+          "try": "Spend 20 minutes building a folder containing one Markdown page and one HTML page. Add a link between them, then change the Markdown heading and verify the rebuilt page and link in the local preview.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 69a4a10f, dated 2026-12-07 UTC."
+        },
+        "zh": {
+          "category": "迁移 Markdown 与 HTML · 需要基本模板知识",
+          "tagline": "把已有页面文件夹整理成版式一致的小站。",
+          "use": "它能处理 Markdown、HTML、Liquid、Nunjucks 等多种输入。共享布局为页面提供统一外观，集合可用来在索引页列出相关条目。",
+          "why": "如果一个目录里是手写 HTML，另一个目录里是 Markdown 笔记，可以逐步把它们整理到一起。",
+          "help": [
+            "给不同作者的笔记复用同一个导航栏。",
+            "根据标为读书笔记的页面生成阅读清单。"
+          ],
+          "fit": "核心采用 MIT 许可，用 Node.js 构建。生成的 HTML 可放在静态主机上，费用取决于服务商。导航和布局规则需自行设置，已有成套文档模板的方案可能更省设计工作。",
+          "try": "花 20 分钟构建一个含一页 Markdown 和一页 HTML 的目录。添加跨页链接，再修改 Markdown 标题，在本地预览里核对新标题和链接。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 69a4a10f 的日期为 2026-12-07（UTC）。"
+        }
+      },
+      {
+        "name": "Jekyll",
+        "repo": "jekyll/jekyll",
+        "stars": 51819,
+        "approx": false,
+        "evidence": "https://github.com/jekyll/jekyll/commit/97c3bdc822df9d5bea4c269b29a28de5a5e29d70",
+        "en": {
+          "category": "Dated blogs · Markdown and Ruby setup",
+          "tagline": "Publish posts in date order using familiar text files.",
+          "use": "Jekyll combines Markdown, front matter and Liquid layouts. Dated files in `_posts` become posts that a template can list on the home page.",
+          "why": "A dated file convention is useful for a project diary where chronology is the main way readers browse.",
+          "help": [
+            "Keep one release diary entry per week and list the newest entry first.",
+            "Reuse an existing Liquid post layout while revising the contents of an older blog."
+          ],
+          "fit": "MIT-licensed Ruby generator. Local development requires compatible Ruby and gems, commonly managed with Bundler. Static hosting is separate. A team that only maintains Node.js tooling would need to support an additional build environment.",
+          "try": "In 20 minutes on a configured starter, add two posts with different past dates and a title in each file's front matter. Preview the home page, check the ordering and follow both links.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 97c3bdc8, dated 2026-10-13 UTC."
+        },
+        "zh": {
+          "category": "按日期归档的博客 · 需要 Markdown 和 Ruby 环境",
+          "tagline": "用熟悉的文本文件写文章，并按日期组织博客。",
+          "use": "Jekyll 将 Markdown、文首元数据和 Liquid 布局组合起来。放在 `_posts` 下按日期命名的文件会成为文章，模板可在首页列出它们。",
+          "why": "如果读者主要按时间浏览项目日志，用日期命名文件就能自然组织内容。",
+          "help": [
+            "每周写一篇发布日志，在首页优先列出最新一篇。",
+            "整理旧博客内容时继续复用原有 Liquid 文章布局。"
+          ],
+          "fit": "采用 MIT 许可的 Ruby 生成器。本地开发需要兼容的 Ruby 和相关 gem，通常用 Bundler 管理。托管另计；只维护 Node.js 工具的团队需要多维护一套构建环境。",
+          "try": "在已配置的起始项目中花 20 分钟添加两篇过去不同日期的文章，并在各自的文首元数据中填写标题。预览首页，核对排序，逐个打开链接。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 97c3bdc8 的日期为 2026-10-13（UTC）。"
+        }
+      },
+      {
+        "name": "Docusaurus",
+        "repo": "meta/docusaurus",
+        "stars": 66870,
+        "approx": false,
+        "evidence": "https://github.com/meta/docusaurus/commit/1223ca77b185b984d6e92a8caf9fa6794adba545",
+        "en": {
+          "category": "Versioned documentation · Markdown and Node.js",
+          "tagline": "Keep instructions for an older release available while revising the next edition.",
+          "use": "Docusaurus builds documentation with navigation sidebars. Its versioning command snapshots a documentation set, and configured version navigation lets readers select the relevant release.",
+          "why": "Choose it when an accurate answer depends on which release the reader has installed.",
+          "help": [
+            "Keep an older configuration example accessible after an option changes name.",
+            "Group installation, migration and reference material in the same navigable manual."
+          ],
+          "fit": "MIT-licensed generator with a Node.js build and React-based customization. More snapshots mean more pages to build and maintain. A short manual with one supported release may need only the current docs.",
+          "try": "Spend 25 minutes in a starter with version navigation enabled. Snapshot a sample page as 1.0, rename an example option in the current docs and use the version selector to verify that both spellings remain available in the right versions.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 1223ca77, dated 2026-12-04 UTC."
+        },
+        "zh": {
+          "category": "多版本文档 · 需要 Markdown 与 Node.js 基础",
+          "tagline": "修订下一版说明时，仍让旧版本用户找到适用的步骤。",
+          "use": "Docusaurus 生成带侧栏导航的文档站。版本命令可为一套文档保存快照，配置版本导航后，读者可以选择适用的发布版本。",
+          "why": "如果同一问题的正确答案取决于读者安装的版本，可以优先选它。",
+          "help": [
+            "某个配置项改名后，让旧版用户仍能访问原先的配置示例。",
+            "把安装、迁移和参考资料组织成一份可以通过侧栏浏览的手册。"
+          ],
+          "fit": "采用 MIT 许可，用 Node.js 构建，可用 React 定制。保存的版本越多，需要构建和维护的页面也越多。只支持一个版本的简短手册通常保留当前文档即可。",
+          "try": "花 25 分钟在已启用版本导航的起始项目中，把示例页保存为 1.0 快照。在当前文档中修改示例配置项名称，用版本选择器核对新旧写法是否各自出现在正确版本。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 1223ca77 的日期为 2026-12-04（UTC）。"
+        }
+      }
+    ]
   }
 ];
