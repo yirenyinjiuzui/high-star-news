@@ -7337,5 +7337,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-09 09:53",
+    "pick": {
+      "en": "Choose by what you want to hand someone at the end. For a printed part, start with MuseScore Studio. For a beat with a bass line, try LMMS. Sonic Pi turns an editable loop into a live instrument. On a web page, Tone.js can play notes the visitor chooses, while wavesurfer.js helps the visitor find a phrase in a recording.",
+      "zh": "按最后想交付的东西来选。给人演奏的印刷分谱用 MuseScore Studio，鼓点配低音线的编曲可试 LMMS。想一边演奏一边改循环，用 Sonic Pi。在网页里，Tone.js 可以播放读者选的音符，wavesurfer.js 则方便读者在已有录音中找到一个乐句。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts were checked between 09:52 and 09:53 Shanghai time on December 9. All five repositories exceed 10,000 stars and appear here for the first time. Previous-day snapshots are unavailable, so daily gains cannot be calculated. Features and maintenance were checked against official sources. Exercises are editorial suggestions. No recommended software was installed or run.",
+      "zh": "五个仓库的 star 数均为 12 月 9 日北京时间 09:52 至 09:53 核查的 GitHub API 精确值，均超过一万 star，且均为本日报首次推荐。缺少这些项目的前日快照，无法计算日增量。功能与维护情况依据官方资料核查，练习为编辑建议。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "MuseScore Studio",
+        "repo": "musescore/MuseScore",
+        "stars": 15566,
+        "approx": false,
+        "evidence": "https://github.com/musescore/MuseScore/commit/9d240ef7a0ccfc1ee2c18d506444921a33d60d2c",
+        "en": {
+          "category": "Music notation · basic staff reading",
+          "tagline": "Write a part that another musician can read on paper.",
+          "use": "Enter pitches, durations and rests on a staff, listen to the score, and print or export a PDF. MusicXML lets you exchange editable notation with other score editors.",
+          "why": "A score makes it possible to check two different things before rehearsal: how the phrase sounds and how clearly it reads.",
+          "help": [
+            "Prepare a four-bar rhythm exercise with a rest the player must count.",
+            "Give a collaborator both a printable part and an editable version for changing the melody."
+          ],
+          "fit": "Free GPL-3.0 desktop application for Windows, macOS and Linux. A keyboard and mouse suffice for entry, and audio output is useful for playback. Printed notation is its strength. Mixing a recorded performance calls for different tools.",
+          "try": "In 20 minutes, enter four bars of your own melody, replace one note with a rest and play it back. Export a PDF and check the rest, bar lines and final note at print size.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 9d240ef7, dated 2026-12-08 UTC."
+        },
+        "zh": {
+          "category": "乐谱编辑 · 需要基本读谱能力",
+          "tagline": "给演奏者写一份拿到纸上就能读的谱子。",
+          "use": "在五线谱上录入音高、时值和休止符，回放后可打印或导出 PDF。通过 MusicXML 可以和其他制谱软件交换可编辑乐谱。",
+          "why": "排练前可以分别检查乐句听起来是否正确，以及谱面是否易读。",
+          "help": [
+            "编写四小节节奏练习，留一处需要演奏者数拍的休止符。",
+            "给合作者一份可打印的声部谱，再给一份便于修改旋律的可编辑文件。"
+          ],
+          "fit": "免费的 GPL-3.0 桌面应用，支持 Windows、macOS 和 Linux。键盘和鼠标即可录入，回放时需要音频输出。擅长制作印刷乐谱，给实录演奏混音则需要其他工具。",
+          "try": "用 20 分钟录入四小节自创旋律，把一个音换成休止符并回放。导出 PDF，按打印尺寸检查休止符、小节线和最后一个音。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 9d240ef7 的日期为 2026-12-08（UTC）。"
+        }
+      },
+      {
+        "name": "LMMS",
+        "repo": "LMMS/lmms",
+        "stars": 10802,
+        "approx": false,
+        "evidence": "https://github.com/LMMS/lmms/commit/dc2b71ed99efc3701fb1330cd3b5d709132a0466",
+        "en": {
+          "category": "Pattern-based production · beginner",
+          "tagline": "Arrange a beat and a melody on the same timeline.",
+          "use": "The beat editor builds repeating patterns, the piano roll edits note pitch and length, and the song editor arranges those parts. Mixer channels let you balance their levels.",
+          "why": "A short loop is easy to revise by ear when drum hits and melody notes remain independently editable.",
+          "help": [
+            "Sketch two versions of a drum fill and place them at the ends of different phrases.",
+            "Lower the accompaniment while leaving the lead melody at its original level."
+          ],
+          "fit": "Free desktop workstation for Windows, macOS and Linux. Built-in instruments and an audio output are enough for a first loop. Large arrangements and third-party instruments require more resources. Preparing a printed part is easier in a notation editor.",
+          "try": "Spend 25 minutes making a one-bar drum pattern and a four-note bass line. Repeat them in the song editor, change the final drum hit and listen for the difference between the two passes.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was dc2b71ed, dated 2026-12-06 UTC."
+        },
+        "zh": {
+          "category": "节奏与旋律编排 · 入门",
+          "tagline": "把鼓点和旋律编排在同一条时间线上。",
+          "use": "节奏编辑器用于制作重复节奏型，钢琴卷帘用于编辑音高和时值，歌曲编辑器负责安排段落。可用混音通道调整各部分音量。",
+          "why": "鼓点和旋律音符能分别修改，适合边听边调整一段短循环。",
+          "help": [
+            "写两个鼓花，分别放到不同乐句的结尾。",
+            "调低伴奏，同时保持主旋律音量。"
+          ],
+          "fit": "免费的桌面音乐工作站，支持 Windows、macOS 和 Linux。用内置乐器和音频输出即可制作第一个循环。大型编曲和第三方乐器需要更多资源，制作印刷分谱则用制谱软件更直接。",
+          "try": "花 25 分钟做一小节鼓点和四个音的低音线，在歌曲编辑器中重复排列，再改最后一个鼓点，听两遍节奏的区别。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 dc2b71ed 的日期为 2026-12-06（UTC）。"
+        }
+      },
+      {
+        "name": "Sonic Pi",
+        "repo": "sonic-pi-net/sonic-pi",
+        "stars": 12316,
+        "approx": false,
+        "evidence": "https://github.com/sonic-pi-net/sonic-pi/commit/85db33cb29a6bff1c74e19c28e5dc1c5361fcc5d",
+        "en": {
+          "category": "Live coding · beginner",
+          "tagline": "Change a rhythm by editing the code that plays it.",
+          "use": "Sonic Pi sequences synth notes and samples with timed instructions. A named live loop can repeat a phrase while you revise its next iteration.",
+          "why": "Timing becomes audible. Changing one delay lets a learner hear what a loop interval does while keeping the pitches fixed.",
+          "help": [
+            "Teach repetition by turning a single note into a steady pulse.",
+            "Audition a different synth sound on the same short phrase during a rehearsal."
+          ],
+          "fit": "Free standalone instrument with a web edition and desktop options for Windows, macOS and Linux. Use headphones or speakers. The DAW plugin is a separate paid product. People who prefer drawing notes may find a piano roll more comfortable.",
+          "try": "In 15 minutes, open a live-loop example, keep its pitch fixed and halve one sleep interval. Predict the change before running the revision, then listen and restore the original timing.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 85db33cb, dated 2026-12-09 UTC."
+        },
+        "zh": {
+          "category": "实时音乐编程 · 入门",
+          "tagline": "通过修改正在演奏的代码改变节奏。",
+          "use": "Sonic Pi 用带时间间隔的指令编排合成器音符和采样。命名的实时循环会反复演奏乐句，方便在演奏中修改下一轮。",
+          "why": "时间间隔的变化能直接听出来。保持音高不变，只改一处等待时间，就能听懂循环间隔的作用。",
+          "help": [
+            "把单个音改成稳定重复的脉冲，用来讲解循环。",
+            "在排练时给同一乐句换一种合成音色，当场试听。"
+          ],
+          "fit": "独立乐器可免费使用，提供网页版及 Windows、macOS 和 Linux 桌面版。需要耳机或扬声器，DAW 插件是单独收费的产品。习惯用鼠标画音符的人可能更适应钢琴卷帘。",
+          "try": "用 15 分钟打开一个实时循环示例，保持音高不变，把一处等待时间减半。先预测节奏变化，再运行修改后的版本试听，最后恢复原节奏。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 85db33cb 的日期为 2026-12-09（UTC）。"
+        }
+      },
+      {
+        "name": "Tone.js",
+        "repo": "Tonejs/Tone.js",
+        "stars": 15036,
+        "approx": false,
+        "evidence": "https://github.com/Tonejs/Tone.js/commit/8a5f0c8db4a3c3bda1f6f5a483dbbb450d51c126",
+        "en": {
+          "category": "Browser instruments · JavaScript basics",
+          "tagline": "Make a web control produce a note when someone plays it.",
+          "use": "Tone.js wraps Web Audio with synthesizers, effects and musical scheduling. A synth can trigger a named pitch for a duration such as an eighth note, while the transport coordinates repeated events.",
+          "why": "It suits lessons where the reader should hear the consequence of a choice, such as selecting the second note of an interval.",
+          "help": [
+            "Build two buttons for comparing the sound of a major and a minor third.",
+            "Keep a metronome and a short arpeggio synchronized as the tempo changes."
+          ],
+          "fit": "MIT-licensed JavaScript framework for a browser with Web Audio support. It needs a page, audio output and a user gesture to start the audio context in typical browsers. A musician seeking a ready-made desktop sequencer would face extra development work.",
+          "try": "Spend 20 minutes adapting the README synth example to two buttons. After the user's first click starts audio, have one button play C4 and the other E4. Check both notes on a second browser if available.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 8a5f0c8d, dated 2026-12-05 UTC."
+        },
+        "zh": {
+          "category": "网页乐器 · 需要 JavaScript 基础",
+          "tagline": "让读者按下网页控件就能奏出一个音。",
+          "use": "Tone.js 基于 Web Audio 提供合成器、效果器与音乐事件调度。合成器可以按指定音高和八分音符等时值发声，时间轴则协调重复事件。",
+          "why": "适合把选择结果变成声音的教学页面，例如让读者选择音程中的第二个音并试听。",
+          "help": [
+            "制作两个按钮，让读者对比大三度与小三度。",
+            "在调节速度时，让节拍器和短琶音保持同步。"
+          ],
+          "fit": "采用 MIT 许可，适用于支持 Web Audio 的浏览器。需要网页和音频输出，常见浏览器还要求用户先点击以启动音频上下文。只想直接使用桌面编曲器的人要额外承担开发工作。",
+          "try": "花 20 分钟把 README 的合成器示例改成两个按钮。用户首次点击启动音频后，让两个按钮分别播放 C4 和 E4；条件允许时再换一个浏览器试听。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 8a5f0c8d 的日期为 2026-12-05（UTC）。"
+        }
+      },
+      {
+        "name": "wavesurfer.js",
+        "repo": "katspaugh/wavesurfer.js",
+        "stars": 10495,
+        "approx": false,
+        "evidence": "https://github.com/katspaugh/wavesurfer.js/commit/696609448e5a8a6da1371b4dcce01cf9e52147ce",
+        "en": {
+          "category": "Waveform playback · JavaScript basics",
+          "tagline": "Give an existing recording a waveform that listeners can navigate.",
+          "use": "The library pairs waveform rendering with playback in a web page. Its Regions plugin marks time ranges, so the listener can return to a particular phrase.",
+          "why": "Useful for reviewing a take when a note like “listen to the second entrance” needs a precise location.",
+          "help": [
+            "Mark a difficult entrance in a rehearsal recording for repeated review.",
+            "Give a language learner a visible range for one sentence in a short audio lesson."
+          ],
+          "fit": "BSD-3-Clause browser library. A page must be able to load the audio file. Decoding long recordings can consume substantial browser memory, so precomputed peaks are worth considering for large files. Composing new notes requires a separate tool.",
+          "try": "In 20 minutes, open the official Regions example with a short practice clip. Mark one phrase, play the range and adjust its start until the first attack is audible without including the preceding phrase.",
+          "maintenance": "The repository was unarchived when checked. Its latest default-branch commit was 69660944, dated 2026-12-07 UTC."
+        },
+        "zh": {
+          "category": "波形回放 · 需要 JavaScript 基础",
+          "tagline": "给已有录音加上可定位播放的波形。",
+          "use": "该库在网页上绘制波形并回放音频。Regions 插件可以标记时间段，让听者回到某个指定乐句。",
+          "why": "复听录音时，可以把“听第二次进拍”这样的意见对应到具体时间段。",
+          "help": [
+            "在排练录音里标记难把握的进拍位置，方便反复复听。",
+            "在短音频课程里，为学习者标出一句话对应的波形区域。"
+          ],
+          "fit": "采用 BSD-3-Clause 许可的浏览器库。页面必须能加载音频文件。长录音的解码可能占用大量浏览器内存，大文件可考虑预先计算波形峰值。创作新音符需使用其他工具。",
+          "try": "用 20 分钟在官方 Regions 示例中试一段短练习录音。标记一个乐句，播放选区，微调起点，直到既能听见第一个音的起音，又不会带入前一乐句。",
+          "maintenance": "核查时仓库未归档。默认分支最近提交 69660944 的日期为 2026-12-07（UTC）。"
+        }
+      }
+    ]
   }
 ];
