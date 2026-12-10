@@ -7516,5 +7516,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-10 15:07",
+    "pick": {
+      "en": "Imagine building an index of workshop dates. Check where the dates first appear. A JSON calendar feed points to Requests. Dates already in the HTML are easy to select with Cheerio. If choosing a city makes them appear, use Puppeteer to reproduce that interaction. For a whole archive, Scrapy can follow the next page in Python, while Crawlee lets a Node.js team choose between plain HTTP and a browser for each job.",
+      "zh": "假设你要整理一份工作坊日程索引。先看日期最早出现在哪里。有 JSON 日历接口，可以用 Requests 读取。原始 HTML 已经写明日期，用 Cheerio 选取即可。要选完城市才出现日期，就用 Puppeteer 重现这一步。要整理整座档案库，Python 用户可以用 Scrapy 逐页跟进，Node.js 团队则可以用 Crawlee 按任务选用普通 HTTP 请求或浏览器。"
+    },
+    "note": {
+      "en": "Checked on December 10 between 15:04 and 15:07 Shanghai time. Stars are exact counts returned by the GitHub API for these five repositories during the check. All exceed 10,000 and are new to this archive. We lack December 9 snapshots for these projects, so daily gains cannot be calculated. Features and maintenance reflect official documentation and commit records. The recommendations and exercises are editorial suggestions. We did not install or run the projects.",
+      "zh": "12 月 10 日北京时间 15:04 至 15:07 核查。星标数为核查期间 GitHub API 返回的这五个仓库的精确值，均超过一万，且均为本日报首次推荐。缺少这些项目 12 月 9 日的快照，无法计算日增量。功能与维护记录依据官方文档和提交历史核查。选型和练习为编辑建议，本次未安装或运行这些项目。"
+    },
+    "projects": [
+      {
+        "name": "Requests",
+        "repo": "psf/requests",
+        "stars": 54892,
+        "approx": false,
+        "evidence": "https://github.com/psf/requests/commit/76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+        "en": {
+          "category": "HTTP client · basic Python",
+          "tagline": "Read a structured feed and check the response before saving a row.",
+          "use": "Pass query parameters separately from the URL, inspect the HTTP status and headers, and decode JSON. A Session can reuse connections and retain cookies across requests.",
+          "why": "An API can send an error description as perfectly valid JSON. Checking the HTTP status first keeps an error message out of your calendar.",
+          "help": [
+            "Request one month of events from a calendar API and save each event ID and start time.",
+            "Check the content type of a scheduled CSV download before handing it to a spreadsheet importer."
+          ],
+          "fit": "Free Apache-2.0 library for Python 3.10+ on Windows, macOS and Linux. A small script needs network access and little else. Service quotas and charges depend on the provider. Calls block while waiting, and pages that require JavaScript need a browser.",
+          "try": "In 15 minutes, fetch a JSON file from a local test server with a five-second timeout. Call raise_for_status() before json() and print one field. Change the path to a missing file and check that the 404 stops the import.",
+          "maintenance": "The repository was active at review. Default branch commit 76dfda3d on 2026-12-03 (UTC) updated two GitHub Actions dependencies."
+        },
+        "zh": {
+          "category": "HTTP 客户端 · 需要 Python 基础",
+          "tagline": "读入结构化数据，写入每条记录前先检查响应。",
+          "use": "查询参数可与网址分开传入。收到响应后能检查 HTTP 状态码和响应头，再解析 JSON。Session 可以在多次请求间复用连接并保留 Cookie。",
+          "why": "接口出错时也可能返回格式完全正确的 JSON。先看 HTTP 状态码，可以避免把错误提示写进日历。",
+          "help": [
+            "向日历接口查询一个月的活动，保存活动编号和开始时间。",
+            "每次定期下载 CSV 时，先检查响应的内容类型，再交给表格导入程序。"
+          ],
+          "fit": "采用 Apache-2.0 许可的免费库，支持 Windows、macOS 和 Linux 上的 Python 3.10 及以上版本。小脚本主要需要网络连接。接口额度和费用由服务商决定。等待响应时调用会阻塞，依赖 JavaScript 的页面还需要浏览器。",
+          "try": "用 15 分钟从本地测试服务器读取一份 JSON 文件，超时设为 5 秒。先调用 raise_for_status()，再调用 json() 并打印一个字段。把路径改成不存在的文件，确认收到 404 后导入停止。",
+          "maintenance": "核查时仓库未归档。2026-12-03（UTC）的默认分支提交 76dfda3d 更新了两项 GitHub Actions 依赖。"
+        }
+      },
+      {
+        "name": "Cheerio",
+        "repo": "cheeriojs/cheerio",
+        "stars": 30574,
+        "approx": false,
+        "evidence": "https://github.com/cheeriojs/cheerio/commit/14fcb2b609a36f3c7921a4eb5c70e0bcaac88b24",
+        "en": {
+          "category": "HTML and XML parsing · basic JavaScript and CSS selectors",
+          "tagline": "Extract matching fields from a saved page without opening a browser.",
+          "use": "Load markup, find repeating elements with CSS selectors and read text or attributes within each element. You can also edit the tree and serialize it back to HTML.",
+          "why": "Selecting the date inside each event card keeps the right date with the right title even when one card has no date.",
+          "help": [
+            "Turn the headings and links from an exported course index into a reading list.",
+            "Find images with missing alt attributes in a folder of generated HTML pages."
+          ],
+          "fit": "Free MIT-licensed library for Node.js on Windows, macOS and Linux. A saved file can be processed offline and the parsed tree uses memory. Cheerio skips script execution and visual layout, so it misses client-rendered values.",
+          "try": "In 15 minutes, save three sample event cards in one HTML file. Leave the middle date blank. Use load() and loop over the cards, printing the heading and time attribute for each. Check that the last date stays on the last row.",
+          "maintenance": "The repository was active at review. Default branch commit 14fcb2b6 on 2026-12-10 (UTC) fixed links between cloned nodes for sibling traversal and the :first-child selector."
+        },
+        "zh": {
+          "category": "HTML 与 XML 解析 · 需要 JavaScript 和 CSS 选择器基础",
+          "tagline": "直接从保存的网页中提取字段，省去启动浏览器的步骤。",
+          "use": "载入标记文本，用 CSS 选择器找到重复的元素，再在各元素内部读取文字或属性。也可以修改文档树，重新输出 HTML。",
+          "why": "在每张活动卡片内部找日期，即使有一张卡片缺日期，其他活动的标题和日期也能正确配对。",
+          "help": [
+            "从导出的课程索引中提取标题和链接，做一份阅读清单。",
+            "在一批生成的 HTML 文件中找出缺少 alt 属性的图片。"
+          ],
+          "fit": "采用 MIT 许可的免费库，可在 Windows、macOS 和 Linux 的 Node.js 环境运行。已保存的文件可以离线处理，解析后的文档树会占用内存。Cheerio 不执行脚本或计算视觉布局，因此读不到客户端渲染后才出现的值。",
+          "try": "用 15 分钟把三张活动卡片存进一个 HTML 文件，中间一张的日期留空。用 load() 载入，逐张输出标题及 time 元素的日期属性。确认最后一个日期仍在最后一行。",
+          "maintenance": "核查时仓库未归档。2026-12-10（UTC）的默认分支提交 14fcb2b6 修复了克隆节点之间的连接，使相邻节点遍历和 :first-child 选择器正常工作。"
+        }
+      },
+      {
+        "name": "Puppeteer",
+        "repo": "puppeteer/puppeteer",
+        "stars": 95957,
+        "approx": false,
+        "evidence": "https://github.com/puppeteer/puppeteer/commit/b21c17e31228ec47bdfeeeb0add246b04dfcd763",
+        "en": {
+          "category": "Browser automation · asynchronous JavaScript",
+          "tagline": "Capture the results that appear after a visitor uses a page control.",
+          "use": "Drive Chrome or Firefox from JavaScript, fill a field, click a control and wait for an element. Read the resulting page or save a screenshot. The browser runs headless by default.",
+          "why": "A screenshot taken at page load can show an empty list. Waiting for a result tied to the selected city gives the capture a meaningful stopping point.",
+          "help": [
+            "Check that selecting a city on a staging calendar updates the venue and date together.",
+            "Save a screenshot of an expanded FAQ answer for a support guide."
+          ],
+          "fit": "Free Apache-2.0 library for Node.js on supported Windows, macOS and Linux systems. Allow disk space for a compatible browser and memory for each open tab. The full package normally downloads Chrome during setup. For a static file, launching a browser adds overhead.",
+          "try": "In 25 minutes, open a local test page with a city selector. Choose a second city, wait for that city's name in the results and capture a screenshot. Compare the heading with the value you selected, then close the browser.",
+          "maintenance": "The repository was active at review. Default branch commit b21c17e3 on 2026-12-09 (UTC) recorded a release on the main branch."
+        },
+        "zh": {
+          "category": "浏览器自动化 · 需要异步 JavaScript 基础",
+          "tagline": "记录访问者操作页面控件之后才出现的结果。",
+          "use": "用 JavaScript 控制 Chrome 或 Firefox，填写字段、点击控件并等待元素出现。随后可以读取页面或保存截图。浏览器默认以无界面模式运行。",
+          "why": "页面刚加载就截图，可能只拍到空列表。等到结果中出现所选城市的名字，就有了明确的截图时机。",
+          "help": [
+            "在测试环境的日历里切换城市，检查场地和日期是否同步更新。",
+            "展开一条常见问题的答案，保存截图用于客服指南。"
+          ],
+          "fit": "采用 Apache-2.0 许可的免费库，在受支持的 Windows、macOS 和 Linux 系统上使用 Node.js 运行。要给兼容的浏览器预留磁盘空间，每个标签页也会消耗内存。完整版通常在安装时下载 Chrome。处理静态文件时，启动浏览器会增加开销。",
+          "try": "用 25 分钟打开带城市选择框的本地测试页，换到第二座城市，等结果区出现该城市的名字后截图。核对结果标题与所选值，再关闭浏览器。",
+          "maintenance": "核查时仓库未归档。2026-12-09（UTC）的默认分支提交 b21c17e3 记录了 main 分支的一次版本发布。"
+        }
+      },
+      {
+        "name": "Scrapy",
+        "repo": "scrapy/scrapy",
+        "stars": 65851,
+        "approx": false,
+        "evidence": "https://github.com/scrapy/scrapy/commit/d890731bd74d2da560df5d1e77e7004400fc1e82",
+        "en": {
+          "category": "Multi-page crawling · Python and CSS or XPath",
+          "tagline": "Follow an archive page by page and write one record per line.",
+          "use": "A spider selects fields, yields records and schedules follow-up requests from relative links. Feed exports can write JSON Lines or CSV while the crawl runs.",
+          "why": "Keeping the rule for following links separate from the fields you extract makes it easier to spot a missing page when the final count looks wrong.",
+          "help": [
+            "Index titles and source URLs across the paginated proceedings of a conference you run.",
+            "Follow links from a course list to detail pages and export the prerequisites for each course."
+          ],
+          "fit": "Free BSD-3-Clause Python framework for Linux, macOS and Windows. Budget disk space for exports and set a crawl rate appropriate for the site. A single API call rarely warrants a spider. The default downloader does not execute page scripts.",
+          "try": "In 30 minutes, serve two local archive pages with three entries each and one next link. Write a spider that follows only that link and exports titles and URLs to a fresh JSON Lines file. Verify six distinct URLs and inspect the first record from page two.",
+          "maintenance": "The repository was active at review. Default branch commit d890731b on 2026-12-03 (UTC) updated three GitHub Actions dependencies."
+        },
+        "zh": {
+          "category": "多页采集 · 需要 Python 及 CSS 或 XPath 基础",
+          "tagline": "逐页访问档案列表，把每条记录单独写成一行。",
+          "use": "在爬虫里选择字段、输出记录，并根据相对链接安排后续请求。采集过程中可以把数据导出为 JSON Lines 或 CSV。",
+          "why": "把跟进链接的规则和提取字段的规则分开写，最终总数对不上时，更容易排查是否漏掉了一页。",
+          "help": [
+            "为自己主办的会议整理分页论文目录，记录每篇论文的标题和来源网址。",
+            "从课程列表进入详情页，导出各门课的先修要求。"
+          ],
+          "fit": "采用 BSD-3-Clause 许可的免费 Python 框架，支持 Linux、macOS 和 Windows。导出文件需要磁盘空间，采集速度要适合目标站点。只请求一次接口时，编写爬虫的成本较高。默认下载器不执行页面脚本。",
+          "try": "用 30 分钟在本地服务器放两页档案，每页三条记录，第一页放一个下一页链接。编写只跟进该链接的爬虫，把标题和网址导出到新的 JSON Lines 文件。核对是否有六个不同的网址，再检查第二页的首条记录。",
+          "maintenance": "核查时仓库未归档。2026-12-03（UTC）的默认分支提交 d890731b 更新了三项 GitHub Actions 依赖。"
+        }
+      },
+      {
+        "name": "Crawlee",
+        "repo": "apify/crawlee",
+        "stars": 26734,
+        "approx": false,
+        "evidence": "https://github.com/apify/crawlee/commit/9e4f0452658bb2da8e13958b5a7a718284c01bf9",
+        "en": {
+          "category": "Crawl management · Node.js with JavaScript or TypeScript",
+          "tagline": "Use the same record format for static pages and browser-driven pages.",
+          "use": "CheerioCrawler processes HTML over HTTP. PuppeteerCrawler and PlaywrightCrawler run browsers. Their handlers can enqueue links, set aside results in a dataset and work within a configured request budget.",
+          "why": "For a mixed site, you can test whether a plain HTTP response contains the fields you need before allocating a browser to the pages that require it.",
+          "help": [
+            "Build a title and URL inventory of a documentation section using CheerioCrawler.",
+            "Collect the same fields from a script-rendered event directory with a browser crawler and compare missing titles."
+          ],
+          "fit": "Free Apache-2.0 Node.js library for Windows, macOS and Linux. Local datasets need storage. Browser jobs require a separate browser integration and extra memory. Hosted execution may cost money. A request limit controls workload, while URL filters determine scope.",
+          "try": "In 25 minutes, point CheerioCrawler at a local index linking to two articles. Queue only article links, set maxRequestsPerCrawl to three and save each title and URL with Dataset.pushData(). Inspect the three rows and check that no navigation links slipped in.",
+          "maintenance": "The repository was active at review. Default branch commit 9e4f0452 on 2026-12-09 (UTC) refreshed dependencies within their declared version ranges."
+        },
+        "zh": {
+          "category": "采集任务管理 · 需要 Node.js 和 JavaScript 或 TypeScript 基础",
+          "tagline": "让静态页面和浏览器渲染的页面输出相同格式的记录。",
+          "use": "CheerioCrawler 通过 HTTP 获取并解析 HTML。PuppeteerCrawler 和 PlaywrightCrawler 使用浏览器。它们的处理函数可以将链接加入队列、把结果存入数据集，并在设定的请求预算内运行。",
+          "why": "面对混合站点，可以先看普通 HTTP 响应里有没有所需字段，再把浏览器资源留给依赖脚本的页面。",
+          "help": [
+            "用 CheerioCrawler 整理一个文档栏目的标题和网址清单。",
+            "用浏览器爬虫从脚本渲染的活动目录中采集相同字段，比较哪些标题出现缺失。"
+          ],
+          "fit": "采用 Apache-2.0 许可的免费 Node.js 库，支持 Windows、macOS 和 Linux。本地数据集占用存储空间，浏览器任务要另装对应组件并预留更多内存。托管运行可能收费。请求上限控制工作量，网址过滤规则决定访问范围。",
+          "try": "用 25 分钟让 CheerioCrawler 访问一个链接到两篇文章的本地索引页。只把文章链接加入队列，设置 maxRequestsPerCrawl 为 3，用 Dataset.pushData() 保存每页标题和网址。检查三条结果中是否混入导航链接。",
+          "maintenance": "核查时仓库未归档。2026-12-09（UTC）的默认分支提交 9e4f0452 在已声明的版本范围内更新了依赖。"
+        }
+      }
+    ]
   }
 ];
