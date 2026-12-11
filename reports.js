@@ -7695,5 +7695,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "checkedAt": "2026-12-11 13:56",
+    "pick": {
+      "en": "A tax folder poses several different problems. KeePassXC can hold the login for the tax portal. Cryptomator protects the working folder in cloud storage. To give an accountant a single encrypted copy, use age if you have their verified public key, or use croc for a live handoff. To recover the spreadsheet as it looked before yesterday’s edits, you need an earlier snapshot from a backup tool such as Kopia.",
+      "zh": "整理报税资料时，先看自己要解决哪件事。登录报税网站的密码可以交给 KeePassXC。放在云盘里反复编辑的资料夹可用 Cryptomator 加密。要给会计一份加密副本，拿到并核实对方的公钥后可用 age，双方同时在线则可用 croc 直接传送。想把表格恢复到昨天修改前的状态，就需要 Kopia 这类备份工具事先保留的快照。"
+    },
+    "note": {
+      "en": "Checked December 11, 13:55–13:56 Shanghai time. Star counts are exact GitHub API readings for these five repositories. All were unarchived, above 10,000 stars and new to this archive. We have no December 10 snapshots for them, so daily gains cannot be calculated. Official documentation and commits support the feature and maintenance notes. The scenarios and exercises are editorial suggestions. No software was installed or tested, and this review includes no security audit.",
+      "zh": "12 月 11 日北京时间 13:55 至 13:56 核查。星标数为 GitHub API 当时返回的五个仓库的精确值。五个项目均未归档，均超过一万星，且都是本日报首次推荐。缺少这些项目 12 月 10 日的快照，无法计算日增量。功能和维护信息来自官方文档及提交记录，场景与练习为编辑建议。本次未安装或实测推荐软件，也未做安全审计。"
+    },
+    "projects": [
+      {
+        "name": "KeePassXC",
+        "repo": "keepassxreboot/keepassxc",
+        "stars": 30519,
+        "approx": false,
+        "evidence": "https://github.com/keepassxreboot/keepassxc/commit/2bc4c186808a877226d3ec5bc1ed247d0dccc70e",
+        "en": {
+          "category": "Password manager · beginner",
+          "tagline": "Keep logins in a local encrypted database that you can back up as a file.",
+          "use": "Create a KDBX database, organize entries in groups and generate a different password for each account. Search by title or site, then use Auto-Type or the optional browser extension to fill a login.",
+          "why": "Several portals can share a similar name. Recording the exact website alongside each username gives you a way to check which account you are about to use.",
+          "help": [
+            "Keep personal and volunteer accounts for the same mail service in separate groups with distinct titles.",
+            "Generate a new password for a test account and check that you can retrieve it after locking the database."
+          ],
+          "fit": "Free desktop app for Windows, macOS and Linux. A local KDBX file works offline. Keep a separate backup and retain the credentials that unlock it. People expecting automatic account recovery or managed device sync will need another arrangement.",
+          "try": "Spend 15 minutes creating a practice database with two fictional logins. Save a copy, close the original and open the copy. Search for one entry by its website and confirm that its username matches.",
+          "maintenance": "On 2026-12-02 (UTC), default branch commit 2bc4c186 added documentation about when AutoOpen skips a database."
+        },
+        "zh": {
+          "category": "密码管理 · 新手可用",
+          "tagline": "把登录信息保存在本地加密数据库中，备份时可以直接复制数据库文件。",
+          "use": "创建 KDBX 数据库，按组整理条目，为每个账号生成不同的密码。按标题或网站搜索，再通过自动输入功能或可选的浏览器扩展填写登录信息。",
+          "why": "有些网站的名称很相似。把准确网址和用户名记在同一条记录里，登录前就能核对自己用的是哪个账号。",
+          "help": [
+            "给同一邮箱服务的个人账号和志愿者账号分组，分别起一个容易辨认的标题。",
+            "给测试账号生成一个新密码，锁定数据库后再解锁，检查能否找回该密码。"
+          ],
+          "fit": "免费桌面应用，支持 Windows、macOS 和 Linux。本地 KDBX 文件可离线使用，需要另存备份并妥善保管解锁凭据。希望由服务商代为恢复账号或自动管理多设备同步的用户需要另作安排。",
+          "try": "用 15 分钟新建练习数据库，添加两个虚构账号。保存副本，关闭原库，再打开副本。按网址查找其中一个条目，核对用户名是否匹配。",
+          "maintenance": "2026-12-02（UTC），默认分支的提交 2bc4c186 在文档中补充了 AutoOpen 会跳过数据库的情形。"
+        }
+      },
+      {
+        "name": "Cryptomator",
+        "repo": "cryptomator/cryptomator",
+        "stars": 16688,
+        "approx": false,
+        "evidence": "https://github.com/cryptomator/cryptomator/commit/03f8ef351423128b6f9e3a65b9386c83fff9a6f9",
+        "en": {
+          "category": "Cloud folder encryption · beginner with a synced folder",
+          "tagline": "Edit familiar files on a virtual drive while your cloud client syncs their encrypted versions.",
+          "use": "Create a vault inside a locally synced directory. Unlocking it exposes a virtual drive for everyday editing. Cryptomator encrypts file contents and names and obscures the folder structure in the vault directory.",
+          "why": "It gives you a practical boundary for a mixed cloud folder. Put private scans in the unlocked drive and keep public forms outside it.",
+          "help": [
+            "Store receipts in a vault while leaving a blank expense template available through the usual cloud preview.",
+            "Reopen a research folder on a second computer after the encrypted files have finished syncing."
+          ],
+          "fit": "The personal desktop app is free on Windows, macOS and Linux. You supply local space and a sync client. Cloud storage and full mobile access may cost extra. Cloud previews cannot read encrypted files, and simultaneous edits can cause sync conflicts.",
+          "try": "In 20 minutes, create a test vault and add a dummy invoice through the virtual drive. Close the file, lock the vault and inspect the synced directory for the original filename. Unlock again and verify the invoice opens.",
+          "maintenance": "On 2026-12-10 (UTC), default branch commit 03f8ef35 added validation of Hub configuration before loading keys."
+        },
+        "zh": {
+          "category": "云盘文件夹加密 · 适合已有同步目录的新手",
+          "tagline": "在虚拟盘里照常编辑文件，云盘客户端同步加密后的副本。",
+          "use": "在本地同步目录内创建保险库，解锁后通过虚拟盘编辑文件。Cryptomator 加密文件内容和文件名，并在保险库目录中隐藏原有的文件夹层级。",
+          "why": "同一个云盘可以放不同用途的资料。把私人扫描件放入解锁后的虚拟盘，公开表格留在外面，便于区分哪些文件要加密。",
+          "help": [
+            "将收据存进保险库，同时让空白报销模板仍可通过云盘预览。",
+            "等加密文件同步完成后，在第二台电脑上重新打开研究资料夹。"
+          ],
+          "fit": "个人桌面版免费，支持 Windows、macOS 和 Linux。需要本地存储空间和同步客户端，云存储及移动端完整功能可能另收费。云盘无法直接预览加密文件，多端同时编辑可能产生同步冲突。",
+          "try": "用 20 分钟创建测试保险库，从虚拟盘放入一张模拟发票。关闭文件并锁定保险库，查看同步目录里能否看到原文件名。再次解锁，确认发票能打开。",
+          "maintenance": "2026-12-10（UTC），默认分支的提交 03f8ef35 在加载密钥前增加了对 Hub 配置的校验。"
+        }
+      },
+      {
+        "name": "age",
+        "repo": "FiloSottile/age",
+        "stars": 24912,
+        "approx": false,
+        "evidence": "https://github.com/FiloSottile/age/commit/27282b6f4feedd127d810e21e119d1ca61fcbadb",
+        "en": {
+          "category": "File encryption · basic command line",
+          "tagline": "Make a file that a designated recipient can decrypt later with their private key.",
+          "use": "Generate a key pair with age-keygen. Encrypt to one or more public recipients with age -r and decrypt with age -d -i using the matching private identity. A passphrase mode is also available.",
+          "why": "The recipient can be offline when you prepare the file. After verifying their public key with them, you can encrypt future exports to the same key without agreeing on a new password each time.",
+          "help": [
+            "Send a monthly CSV to a bookkeeper who has supplied a verified public key.",
+            "Encrypt a handover archive for two named colleagues so either can open it independently."
+          ],
+          "fit": "Free BSD-3-Clause command-line tool with Windows, macOS, Linux and FreeBSD binaries. Allow room for input and output. Both sides need compatible software. A mistaken recipient key can leave the intended reader unable to decrypt. For routine in-place editing, repeated exports add work.",
+          "try": "In 20 minutes, generate a disposable key with age-keygen -o test.key. Encrypt a dummy text file to the displayed public key, then decrypt it with age -d -i test.key into a new file. Compare the contents and keep test.key private.",
+          "maintenance": "On 2026-12-01 (UTC), default branch commit 27282b6f protected command-line test fixtures against automatic line-ending conversion."
+        },
+        "zh": {
+          "category": "文件加密 · 需要基本命令行操作",
+          "tagline": "把文件加密给指定收件人，对方稍后可用自己的私钥解密。",
+          "use": "用 age-keygen 生成密钥对。通过 age -r 指定一个或多个收件人的公钥，解密时用 age -d -i 读取匹配的私钥文件。也可选择口令模式。",
+          "why": "准备文件时收件人可以离线。向对方核实公钥后，后续导出文件时可以沿用这把公钥，省去每次重新约定密码的步骤。",
+          "help": [
+            "把每月的 CSV 报表加密后发给已提供并确认公钥的记账员。",
+            "给两位指定同事加密一份交接档案，让其中任何一人都能独立打开。"
+          ],
+          "fit": "采用 BSD-3-Clause 许可的免费命令行工具，提供 Windows、macOS、Linux 和 FreeBSD 版本。要为输入和输出文件预留空间，双方都需要兼容软件。公钥选错可能导致预期收件人无法解密。频繁修改同一文件时，反复导出会增加操作。",
+          "try": "用 20 分钟运行 age-keygen -o test.key 生成练习密钥。用显示的公钥加密一份模拟文本，再用 age -d -i test.key 解密到新文件。比对文件内容，并妥善保管私钥文件 test.key。",
+          "maintenance": "2026-12-01（UTC），默认分支的提交 27282b6f 防止命令行测试样本被自动转换换行符。"
+        }
+      },
+      {
+        "name": "croc",
+        "repo": "schollz/croc",
+        "stars": 41148,
+        "approx": false,
+        "evidence": "https://github.com/schollz/croc/commit/2fcc2a37b00f321e3006236bfad26d8a8fd078bc",
+        "en": {
+          "category": "Live file transfer · basic terminal use",
+          "tagline": "Move a file between two online computers using a temporary code phrase.",
+          "use": "Run croc send with a file or folder. The receiving computer uses the generated phrase to establish an end-to-end encrypted transfer. croc can use a relay when a direct connection is unavailable and supports interrupted transfers.",
+          "why": "A one-off handoff can start as soon as both people are ready. You can check the file together before ending the session.",
+          "help": [
+            "Move a large slide deck from a laptop to a presentation computer on another network.",
+            "Send a folder of sample images to a collaborator and check the file count together."
+          ],
+          "fit": "Free MIT-licensed tool for Windows, macOS and Linux. A normal live transfer needs both machines online, adequate bandwidth and free space at the destination. Share the phrase privately. Sending a folder can include hidden Git history, so inspect its contents first. An unattended pickup needs a different workflow.",
+          "try": "Allow 15 minutes on two computers. Put two harmless files in a new folder, run croc send on that folder and pass the phrase privately to the receiver. Confirm the destination and compare both filenames and sizes after transfer.",
+          "maintenance": "On 2026-12-10 (UTC), default branch commit 2fcc2a37 added an overwrite confirmation for resumed downloads in the optional stored mode."
+        },
+        "zh": {
+          "category": "实时文件传输 · 需要基本终端操作",
+          "tagline": "用一组临时口令在两台在线电脑之间传送文件。",
+          "use": "在发送端运行 croc send 并指定文件或目录。接收端用生成的口令建立端到端加密传输。无法直连时可借助中继，也支持中断续传。",
+          "why": "一次性交接时，双方准备好就能开始传输，还可以在结束前一起核对文件。",
+          "help": [
+            "把笔记本上的大型演示文稿传到另一网络中的会场电脑。",
+            "把样例图片文件夹发给合作者，当场核对文件数量。"
+          ],
+          "fit": "采用 MIT 许可的免费工具，支持 Windows、macOS 和 Linux。普通实时模式要求两台机器同时在线，有足够带宽且接收端空间充足。口令应私下传递。发送目录可能包含隐藏的 Git 历史，发送前要检查内容。需要对方稍后自行取件时要另选流程。",
+          "try": "准备两台电脑，用 15 分钟把两个无敏感信息的文件放进新目录，对该目录运行 croc send，私下把口令交给接收方。确认接收位置，传完后比对两个文件的名称和大小。",
+          "maintenance": "2026-12-10（UTC），默认分支的提交 2fcc2a37 为可选的暂存模式增加了续传下载时的覆盖确认。"
+        }
+      },
+      {
+        "name": "Kopia",
+        "repo": "kopia/kopia",
+        "stars": 15131,
+        "approx": false,
+        "evidence": "https://github.com/kopia/kopia/commit/b56a08170b2f8907f904c860d3121e0b914ee277",
+        "en": {
+          "category": "Versioned backups · basic storage setup",
+          "tagline": "Recover a folder or a single file from an earlier point in time.",
+          "use": "KopiaUI and the command line create encrypted snapshots in a local, network or cloud repository. Deduplication lets snapshots share repeated data. Policies control how often snapshots run and how long they stay available.",
+          "why": "A spreadsheet with a deleted formula still opens normally. With a snapshot taken before the mistake, you can restore the earlier copy beside today’s file and compare the two.",
+          "help": [
+            "Retrieve a paragraph removed from a thesis draft while keeping later edits in the current document.",
+            "Recover a project folder from an external drive after replacing a laptop, using the repository password."
+          ],
+          "fit": "Free Apache-2.0 software for Windows, macOS and Linux. Budget storage for changes and bandwidth for remote backups. Cloud providers may charge for storage and retrieval. Losing the repository password blocks recovery. A backup on the same drive shares its risk of failure.",
+          "try": "In 30 minutes, create a test repository on an external drive in KopiaUI. Snapshot a folder with one note, change a sentence and snapshot again. Restore the first version to a separate folder and check that both sentences are still available.",
+          "maintenance": "On 2026-12-09 (UTC), default branch commit b56a0817 adjusted repository synchronization to ignore timestamp differences below one second."
+        },
+        "zh": {
+          "category": "版本备份 · 需要基本存储配置",
+          "tagline": "按时间点找回整个目录或其中一份旧文件。",
+          "use": "可用 KopiaUI 或命令行在本地、网络或云端仓库中创建加密快照。重复数据可由多份快照共享，备份策略决定快照创建频率和保留时长。",
+          "why": "误删公式后，表格仍可能正常打开。只要误删前留有快照，就能把旧版本恢复到另一处，和今天的文件逐项比对。",
+          "help": [
+            "从论文旧稿中找回被删的段落，同时保留现稿后续的修改。",
+            "更换笔记本后，用备份仓库密码从外置硬盘恢复项目文件夹。"
+          ],
+          "fit": "采用 Apache-2.0 许可的免费软件，支持 Windows、macOS 和 Linux。要为变化的数据预留存储空间，远程备份还需要带宽。云服务商可能收取存储和取回费用。遗失仓库密码会导致无法恢复。同一硬盘损坏时，盘内的原件和备份可能一起丢失。",
+          "try": "用 30 分钟在 KopiaUI 里把外置硬盘上的目录设为测试仓库。给只放了一份笔记的文件夹创建快照，修改一句话后再做一次快照。将第一版恢复到单独的目录，核实新旧两句话都能找到。",
+          "maintenance": "2026-12-09（UTC），默认分支的提交 b56a0817 调整了仓库同步逻辑，忽略不足一秒的时间戳差异。"
+        }
+      }
+    ]
   }
 ];
