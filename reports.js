@@ -7874,5 +7874,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "checkedAt": "2026-12-12 15:43",
+    "pick": {
+      "en": "Which bus route usually gets you there within 30 minutes? Start with seaborn to read the share of trips meeting that threshold. Use SciPy to estimate uncertainty in a route mean, and statsmodels to explore whether longer journeys explain part of the difference. NetworkX compares paths when you know the stops and travel times between them. Matplotlib turns the findings into a figure you can print.",
+      "zh": "哪条公交线路更常在半小时内到达？先用 seaborn 读出各线路在 30 分钟内完成的行程比例。用 SciPy 估计平均通勤时间的不确定性，用 statsmodels 探究距离能解释多少线路差异。若已知站点和站间耗时，用 NetworkX 比较路径。最后用 Matplotlib 把结果整理成适合打印的图。"
+    },
+    "note": {
+      "en": "Star counts are exact readings from the GitHub API for these five repositories on December 12 between 15:42 and 15:43 Shanghai time. All exceed 10,000 stars, are unarchived and are new to this archive. No prior-day snapshots are available for them, so daily gains cannot be calculated. Features and maintenance were checked against official documentation and commits. The fictional survey and exercises are editorial suggestions. No recommended software was installed or run.",
+      "zh": "12 月 12 日北京时间 15:42 至 15:43 核查。星标数为 GitHub API 当时返回的五个仓库的精确值。它们均超过一万星、未归档，且均为首次推荐。缺少这些项目的前日快照，无法计算日增量。功能和维护情况依据官方文档和提交记录核查。通勤调查为虚构案例，练习为编辑建议，本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "SciPy",
+        "repo": "scipy/scipy",
+        "stars": 15293,
+        "approx": false,
+        "evidence": "https://github.com/scipy/scipy/commit/82aaedb0dccb92a7e039b53be17bbb5fe14b58f1",
+        "en": {
+          "category": "Scientific computing · Python arrays and basic statistics",
+          "tagline": "Put an uncertainty interval around a summary of sampled trips.",
+          "use": "scipy.stats.bootstrap resamples observations, evaluates a statistic and returns a confidence interval and standard error. Paired resampling keeps corresponding observations together.",
+          "why": "A mean of 29 minutes leaves open how precisely the survey measured it. An interval gives readers a way to judge that precision.",
+          "help": [
+            "Estimate a mean from a random sample of independent trips on one route.",
+            "If each independently sampled rider tested two routes, keep the times paired when estimating their mean difference."
+          ],
+          "fit": "Free BSD-licensed Python library for Windows, macOS and Linux. Small arrays fit on a laptop. More resamples cost computation. Correlated trips require care in choosing what to resample. A biased sample can still yield a narrow interval.",
+          "try": "In 20 minutes, create 20 varied fictional travel times. Pass the array in a one-element tuple to scipy.stats.bootstrap with numpy.mean, a fixed seed and 2,000 resamples. Record the mean and both interval endpoints in minutes.",
+          "maintenance": "Default branch commit 82aaedb0 on 2026-12-12 (UTC) simplified parts of RotationSpline."
+        },
+        "zh": {
+          "category": "科学计算 · 需要 Python 数组与统计基础",
+          "tagline": "给抽样行程的汇总值配上反映不确定性的区间。",
+          "use": "scipy.stats.bootstrap 反复重抽样并计算统计量，返回置信区间和标准误。配对重抽样可以保留对应观测之间的关系。",
+          "why": "平均耗时即使算出是 29 分钟，也还需知道估计有多精确。把区间放在均值旁，读者就能一起判断。",
+          "help": [
+            "根据一条线路上独立随机抽取的行程估计平均通勤时间。",
+            "若独立抽取的每位乘客都试乘两条线路，估计平均时间差时保留同一人的两次记录配对。"
+          ],
+          "fit": "采用 BSD 许可的免费 Python 库，支持 Windows、macOS 和 Linux。小数组用笔记本即可，增加重抽样次数会增加计算量。行程之间有关联时需谨慎选择重抽样单位。有偏的样本同样可能得出很窄的区间。",
+          "try": "用 20 分钟准备 20 个有差异的模拟通勤时长。将数组放入单元素元组传给 scipy.stats.bootstrap，使用 numpy.mean、固定随机种子和 2,000 次重抽样。以分钟为单位记录均值和区间两端。",
+          "maintenance": "2026-12-12（UTC）的默认分支提交 82aaedb0 简化了 RotationSpline 的部分实现。"
+        }
+      },
+      {
+        "name": "statsmodels",
+        "repo": "statsmodels/statsmodels",
+        "stars": 11802,
+        "approx": false,
+        "evidence": "https://github.com/statsmodels/statsmodels/commit/9c301ef7e93badf7860ed1ecddc06fe9d3678b3d",
+        "en": {
+          "category": "Statistical models · Python tables and regression basics",
+          "tagline": "Estimate how duration varies with distance and route in one model.",
+          "use": "Fit ordinary least squares to a table using a formula such as minutes ~ km + C(route). The fitted result gives coefficients, confidence intervals and residuals.",
+          "why": "If one route serves longer trips, comparing raw means mixes two differences. A model can estimate a route difference at a common distance under its assumptions.",
+          "help": [
+            "Estimate how many extra minutes are associated with another kilometre.",
+            "Inspect large residuals to find trips that took much longer than predicted."
+          ],
+          "fit": "Free BSD-licensed Python package for Windows, macOS and Linux. A small table runs locally. Interpreting the comparison requires overlapping distances and attention to model assumptions. Observational coefficients alone cannot establish what switching routes would cause.",
+          "try": "In 25 minutes, make a table with overlapping trip distances on two routes. Fit minutes ~ C(route), then add km. Compare the route coefficient in minutes and identify one trip with a large residual.",
+          "maintenance": "Default branch commit 9c301ef7 on 2026-12-12 (UTC) adjusted Hessian step sizes to parameter scales in Markov switching models."
+        },
+        "zh": {
+          "category": "统计建模 · 需要 Python 表格和回归基础",
+          "tagline": "在同一个模型中估计时长与距离、线路的关系。",
+          "use": "在表格上用 minutes ~ km + C(route) 等公式拟合普通最小二乘模型，查看系数、置信区间和残差。",
+          "why": "如果某线路的乘客普遍坐得更远，直接比较平均耗时会混入距离差异。在模型假设成立时，可以估计相同距离下的线路差异。",
+          "help": [
+            "估计行程每增加一公里与多少分钟的耗时变化相关。",
+            "根据较大的残差找出实际耗时远高于预测值的行程。"
+          ],
+          "fit": "采用 BSD 许可的免费 Python 包，支持 Windows、macOS 和 Linux。小表格可在本地运行。解读比较结果需要距离范围有重叠，并检查模型假设。仅凭观测数据的系数无法推断改乘另一条线路的因果效果。",
+          "try": "用 25 分钟制作一张小表，让两条线路的行程距离有重叠。先拟合 minutes ~ C(route)，再加入 km。比较以分钟计的线路系数，并找出一趟残差较大的行程。",
+          "maintenance": "2026-12-12（UTC）的默认分支提交 9c301ef7 调整了马尔可夫状态转换模型的 Hessian 计算步长，以适应参数尺度。"
+        }
+      },
+      {
+        "name": "seaborn",
+        "repo": "mwaskom/seaborn",
+        "stars": 14146,
+        "approx": false,
+        "evidence": "https://github.com/mwaskom/seaborn/commit/c1cb287835852406691aed60ea0c62710f2c6b18",
+        "en": {
+          "category": "Statistical graphics · basic Python tables",
+          "tagline": "Read the share of trips that finish within a chosen time limit.",
+          "use": "ecdfplot draws cumulative fractions against measured values. Map route to hue to compare groups on the same axes without choosing histogram bins.",
+          "why": "At 30 minutes the curve height gives the observed fraction of trips that made the deadline.",
+          "help": [
+            "Compare the shares arriving within half an hour on two routes.",
+            "Read across from 0.9 to estimate the time covering nine out of ten trips."
+          ],
+          "fit": "Free BSD-licensed Python library built on Matplotlib for Windows, macOS and Linux. A laptop handles a small survey. Many groups clutter the chart. Curves alone do not convey sample sizes or uncertainty.",
+          "try": "In 15 minutes, make a table with six travel times per route. Draw an ecdfplot with minutes on x and route for hue. Count the observations at or below 30 per group and compare each fraction with its curve.",
+          "maintenance": "Default branch commit c1cb2878 on 2026-10-08 (UTC) added Python 3.15 support."
+        },
+        "zh": {
+          "category": "统计图形 · 需要 Python 表格基础",
+          "tagline": "读出指定时间内完成的行程占比。",
+          "use": "ecdfplot 将累计观测比例画在纵轴、测量值画在横轴。把线路映射到 hue，就能在同一坐标系比较各组，无需设置直方图的分箱。",
+          "why": "读横轴 30 分钟处的曲线高度，就能知道样本中有多大比例赶上了时限。",
+          "help": [
+            "比较两条线路半小时内到达的实测比例。",
+            "从纵轴 0.9 水平向右读，估计覆盖十趟中九趟所需的时间。"
+          ],
+          "fit": "采用 BSD 许可的免费 Python 库，基于 Matplotlib，支持 Windows、macOS 和 Linux。小调查用笔记本即可。组别过多时曲线容易重叠，图本身也不显示样本量或估计的不确定性。",
+          "try": "用 15 分钟给每条线路各写六个行程时长。用 ecdfplot 绘图，x 取分钟，hue 取线路。分别数出两组中不超过 30 分钟的行程，核对各自的比例与曲线高度。",
+          "maintenance": "2026-10-08（UTC）的默认分支提交 c1cb2878 增加了 Python 3.15 支持。"
+        }
+      },
+      {
+        "name": "Matplotlib",
+        "repo": "matplotlib/matplotlib",
+        "stars": 23563,
+        "approx": false,
+        "evidence": "https://github.com/matplotlib/matplotlib/commit/5a61a78b8cdb783ce582ae9c87381d486e77e3ce",
+        "en": {
+          "category": "Figure layout · basic Python plotting",
+          "tagline": "Make two charts that readers can compare at printed size.",
+          "use": "Use subplots to place axes in one figure and share their scales. Set units, labels and legend placement, then export to PDF or PNG.",
+          "why": "Different scales can make similar delays look very different. Sharing the time axis lets readers compare the heights directly.",
+          "help": [
+            "Compare weekday and weekend durations in adjacent panels with a shared scale.",
+            "Export a vector PDF for a printed report and a PNG of the same figure for slides."
+          ],
+          "fit": "Free open-source Python library for Windows, macOS and Linux. Static exports run locally without a GPU. Fine control takes code, and full-screen labels can be hard to read when reduced for print.",
+          "try": "In 20 minutes, create two panels with plt.subplots and a shared y-axis. Plot four daily travel times per route, label the vertical axis in minutes and export a PDF. View it at report-column width and check both route names.",
+          "maintenance": "Default branch commit 5a61a78b on 2026-12-12 (UTC) updated a PGF rendering reference image for TeX Live 2025."
+        },
+        "zh": {
+          "category": "图表排版 · 需要 Python 绘图基础",
+          "tagline": "把两张图排在一起，让读者在印刷尺寸下也能比较。",
+          "use": "用 subplots 在一张画布中安排多个坐标区并共享刻度，设置单位、轴标签和图例位置，再导出 PDF 或 PNG。",
+          "why": "两张图若使用不同刻度，相近的延误也可能显得差别很大。共享时间轴后，读者就能直接比较高度。",
+          "help": [
+            "并排展示工作日和周末行程的时长，共用同一套刻度。",
+            "同一张图导出矢量 PDF 放进印刷报告，再导出 PNG 用于幻灯片。"
+          ],
+          "fit": "免费开源 Python 库，支持 Windows、macOS 和 Linux。在本地导出静态图无需 GPU。细致排版需要写代码，按全屏设计的标签缩印后也可能难以阅读。",
+          "try": "用 20 分钟通过 plt.subplots 建立两个共享纵轴的子图。给每条线路画四天的通勤时长，纵轴标明分钟，导出 PDF。按报告栏宽查看，两条线路的名称都要能读清。",
+          "maintenance": "2026-12-12（UTC）的默认分支提交 5a61a78b 更新了针对 TeX Live 2025 的 PGF 渲染参考图。"
+        }
+      },
+      {
+        "name": "NetworkX",
+        "repo": "networkx/networkx",
+        "stars": 17453,
+        "approx": false,
+        "evidence": "https://github.com/networkx/networkx/commit/c53aed5e4a7c574112b957a0eb6b49d98cddb3dd",
+        "en": {
+          "category": "Graph analysis · Python and basic graph concepts",
+          "tagline": "Compare the fewest-stop path with the least-time path on a route map.",
+          "use": "Represent stops as nodes and links as edges. Store minutes as an edge attribute and ask shortest_path for a path weighted by minutes. Leaving out the weight minimizes the number of links.",
+          "why": "A path with one extra stop can arrive earlier. Writing down both paths exposes which cost the calculation actually minimizes.",
+          "help": [
+            "Compare two ways to reach a station using fixed travel times.",
+            "Remove a closed link from a copy of the graph and find whether a detour still connects the endpoints."
+          ],
+          "fit": "Free open-source Python package for Windows, macOS and Linux. A small network runs in memory. Large graphs can exhaust memory. Fixed edge times omit timetables and transfer waits unless you model them explicitly.",
+          "try": "In 20 minutes, connect A to C directly in 12 minutes and via B in two four-minute legs. Compare the unweighted path with the path weighted by minutes. Remove B–C in a copy and recalculate the travel time.",
+          "maintenance": "Default branch commit c53aed5e on 2026-12-11 (UTC) clarified how minimum_cut documents the partition based on reachability to the sink."
+        },
+        "zh": {
+          "category": "图分析 · 需要 Python 和基本图论概念",
+          "tagline": "在站点图上比较经过站间区段最少和总耗时最短的路径。",
+          "use": "用节点表示站点、边表示连接。给每条边添加分钟数，让 shortest_path 按分钟加权求路径。省略权重时，它会最小化经过的边数。",
+          "why": "多经一站的路线也可能更快。写下两条路径，便于核对计算究竟在最小化哪种成本。",
+          "help": [
+            "按固定站间耗时比较去同一车站的两条走法。",
+            "在图的副本中移除一段封闭路段，查看起点和终点之间还有没有绕行路径。"
+          ],
+          "fit": "免费开源 Python 包，支持 Windows、macOS 和 Linux。小网络可在内存中运行，大图可能耗尽内存。固定边耗时无法直接体现班次和换乘等待，这些因素需另外建模。",
+          "try": "用 20 分钟建立三站示例图。A 直达 C 需 12 分钟，经 B 的两段各需 4 分钟。比较无权路径和按分钟加权的路径。再在副本中移除 B–C，重新计算耗时。",
+          "maintenance": "2026-12-11（UTC）的默认分支提交 c53aed5e 补充了 minimum_cut 文档中根据汇点可达性划分节点的说明。"
+        }
+      }
+    ]
   }
 ];
