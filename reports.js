@@ -8053,5 +8053,363 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "checkedAt": "2026-12-13 09:04",
+    "pick": {
+      "en": "If you have one recorded interview, start with Buzz and export an SRT draft. Open it in Subtitle Edit to check when each line appears. For a folder of recordings, faster-whisper lets you repeat the same settings in Python. Try WhisperX when you need to find a particular word or distinguish turns in a conversation. For Mandarin or Cantonese clips, FunASR offers a CPU-friendly model you can evaluate on your own vocabulary.",
+      "zh": "手头只有一段访谈录音，可以先用 Buzz 转写并导出 SRT 草稿，再用 Subtitle Edit 核对每行字幕出现的时机。要用同一套参数处理一批录音，可以用 Python 调用 faster-whisper。需要定位某个词或区分对话轮次时，可试 WhisperX。普通话或粤语片段可用 FunASR 的 CPU 方案，拿自己常用的词汇检验识别效果。"
+    },
+    "note": {
+      "en": "The GitHub API returned these exact star counts between 09:03 and 09:04 Shanghai time on December 13. All five repositories were unarchived, exceeded 10,000 stars and are new to this archive. We lack December 12 snapshots for them, so daily gains cannot be calculated. We checked official documentation and commits. The exercises are suggestions for use after setup and model downloads. We did not install the projects or benchmark speech recognition.",
+      "zh": "12 月 13 日北京时间 09:03 至 09:04 期间，GitHub API 返回了本期列出的精确星标数。五个仓库均未归档、超过一万星，且均为本日报首次推荐。缺少这些项目 12 月 12 日的快照，无法计算日增量。功能和维护记录依据官方文档与提交核查。练习时长从环境配置和模型下载完成后算起。本次未安装推荐项目或实测语音识别效果。"
+    },
+    "projects": [
+      {
+        "name": "Buzz",
+        "repo": "chidiwilliams/buzz",
+        "stars": 23447,
+        "approx": false,
+        "evidence": "https://github.com/chidiwilliams/buzz/commit/558a85fafc223615add2575bf630ff599abfc7e4",
+        "en": {
+          "category": "Desktop transcription · beginner",
+          "tagline": "Turn a recording into searchable text and a timed subtitle draft on your computer.",
+          "use": "Import audio or video, choose a local model and review the transcript with search and adjustable playback speed. Export plain text, SRT or WebVTT.",
+          "why": "A transcript can serve two readers. An editor can search a text file for a quote, while a viewer needs the words to appear alongside the recording.",
+          "help": [
+            "Find the moment a guest mentions a book and replay the title slowly to check its spelling.",
+            "Export one lecture as a TXT study note and as VTT captions for a web player."
+          ],
+          "fit": "The MIT-licensed desktop app offers free local transcription on Windows, Linux and Apple silicon Macs. Intel Macs are limited to version 1.4.5. Allow disk space for models and time for processing. A graphical review session is a poor fit for an unattended server job.",
+          "try": "In 15 minutes, import one minute of your own speech with a name and a date. Use a local model, replay both details, then export TXT and SRT. Open the SRT and locate the cue containing the date.",
+          "maintenance": "Default branch commit 558a85fa on 2026-12-12 (UTC) updated plugins and added a GigaAM transcriber."
+        },
+        "zh": {
+          "category": "桌面转写 · 新手可用",
+          "tagline": "在电脑上把录音转成可搜索的文字和带时间码的字幕草稿。",
+          "use": "导入音频或视频，选择本地模型，再用搜索和变速回放校对文字。可导出纯文本、SRT 或 WebVTT。",
+          "why": "同一份访谈可以给两类读者使用。编辑用文本搜索引语，观众则需要字幕跟着录音出现。",
+          "help": [
+            "找到嘉宾提到一本书的位置，放慢速度回听，核对书名。",
+            "把同一节课导出为 TXT 复习笔记和网页播放器使用的 VTT 字幕。"
+          ],
+          "fit": "采用 MIT 许可的桌面应用，在 Windows、Linux 和 Apple 芯片 Mac 上可免费本地转写。Intel Mac 最后支持的版本为 1.4.5。需预留模型空间和处理时间。图形界面校对不适合无人值守的服务器任务。",
+          "try": "用 15 分钟导入一分钟自己录制的语音，内容包含人名和日期。选本地模型，回听这两处，再导出 TXT 和 SRT。打开 SRT，找到日期所在的字幕条目。",
+          "maintenance": "2026-12-12（UTC）的默认分支提交 558a85fa 改进了插件并加入 GigaAM 转写器。"
+        }
+      },
+      {
+        "name": "faster-whisper",
+        "repo": "SYSTRAN/faster-whisper",
+        "stars": 27464,
+        "approx": false,
+        "evidence": "https://github.com/SYSTRAN/faster-whisper/commit/6cb639e70786aea42b9233006ae60eaf07190bdb",
+        "en": {
+          "category": "Scripted transcription · basic Python",
+          "tagline": "Apply the same transcription settings to a collection of recordings.",
+          "use": "Load a Whisper model with CTranslate2, iterate over the returned segments and save start times, end times and text. Optional word timestamps and voice activity detection help inspect cuts and pauses.",
+          "why": "A repeatable script lets you change one setting at a time and check whether it removes silence at the cost of a quiet opening word.",
+          "help": [
+            "Create a time-coded index of several short tutorial recordings, keeping the filename on each row.",
+            "Compare the words just after a long pause with speech filtering on and off."
+          ],
+          "fit": "Free MIT-licensed Python library for Python 3.9+ on supported CPU platforms. CPU INT8 is available. NVIDIA acceleration needs compatible CUDA and cuDNN libraries. Model size affects memory use. The segment generator must be consumed, and a visual caption editor requires another tool.",
+          "try": "In 20 minutes, load a small model once in CPU INT8 mode. Transcribe two short files, looping over segments to print the filename, start time and text. Repeat one file with vad_filter=True and check the first word after a pause.",
+          "maintenance": "Default branch commit 6cb639e7 on 2026-11-12 (UTC) allowed a full audio window in batched transcription with voice activity detection disabled."
+        },
+        "zh": {
+          "category": "脚本批量转写 · 需要 Python 基础",
+          "tagline": "用相同的转写参数处理一批录音。",
+          "use": "通过 CTranslate2 加载 Whisper 模型，遍历返回的片段并保存起止时间和文字。可选逐词时间戳和语音活动检测，便于核对剪辑点与停顿。",
+          "why": "可重复运行的脚本方便每次只改一个参数，检查过滤静音时有没有漏掉轻声说出的第一个词。",
+          "help": [
+            "给几段教程录音建立带时间码的索引，每行保留来源文件名。",
+            "分别开关语音过滤，对比长停顿后紧接着说出的几个词。"
+          ],
+          "fit": "采用 MIT 许可的免费 Python 库，可在支持的 CPU 平台使用 Python 3.9 及以上版本，支持 CPU INT8。用英伟达显卡加速需要兼容的 CUDA 和 cuDNN。模型大小影响内存需求。必须遍历片段生成器才会执行转写，可视化校字幕还需另配工具。",
+          "try": "用 20 分钟以 CPU INT8 模式加载一次小模型，转写两个短文件。遍历片段，打印文件名、起始时间和文字。再对其中一份开启 vad_filter=True，检查停顿后的第一个词。",
+          "maintenance": "2026-11-12（UTC）的默认分支提交 6cb639e7 允许在关闭语音活动检测的批量转写中处理恰好占满一个窗口的音频。"
+        }
+      },
+      {
+        "name": "WhisperX",
+        "repo": "m-bain/whisperX",
+        "stars": 26731,
+        "approx": false,
+        "evidence": "https://github.com/m-bain/whisperX/commit/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+        "en": {
+          "category": "Word alignment and speaker turns · Python or command line",
+          "tagline": "Locate a word in the recording and estimate where speakers take turns.",
+          "use": "WhisperX aligns transcript words to audio with a language-specific model. Its optional pyannote step groups speech by speaker and assigns anonymous labels to the transcript.",
+          "why": "A sentence timestamp may leave you searching through a long answer. A word timestamp gives you a narrower place to start listening before cutting a quote.",
+          "help": [
+            "Find the first word of a quoted phrase and listen for a clean edit point.",
+            "Mark interviewer and guest turns in a rough transcript, checking each label against the recording."
+          ],
+          "fit": "Free BSD-licensed code runs in a Python environment with CPU INT8 or compatible NVIDIA hardware. Extra models need disk space and memory. The documented diarization setup requires accepting model terms and a Hugging Face read token. Overlapping speech can confuse labels, and some numeric expressions lack word times.",
+          "try": "In 25 minutes, align a one-minute clip in a supported language. Pick three words and a spoken number, then compare the timestamps with playback. Mark any missing times for manual review.",
+          "maintenance": "Default branch commit 8d8e43bf on 2026-11-21 (UTC) updated the project README."
+        },
+        "zh": {
+          "category": "逐词对齐与说话人分段 · 需要 Python 或命令行基础",
+          "tagline": "定位录音中的某个词，并估计不同说话人交替发言的位置。",
+          "use": "WhisperX 用对应语言的模型将转写词语对齐到音频。可选的 pyannote 步骤按说话人对语音分组，并在转写稿上标记匿名编号。",
+          "why": "一段很长的回答如果只有句子时间码，找引语还得反复听。逐词时间码能缩小回听范围，便于选剪辑点。",
+          "help": [
+            "找到引语开头的词，回听附近音频，挑一个自然的切入点。",
+            "在初稿中标出采访者和嘉宾的发言轮次，再对照录音核实标签。"
+          ],
+          "fit": "采用 BSD 许可的免费代码，在 Python 环境下可用 CPU INT8 或兼容的英伟达显卡。额外模型需要存储空间和内存。按官方方案区分说话人需接受模型条款并使用 Hugging Face 读取令牌。多人同时说话可能造成标签混淆，部分数字表达也可能缺少词级时间码。",
+          "try": "用 25 分钟对齐一段模型支持语言的一分钟录音，挑三个词和一个口述数字，逐个对照回放检查时间戳，把缺少时间码的地方标出来供人工复核。",
+          "maintenance": "2026-11-21（UTC）的默认分支提交 8d8e43bf 更新了项目自述文件。"
+        }
+      },
+      {
+        "name": "FunASR",
+        "repo": "modelscope/FunASR",
+        "stars": 21289,
+        "approx": false,
+        "evidence": "https://github.com/modelscope/FunASR/commit/a88f2d15366327d88924db50326fba7f29e9881a",
+        "en": {
+          "category": "Multilingual speech recognition · Python and model setup",
+          "tagline": "Try Mandarin and Cantonese recordings with a documented CPU workflow.",
+          "use": "The SenseVoiceSmall example recognizes Mandarin, Cantonese, English, Japanese and Korean. FunASR can combine it with FSMN-VAD for speech boundaries and CAM++ for grouping segments by speaker.",
+          "why": "A short reference transcript with local place names lets you see exactly which words will need correction before committing to a longer recording.",
+          "help": [
+            "Check how consistently a Cantonese interview preserves the names of neighbourhoods.",
+            "Compare the start and end of each spoken segment with the pauses in a Mandarin lesson."
+          ],
+          "fit": "The MIT-licensed toolkit is free to run locally in Python with PyTorch. Model weights have separate terms. The CPU example needs space for several downloads. Speaker numbers apply within a recording and cannot establish a person’s identity.",
+          "try": "In 25 minutes, use the SenseVoiceSmall CPU example on two short clips with a written reference. Circle missing names and repeated words. Listen to the segment boundaries and record one example where a phrase was split awkwardly, if any.",
+          "maintenance": "Default branch commit a88f2d15 on 2026-12-08 (UTC) fixed an infinite scaling value during normalization of nearly constant features."
+        },
+        "zh": {
+          "category": "多语言语音识别 · 需要 Python 和模型配置基础",
+          "tagline": "按官方 CPU 示例试转写普通话与粤语录音。",
+          "use": "SenseVoiceSmall 示例支持普通话、粤语、英语、日语和韩语。FunASR 可以配合 FSMN-VAD 划分语音边界，再用 CAM++ 将片段按说话人分组。",
+          "why": "先准备一段包含本地地名的人工对照稿，可以在处理长录音前看清哪些词最需要校对。",
+          "help": [
+            "检查一段粤语采访中反复出现的街区名称能否被一致识别。",
+            "对照普通话课程录音里的停顿，检查每段语音的起止位置。"
+          ],
+          "fit": "工具包采用 MIT 许可，可用 Python 和 PyTorch 免费在本地运行。模型权重另有条款。CPU 示例需要为多个模型下载预留空间。说话人编号只在本段录音中有效，不能用来确认真实身份。",
+          "try": "用 25 分钟按 SenseVoiceSmall 的 CPU 示例处理两段有人工对照稿的短录音，圈出遗漏的人名或地名及重复的词。回听片段边界，若有断句不自然的地方，记录一例。",
+          "maintenance": "2026-12-08（UTC）的默认分支提交 a88f2d15 修复了近乎恒定的特征在归一化过程中出现无穷大缩放值的问题。"
+        }
+      },
+      {
+        "name": "Subtitle Edit",
+        "repo": "SubtitleEdit/subtitleedit",
+        "stars": 15308,
+        "approx": false,
+        "evidence": "https://github.com/SubtitleEdit/subtitleedit/commit/86f6e7a8f23b317bf19828d97c85da89033b0bd8",
+        "en": {
+          "category": "Subtitle editing · beginner",
+          "tagline": "Check the text and timing of a subtitle file against the video.",
+          "use": "Open a video and its subtitles, edit line text in the grid and move cue boundaries against the waveform or spectrogram. Save a corrected file or convert it to another caption format.",
+          "why": "A transcript can contain the right words while a caption still flashes past too quickly. Playback lets you judge reading time and sync together.",
+          "help": [
+            "Split a dense answer into two cues at a natural pause.",
+            "Find a subtitle that lingers over the next speaker and shorten its end time."
+          ],
+          "fit": "Free open-source desktop editor for Windows, macOS and Linux. Video and waveform features use mpv and FFmpeg, which some packages download separately. Allow space for the media. Detailed review takes human time and scales poorly to a large unattended queue.",
+          "try": "In 20 minutes, open a one-minute video with its SRT draft. Check the first, middle and final cues, adjust two boundaries using the waveform and save a copy. Reopen it with the video and listen through the edits.",
+          "maintenance": "Default branch commit 86f6e7a8 on 2026-12-12 (UTC) merged work on extracting Matroska cues."
+        },
+        "zh": {
+          "category": "字幕编辑 · 新手可用",
+          "tagline": "对照视频逐行核对字幕文字和显示时机。",
+          "use": "打开视频与字幕，在表格中编辑文字，对照波形或频谱图移动字幕起止点。校对后可另存文件或转换字幕格式。",
+          "why": "文字即使全对，字幕也可能一闪而过。配合播放，才能同时判断是否跟得上声音、是否留够阅读时间。",
+          "help": [
+            "在自然停顿处将一段过密的回答拆成两条字幕。",
+            "找到下一位说话人开口后仍停留的字幕，提前结束显示。"
+          ],
+          "fit": "免费开源桌面编辑器，支持 Windows、macOS 和 Linux。视频播放和波形功能用到 mpv 与 FFmpeg，有些安装包需要另行下载组件。要为媒体文件预留空间。逐条校对需要人手，不适合大批量无人值守任务。",
+          "try": "用 20 分钟打开一分钟视频及配套 SRT 草稿，检查开头、中间和结尾的字幕。对照波形调整两个边界，另存副本。重新加载副本，完整回听修改处。",
+          "maintenance": "2026-12-12（UTC）的默认分支提交 86f6e7a8 合并了与提取 Matroska 索引点有关的改动。"
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "checkedAt": "2026-12-14 19:21",
+    "pick": {
+      "en": "Imagine organizing an online talk. Super Productivity helps you find time to rehearse. PLANKA keeps the latest poster and review comments on one card. WeKan gives each team its own row on a shared board. Plane groups work by both topic and week. If a late approval could move the rehearsal, use OpenProject to see which dates depend on it.",
+      "zh": "假设要筹办一场线上讲座。想给自己挤出彩排时间，可以用 Super Productivity。要把最新版海报和审稿意见放在同一张卡片上，可以用 PLANKA。希望各组在同一块看板上各占一行，可以用 WeKan。想按工作主题和周次分别查看任务，可以用 Plane。若审批推迟可能影响彩排，用 OpenProject 查看哪些日期会跟着变。"
+    },
+    "note": {
+      "en": "These are exact GitHub API star counts for five repositories checked on December 14 between 19:20 and 19:21 Shanghai time. All were unarchived, exceeded 10,000 stars and are new to this archive. We have no December 13 snapshots for these projects, so daily gains cannot be calculated. Features and maintenance come from official documentation and commit records. The event and exercises are illustrative. Trial times assume an available app or workspace. We did not install or run the projects.",
+      "zh": "12 月 14 日北京时间 19:20 至 19:21 核查。星标数为当时 GitHub API 返回的五个仓库的精确值。它们均未归档、超过一万星，且都是本日报首次推荐。缺少这些项目 12 月 13 日的快照，无法计算日增量。功能和维护信息来自官方文档与提交记录。讲座和练习均为示例，练习时长从应用或工作区可用时算起。本次未安装或运行推荐项目。"
+    },
+    "projects": [
+      {
+        "name": "Super Productivity",
+        "repo": "super-productivity/super-productivity",
+        "stars": 24615,
+        "approx": false,
+        "evidence": "https://github.com/super-productivity/super-productivity/commit/201c1cbf9874533c44151bedfbff2e6f991bce27",
+        "en": {
+          "category": "Personal planning · beginner",
+          "tagline": "Put a task on today’s schedule and compare the time you reserved with the time you used.",
+          "use": "Pick tasks for the day, arrange them around calendar events and run a timer against the active task. Export time sheets or bring in assigned issues from a connected tracker.",
+          "why": "A rehearsal needs uninterrupted time. Seeing it beside meetings makes a 40-minute gap easier to spot before you promise to finish the slides.",
+          "help": [
+            "Reserve a slot to rehearse the opening and measure how much of it you spend trimming slides.",
+            "Keep preparation and follow-up time on separate tasks so you can budget the next talk more accurately."
+          ],
+          "fit": "Free MIT-licensed app for Windows, macOS, Linux, Android, iOS and the web. A local plan works offline without an account. The web version has feature limits, and external integrations need connectivity. Best for an individual managing their own day. A shared approval process needs a team workspace.",
+          "try": "In 15 minutes, add a slide review and a sound check. Schedule both, time five minutes of review and stop the timer. Check the recorded time against your plan, then move the sound check if the remaining gap is too short.",
+          "maintenance": "Default branch commit 201c1cbf on 2026-12-13 (UTC) updated an end-to-end test to handle the task entry panel closing automatically."
+        },
+        "zh": {
+          "category": "个人日程 · 新手可用",
+          "tagline": "把任务排进今天的日程，对照预留时间和实际用时。",
+          "use": "选出今天的任务，围绕日历中的会议安排时间，给当前任务启动计时器。可以导出工时表，也能从已连接的项目管理工具导入分配给自己的事项。",
+          "why": "彩排需要一段连续时间。把它和会议放在一起看，能在承诺交稿前先找出有没有完整的 40 分钟空档。",
+          "help": [
+            "给开场彩排留出时间，记录其中多少时间花在了删改幻灯片上。",
+            "把讲座准备和会后跟进分别计时，给下一场讲座估算用时。"
+          ],
+          "fit": "采用 MIT 许可的免费应用，支持 Windows、macOS、Linux、Android、iOS 和网页端。个人计划无需账号即可在本地离线使用。网页版有功能限制，外部集成需要联网。适合安排个人日程，团队共同审批则需要共享工作区。",
+          "try": "用 15 分钟添加审阅幻灯片和试音两项任务。排好时间后，给审阅计时 5 分钟再停止。核对实际记录和计划，若剩余空档太短，就移动试音时间。",
+          "maintenance": "2026-12-13（UTC）的默认分支提交 201c1cbf 更新了端到端测试，以处理任务输入面板自动关闭的情况。"
+        }
+      },
+      {
+        "name": "PLANKA",
+        "repo": "plankanban/planka",
+        "stars": 12751,
+        "approx": false,
+        "evidence": "https://github.com/plankanban/planka/commit/2cf423824a09f84df7dc3acf0ded9a700292d882",
+        "en": {
+          "category": "Shared Kanban board · beginner on an existing server",
+          "tagline": "Keep the file under review, its deadline and the discussion on one card.",
+          "use": "Create lists for review stages, attach files to cards, add due dates and custom fields, and discuss changes in comments. Other board members see updates in real time.",
+          "why": "The person approving a poster can open one card to see which version is current and why a previous draft needed a change.",
+          "help": [
+            "Move a poster from Draft to Review with the current PDF attached and the review deadline visible.",
+            "Record the speaker’s preferred title in a custom field and use a comment to explain the final wording."
+          ],
+          "fit": "Community is a browser-based board free to self-host under PLANKA’s Fair Use License. A Docker deployment needs a server, persistent storage and backups. Recurring cards and calendar views are Pro features. Teams needing those in the free edition should factor that in.",
+          "try": "In 20 minutes, make Draft, Review and Approved lists. Add a sample poster card with a due date, attach a draft and leave one correction. Move it to Review and check that the file, comment and date travel with it.",
+          "maintenance": "Default branch commit 2cf42382 on 2026-11-06 (UTC) applied outbound rules to notification services that use protocols other than HTTP."
+        },
+        "zh": {
+          "category": "共享看板 · 已有服务器时新手可用",
+          "tagline": "把待审文件、截止时间和讨论放在同一张卡片上。",
+          "use": "按审阅阶段建立列表，在卡片上添加附件、截止时间和自定义字段，用评论沟通修改。其他看板成员可以实时看到更新。",
+          "why": "审海报的人打开一张卡片就能核对当前版本，也能查到上一稿为什么要改。",
+          "help": [
+            "把海报从草稿移到待审，附上本次审核的 PDF 并标明截止时间。",
+            "用自定义字段记录讲者希望使用的头衔，再用评论说明最后选定的措辞。"
+          ],
+          "fit": "社区版通过浏览器访问，按 PLANKA 的 Fair Use License 可免费自托管。用 Docker 部署需准备服务器、持久化存储和备份。重复卡片和日历视图属于 Pro 功能，依赖这两项功能的团队需考虑版本费用。",
+          "try": "用 20 分钟建立草稿、待审、已通过三个列表。创建海报样例卡，设置期限，附上草稿并留一条修改意见。把卡片移到待审，确认附件、评论和期限都还在。",
+          "maintenance": "2026-11-06（UTC）的默认分支提交 2cf42382 将出站规则应用到了使用非 HTTP 协议的通知服务。"
+        }
+      },
+      {
+        "name": "WeKan",
+        "repo": "wekan/wekan",
+        "stars": 21190,
+        "approx": false,
+        "evidence": "https://github.com/wekan/wekan/commit/305aff7be8b72807ef8e38a200e435172dd9669a",
+        "en": {
+          "category": "Multi-team boards · basic Kanban concepts",
+          "tagline": "Give each team a horizontal row while everyone shares the same progress columns.",
+          "use": "Swimlanes divide a board into rows. Lists represent stages, and cards carry checklists, labels and assignments. Switch to the assignee view to see work grouped by person.",
+          "why": "A single Review column can mix unrelated tasks. Separate rows make it easier to see which team is waiting for decisions while keeping the stages comparable.",
+          "help": [
+            "Put speaker preparation and video production in different rows and compare their review queues.",
+            "Group cards by assignee to check whether the same volunteer is handling both live captions and audience questions."
+          ],
+          "fit": "Free MIT-licensed web app. Self-hosting requires a server and database. The project specifies 1 GB of free RAM for WeKan and at least 4 GB total for a production server. A single short to-do list may not justify the setup.",
+          "try": "In 20 minutes, make two swimlanes and three lists called Ready, Doing and Done. Add two cards per lane, assign a card in each to the same person and open the assignee view. Verify both appear together.",
+          "maintenance": "Default branch commit 305aff7b on 2026-12-14 (UTC) added support for moving KanbanFlow cards between mapped columns."
+        },
+        "zh": {
+          "category": "多团队看板 · 需要基本看板概念",
+          "tagline": "每个团队各占一行，所有人共用同一套进度列。",
+          "use": "泳道把看板横向分成多行，列表表示阶段，卡片可带检查清单、标签和负责人。切换到按负责人分组的视图，还能看到每个人手上的任务。",
+          "why": "同一列待审任务可能混着不同团队的工作。分行后，能看清哪组在等待决定，也方便按相同阶段比较进度。",
+          "help": [
+            "将讲者准备和视频制作放在不同泳道，比较两组各有多少任务待审。",
+            "按负责人查看卡片，检查现场字幕和观众提问是否都交给了同一名志愿者。"
+          ],
+          "fit": "采用 MIT 许可的免费网页应用。自托管需服务器和数据库。官方要求给 WeKan 至少留出 1 GB 可用内存，生产服务器总内存至少为 4 GB。只管一份短清单时，部署成本可能偏高。",
+          "try": "用 20 分钟建两条泳道，设待办、进行中、已完成三列。每条泳道放两张卡，各选一张分给同一个人。切到按负责人分组的视图，核对两张卡是否出现在一起。",
+          "maintenance": "2026-12-14（UTC）的默认分支提交 305aff7b 增加了在已建立映射的列之间移动 KanbanFlow 卡片的支持。"
+        }
+      },
+      {
+        "name": "Plane",
+        "repo": "makeplane/plane",
+        "stars": 64225,
+        "approx": false,
+        "evidence": "https://github.com/makeplane/plane/commit/9ce8ad23bab6f349b908e50f4334dbc6c87df9fd",
+        "en": {
+          "category": "Iteration planning · basic project management",
+          "tagline": "See which work belongs to registration and which part of it is due in this week’s cycle.",
+          "use": "Modules group related work items by topic. Cycles give a set of work items a time window. The cycle view includes a burn-down chart that shows how much work remains over time.",
+          "why": "Registration can span several weeks. Keeping it as a module lets you plan a small weekly commitment without losing sight of later tasks.",
+          "help": [
+            "Group the sign-up form, confirmation email and attendance export in a Registration module.",
+            "Put the form and email in the first cycle and review the remaining work before opening registration."
+          ],
+          "fit": "The AGPL-3.0 Community code can be self-hosted with Docker. A browser connects to the workspace. Self-hosting needs server resources and persistent storage, while hosted plans may charge. Cycle dates use the project time zone. A loosely organized personal list may gain little from fixed cycles.",
+          "try": "In 25 minutes, add three work items to Registration. Create a one-week cycle containing two of them and complete one. Compare the module and cycle lists and find the item still outside the week’s plan.",
+          "maintenance": "Default branch commit 9ce8ad23 on 2026-12-13 (UTC) restricted page locking to the owner or an administrator."
+        },
+        "zh": {
+          "category": "迭代规划 · 需要基本项目管理知识",
+          "tagline": "既能查看报名相关的全部工作，也能单独查看本周计划完成的部分。",
+          "use": "模块按主题组织工作项，周期给一组工作项划定时间窗口。周期视图里的燃尽图显示剩余工作量随时间的变化。",
+          "why": "报名工作可能持续数周。把它单独设为模块，每周只安排其中一部分，也能随时看到后续还有哪些事。",
+          "help": [
+            "将报名表、确认邮件和签到名单导出放在报名模块中。",
+            "把表单和邮件排进第一周，开放报名前查看还剩多少工作。"
+          ],
+          "fit": "社区版代码采用 AGPL-3.0 许可，可通过 Docker 免费自托管，用浏览器访问工作区。自托管需要服务器资源和持久化存储，托管服务可能收费。周期日期按项目时区计算。零散的个人清单未必值得设置固定周期。",
+          "try": "用 25 分钟给报名模块添加三个工作项。创建一周的周期，放入其中两项，完成一项。对照模块与周期列表，找出哪一项还没排进本周。",
+          "maintenance": "2026-12-13（UTC）的默认分支提交 9ce8ad23 将锁定页面的权限限定为所有者或管理员。"
+        }
+      },
+      {
+        "name": "OpenProject",
+        "repo": "opf/openproject",
+        "stars": 18279,
+        "approx": false,
+        "evidence": "https://github.com/opf/openproject/commit/90972ac2299a1be070eeff5406c6adaec128a9fd",
+        "en": {
+          "category": "Dependency scheduling · basic Gantt chart skills",
+          "tagline": "Trace how a delayed approval affects the tasks that follow it.",
+          "use": "Give work packages dates and connect predecessors and successors in a Gantt chart. With automatic scheduling, a delay that consumes the gap between tasks can push the next task to a later working day.",
+          "why": "A team can see whether moving the slide deadline uses up spare time or actually forces a new rehearsal date.",
+          "help": [
+            "Connect slide approval to rehearsal and check whether a late review changes the rehearsal start.",
+            "Show a separate venue check alongside that chain so the team can see which work can proceed independently."
+          ],
+          "fit": "The GPL-3.0 Community edition is free to self-host and accessible in a browser. It needs a maintained server, database and backups. Hosted Enterprise service costs extra. Reliable scheduling depends on accurate links and working days. A simple checklist is easier for unrelated errands.",
+          "try": "In 25 minutes, create approval and rehearsal work packages one working day apart. Link approval as the predecessor and enable automatic scheduling for the rehearsal. Extend approval past the planned start and inspect the revised date against the working calendar.",
+          "maintenance": "Default branch commit 90972ac2 on 2026-12-14 (UTC) merged a Vite dependency update for the BlockNote extensions."
+        },
+        "zh": {
+          "category": "依赖关系排期 · 需要基本甘特图知识",
+          "tagline": "追踪一次审批推迟会影响哪些后续任务。",
+          "use": "为工作包设置日期，在甘特图中连接前置与后续任务。使用自动排期时，如果延误耗尽了两项任务之间的空档，后续任务就可能顺延到之后的工作日。",
+          "why": "团队可以判断幻灯片交稿延期是只用掉了缓冲时间，还是已经需要另约彩排日期。",
+          "help": [
+            "把幻灯片审批设为彩排的前置任务，查看晚审是否会改变彩排开始时间。",
+            "在同一张图上另列场地检查，让团队看清哪些工作可以独立推进。"
+          ],
+          "fit": "采用 GPL-3.0 许可的社区版可免费自托管，通过浏览器使用。需要维护服务器、数据库和备份。企业版托管服务另收费。排期准确性取决于依赖关系和工作日设置。互不关联的琐事用普通清单更简单。",
+          "try": "用 25 分钟创建审批和彩排两个工作包，中间留一个工作日。将审批设为前置任务，为彩排启用自动排期。把审批结束时间延至原定彩排开始之后，对照工作日历检查新日期。",
+          "maintenance": "2026-12-14（UTC）的默认分支提交 90972ac2 合并了 BlockNote 扩展的 Vite 依赖更新。"
+        }
+      }
+    ]
   }
 ];
