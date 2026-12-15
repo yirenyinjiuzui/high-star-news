@@ -8411,5 +8411,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "checkedAt": "2026-12-15 21:20",
+    "pick": {
+      "en": "Suppose a 90-page report lands on your desk. To find a footnote on Windows, start with SumatraPDF. To show readers a page in a browser, use PDF.js. For a table you want to calculate with, try pdfplumber. To keep a chart exactly as it appears on the page, render it with PyMuPDF. Once you have checked the numbers, pdfmake can lay them out in a new report.",
+      "zh": "拿到一份 90 页的报告，先看你想从中得到什么。在 Windows 上找脚注，用 SumatraPDF。要在网页里给读者预览某一页，用 PDF.js。想取出表格里的数字继续计算，可试 pdfplumber。要保留图表在原页上的样子，用 PyMuPDF 渲染。核对好数字后，可以用 pdfmake 排成一份新报告。"
+    },
+    "note": {
+      "en": "Star counts are exact readings from the GitHub API for the five repositories between 21:19 and 21:20 Shanghai time on December 15. All five exceeded 10,000 stars, were unarchived and are new to this archive. We have no December 14 snapshots for them, so daily gains cannot be calculated. We checked official documentation and commits. The report scenario and exercises are editorial suggestions. Times assume the tools are set up. No recommended software was installed or run.",
+      "zh": "12 月 15 日北京时间 21:19 至 21:20，核查了这五个仓库的 GitHub API 星标数，列出的是当时的精确值。五个仓库均超过一万星、未归档，且都是本日报首次推荐。缺少这些项目 12 月 14 日的快照，无法计算日增量。功能和维护记录依据官方文档与提交核查。报告场景和练习均为编辑建议，用时从环境就绪后算起。本次未安装或运行推荐软件。"
+    },
+    "projects": [
+      {
+        "name": "SumatraPDF",
+        "repo": "sumatrapdfreader/sumatrapdf",
+        "stars": 18236,
+        "approx": false,
+        "evidence": "https://github.com/sumatrapdfreader/sumatrapdf/commit/6784312b5df812c7c182b693a58f4dc0f953c7e3",
+        "en": {
+          "category": "Desktop reading · beginner",
+          "tagline": "Keep the exact pages you need within reach while reading a long report on Windows.",
+          "use": "Search the document with Ctrl+F, jump to a page with Ctrl+G and save the current page as a favorite with Ctrl+B. The reader also opens formats such as EPUB and DjVu.",
+          "why": "A single number may depend on a definition dozens of pages away. Saving both pages lets you check the definition again without repeating a search.",
+          "help": [
+            "Bookmark the table of results and the appendix that defines its units.",
+            "Look up a recurring phrase and compare how the executive summary and footnotes use it."
+          ],
+          "fit": "Free, open-source Windows desktop reader. A local file can be read offline. Ordinary text search relies on a searchable text layer. A scan made entirely of images needs text recognition before this workflow will work.",
+          "try": "In 15 minutes, open a searchable report, find a unit such as kWh and favorite the results page. Jump to the methods page and favorite that too. Return to each page using the Favorites menu and compare the units.",
+          "maintenance": "Default branch commit 6784312b on 2026-12-14 (UTC) fixed a case where letters typed in the find box triggered shortcuts."
+        },
+        "zh": {
+          "category": "桌面阅读 · 新手可用",
+          "tagline": "在 Windows 上读长报告时，随时回到需要反复核对的页面。",
+          "use": "用 Ctrl+F 搜索全文，Ctrl+G 跳页，Ctrl+B 把当前页加入收藏。还可打开 EPUB、DjVu 等格式。",
+          "why": "一个数字的定义可能写在几十页之外。把数据页和定义页都收藏起来，下次核对时就能直接跳转。",
+          "help": [
+            "收藏结果表所在页和说明计量单位的附录页。",
+            "搜索反复出现的短语，比较摘要和脚注中用法的差别。"
+          ],
+          "fit": "免费开源的 Windows 桌面阅读器，本地文件可离线阅读。普通文字搜索依赖可搜索的文本层，只有图片的扫描件要先做文字识别。",
+          "try": "用 15 分钟打开一份可搜索的报告，查找 kWh 等单位，收藏结果页。再跳到方法说明页并收藏，从收藏菜单分别返回两页，对照计量单位。",
+          "maintenance": "2026-12-14（UTC）的默认分支提交 6784312b 修复了在查找框里输入字母时可能误触快捷键的问题。"
+        }
+      },
+      {
+        "name": "PDF.js",
+        "repo": "mozilla/pdf.js",
+        "stars": 54289,
+        "approx": false,
+        "evidence": "https://github.com/mozilla/pdf.js/commit/411de5547e4e1b99a0aa2dcbec46bd5e92d421a8",
+        "en": {
+          "category": "Browser previews · HTML and JavaScript",
+          "tagline": "Render an existing PDF page at the width of a web page or sidebar.",
+          "use": "Load a document, request a page and compute a viewport scale from the space available. Render the result to a canvas. The project also supplies a viewer with navigation and search.",
+          "why": "A preview beside a citation lets a reader check a claim in the surrounding paragraph without losing their place in the article.",
+          "help": [
+            "Open a cited page beside a research note so readers can inspect a chart caption.",
+            "Show the first page of each report in a catalog and load additional pages on demand."
+          ],
+          "fit": "Free Apache-2.0 library for browser applications, available as pdfjs-dist. Serve matching library and worker files. Remote documents need suitable cross-origin permissions. Large canvases use memory, and a canvas alone lacks selectable text and search controls.",
+          "try": "In 25 minutes, serve the official example with a two-page PDF on the same origin. Render the first page at 480 pixels wide, then render page two after the first task finishes. Resize to 320 pixels and recalculate the scale from the page width.",
+          "maintenance": "Default branch commit 411de554 on 2026-12-15 (UTC) merged a fix that maps ZapfDingbats glyph names to Unicode during text extraction."
+        },
+        "zh": {
+          "category": "网页预览 · 需要 HTML 和 JavaScript 基础",
+          "tagline": "按网页正文或侧栏的宽度显示已有的 PDF 页面。",
+          "use": "加载文档、请求指定页面，按可用宽度计算视口缩放比例，再将页面渲染到画布。项目也提供带翻页和搜索功能的阅读器。",
+          "why": "在引文旁显示对应页面，读者就能查看上下文，读完还可以接着看原文。",
+          "help": [
+            "在研究笔记旁打开引用页，让读者核对图注。",
+            "给报告目录中的每份文件显示首页，其余页面按需加载。"
+          ],
+          "fit": "采用 Apache-2.0 许可的免费浏览器应用库，可通过 pdfjs-dist 获取。主库与后台工作脚本需要版本匹配。跨域读取文档需相应权限。大画布占用内存，单独的画布没有可选文字和搜索控件。",
+          "try": "用 25 分钟把官方示例和一份两页的 PDF 放在同一站点下。先按 480 像素宽渲染首页，完成后再显示第二页。把容器改到 320 像素宽，根据页面宽度重新计算缩放比例。",
+          "maintenance": "2026-12-15（UTC）的默认分支提交 411de554 合并了文本提取时将 ZapfDingbats 字形名称映射为 Unicode 的修复。"
+        }
+      },
+      {
+        "name": "pdfplumber",
+        "repo": "jsvine/pdfplumber",
+        "stars": 10972,
+        "approx": false,
+        "evidence": "https://github.com/jsvine/pdfplumber/commit/9478f2d99d63bf118ff953ee0691a105307e1db7",
+        "en": {
+          "category": "Table extraction · basic Python",
+          "tagline": "Read table cells and check where the parser placed each column boundary.",
+          "use": "Inspect characters and lines, crop a page to a bounding box and call extract_tables() to get rows and cells. A debug_tablefinder() overlay shows the detected lines, intersections and table regions.",
+          "why": "A plausible total can hide a number that slipped into the next column. The overlay lets you trace that error back to a specific boundary.",
+          "help": [
+            "Extract the figures from a ruled expense table and compare each row with the original.",
+            "Crop away a repeated footer that the parser has mistaken for an extra row."
+          ],
+          "fit": "Free MIT-licensed Python library for desktop or server use. Start with a machine-generated PDF containing text. Image-only scans need OCR first. Merged headers and faint rules can require manual settings, and debug images consume memory.",
+          "try": "In 20 minutes, extract one page with a small ruled table. Count its rows and columns, inspect the debug overlay and compare three values with the PDF. Crop to the table and repeat if a footer appears in the output.",
+          "maintenance": "Default branch commit 9478f2d9 on 2026-11-21 (UTC) bumped the package version to 0.11.11."
+        },
+        "zh": {
+          "category": "表格提取 · 需要 Python 基础",
+          "tagline": "读取表格单元格，并检查程序把每条列边界划在了哪里。",
+          "use": "可查看字符和线条，按坐标框裁出表格，用 extract_tables() 取得行和单元格。debug_tablefinder() 会在页面图上标出识别到的线段、交点和表格区域。",
+          "why": "即使总数看着合理，也可能有数字被放进相邻列。叠加边界图能帮助定位是哪条分隔线出了问题。",
+          "help": [
+            "提取带边框的费用表，逐行对照原文件核查金额。",
+            "裁掉被程序误识别成额外一行的重复页脚。"
+          ],
+          "fit": "采用 MIT 许可的免费 Python 库，可在桌面或服务器上运行。适合由软件生成且含文本的 PDF。纯图片扫描件需先做 OCR，合并表头或浅色线条可能需要手动调参，调试图也会占用内存。",
+          "try": "用 20 分钟提取一页带边框的小表格。数一数行列，查看边界叠加图，再对照原文抽查三个数值。若结果里出现页脚，裁到表格范围后重试。",
+          "maintenance": "2026-11-21（UTC）的默认分支提交 9478f2d9 将包版本更新到 0.11.11。"
+        }
+      },
+      {
+        "name": "PyMuPDF",
+        "repo": "pymupdf/PyMuPDF",
+        "stars": 11324,
+        "approx": false,
+        "evidence": "https://github.com/pymupdf/PyMuPDF/commit/356f96046a79c1feb3c46e9eba8fdedc6c23d45a",
+        "en": {
+          "category": "Page rendering and assembly · basic Python",
+          "tagline": "Turn a page into a PNG or copy selected pages into a smaller PDF.",
+          "use": "Use get_pixmap() to render a page at a chosen resolution. Use insert_pdf() to copy a range of source pages into a new document while retaining the page content in PDF form.",
+          "why": "A chart drawn with vector lines can be absent from a list of embedded images. Rendering the page captures the lines, labels and legend together.",
+          "help": [
+            "Make a preview of a chart page whose plotted lines disappear when you extract only image objects.",
+            "Collect three nonconsecutive appendix pages in a new PDF for a reviewer."
+          ],
+          "fit": "Python wheels are available for Windows, macOS and Linux. The AGPL-3.0 edition is available without a license fee under its terms. Artifex offers commercial licensing for proprietary applications. High resolutions use more memory, and PNG output loses selectable text.",
+          "try": "In 20 minutes, render the same page at 96 and 150 dpi. Compare the smallest labels and file sizes. Copy the original page into a new PDF with insert_pdf() and check whether text that was selectable in the source still selects.",
+          "maintenance": "Default branch commit 356f9604 on 2026-12-14 (UTC) added a regression test in the pixmap test suite."
+        },
+        "zh": {
+          "category": "页面渲染与重组 · 需要 Python 基础",
+          "tagline": "把页面转成 PNG，或将指定页面复制成一份较小的 PDF。",
+          "use": "用 get_pixmap() 按指定分辨率渲染页面，也可以用 insert_pdf() 将源文件中的指定页复制到新文档，保留 PDF 形式的页面内容。",
+          "why": "用矢量线条绘制的图表可能不会出现在内嵌图片列表里。渲染整页可以把曲线、标签和图例一起保留下来。",
+          "help": [
+            "给一页图表制作预览，解决单独提取图片对象时缺失曲线的问题。",
+            "把附录中三个不连续的页面汇成一份 PDF，方便审阅。"
+          ],
+          "fit": "提供 Windows、macOS 和 Linux 的 Python 预编译包。遵守 AGPL-3.0 条款可免许可费使用该版本，Artifex 也为专有应用提供商业许可。分辨率越高越占内存，输出 PNG 后文字无法直接选取。",
+          "try": "用 20 分钟分别按 96 和 150 dpi 渲染同一页，对比最小的标签和文件大小。再用 insert_pdf() 把原页复制进新 PDF，检查原本可选的文字还能否选取。",
+          "maintenance": "2026-12-14（UTC）的默认分支提交 356f9604 在像素图测试集中增加了回归测试。"
+        }
+      },
+      {
+        "name": "pdfmake",
+        "repo": "bpampuch/pdfmake",
+        "stars": 12378,
+        "approx": false,
+        "evidence": "https://github.com/bpampuch/pdfmake/commit/2780a50e8d1388cdfd79b24fcd996ee4e291a590",
+        "en": {
+          "category": "PDF generation · JavaScript and structured data",
+          "tagline": "Generate a new report from rows of data and repeat the column headings on each page.",
+          "use": "Describe paragraphs, tables, images and margins in a JavaScript object. Set headerRows on a table to repeat headings after page breaks. Register fonts that cover the characters in your data.",
+          "why": "When a table grows by a few rows each month, its page breaks move. A repeated header helps readers tell which column is the current month on every page.",
+          "help": [
+            "Create a monthly activity report from a list of events and attendance counts.",
+            "Generate a bilingual handout with a font that contains the Chinese characters in the event names."
+          ],
+          "fit": "Free MIT-licensed library for browsers and Node.js. Provide suitable font files and check their embedding terms. Large fonts can increase the browser download. Editing the original layout of an existing PDF calls for a different tool.",
+          "try": "In 25 minutes, build a two-column table with headerRows set to 1 and enough rows to force a page break. Add a Chinese title using a compatible font. Inspect page two for the header and both pages for missing glyphs.",
+          "maintenance": "Default branch commit 2780a50e on 2026-12-12 (UTC) switched SVG measurement to svg-to-pdfkit."
+        },
+        "zh": {
+          "category": "生成 PDF · 需要 JavaScript 和结构化数据基础",
+          "tagline": "把一行行数据生成新报告，跨页时自动重复表头。",
+          "use": "用 JavaScript 对象描述段落、表格、图片和页边距。用表格的 headerRows 指定跨页后重复的表头行数，再注册覆盖所需字符的字体。",
+          "why": "每月多几行数据，分页位置就可能变化。每页都带表头，读者翻到下一页也能看出哪一列是本月数据。",
+          "help": [
+            "根据活动名称和出席人数清单生成月度活动报告。",
+            "使用包含活动名称所需汉字的字体，生成中英双语讲义。"
+          ],
+          "fit": "采用 MIT 许可的免费库，支持浏览器和 Node.js。需要提供合适的字体文件并确认其嵌入许可，大字体文件会增加浏览器下载量。若要直接修改现有 PDF 的原版式，需要其他工具。",
+          "try": "用 25 分钟创建两列表格，把 headerRows 设为 1，添加足够多的行让表格跨页。用兼容字体加上中文标题。检查第二页是否重复了表头，再查两页是否有缺字。",
+          "maintenance": "2026-12-12（UTC）的默认分支提交 2780a50e 改用 svg-to-pdfkit 测量 SVG 尺寸。"
+        }
+      }
+    ]
   }
 ];
