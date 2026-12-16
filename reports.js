@@ -8590,5 +8590,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "checkedAt": "2026-12-16 16:51",
+    "pick": {
+      "en": "Suppose a workshop signup form works on your laptop but fails for a teammate. Start with pnpm if the dependency versions differ. Use Vite to compare the development page with the built site. If a request contains the string “2” where the server expects a number, try Zod. ESLint can catch a misspelled variable in the submission handler. Prettier helps keep the fix easy to read in review.",
+      "zh": "假设一张工作坊报名表在你的电脑上可用，到了同事那边却出错。依赖版本不一致时先看 pnpm。要对照开发页面和构建后的页面，用 Vite。服务端要求数字，收到的却是字符串“2”，可用 Zod 检查。提交函数里拼错的变量名可以交给 ESLint 查找，最后用 Prettier 统一格式，方便审阅修改。"
+    },
+    "note": {
+      "en": "Exact GitHub API star counts for these five repositories were checked between 16:50 and 16:51 Shanghai time on December 16. All exceeded 10,000 stars, were unarchived and appear here for the first time. We lack December 15 snapshots for them, so daily gains cannot be calculated. We checked official documentation and default branch commits. The signup form is a fictional example. Exercises assume a working development environment and a disposable sample project. We did not install or run these tools.",
+      "zh": "12 月 16 日北京时间 16:50 至 16:51，核查了这五个仓库的 GitHub API 星标数，列出的是当时的精确值。五个仓库均超过一万星、未归档，且均为本日报首次推荐。缺少这些项目 12 月 15 日的快照，无法计算日增量。功能和维护信息依据官方文档与默认分支提交核查。报名表是虚构示例。练习假设已备好开发环境和可随时丢弃的示例项目，本次未安装或运行推荐工具。"
+    },
+    "projects": [
+      {
+        "name": "pnpm",
+        "repo": "pnpm/pnpm",
+        "stars": 37270,
+        "approx": false,
+        "evidence": "https://github.com/pnpm/pnpm/commit/e67a3fb31325a1fb4d13c0ea97468f77a7a3e6e4",
+        "en": {
+          "category": "Package management · basic terminal skills",
+          "tagline": "Check that a teammate can install the dependencies recorded for a project.",
+          "use": "pnpm keeps package files in a shared store keyed by content and links them into projects. A frozen install checks the dependency declarations against pnpm-lock.yaml and fails if it would need to update the lockfile.",
+          "why": "A teammate who changes package.json can forget the matching lockfile update. A frozen install makes that mismatch visible before anyone investigates the form itself.",
+          "help": [
+            "Check that a fresh copy of the signup project installs from its committed lockfile.",
+            "Reuse identical package files across several small workshop sites on the same drive."
+          ],
+          "fit": "Free MIT-licensed CLI for Windows, macOS and Linux. Use a compatible runtime or standalone distribution. The store needs disk space and uncached packages require registry access. Switching an established project to another package manager takes coordination.",
+          "try": "In 15 minutes, take a sample project with a pnpm lockfile and run pnpm install --frozen-lockfile. Change one dependency to an incompatible version in a copy of package.json inside a separate test folder with the original lockfile. Repeat the command there and read which declaration is out of sync.",
+          "maintenance": "Default branch commit e67a3fb3 on 2026-12-16 (UTC) fixed version parsing for numbers up to JavaScript’s maximum safe integer."
+        },
+        "zh": {
+          "category": "依赖管理 · 需要基本终端操作",
+          "tagline": "检查同事能否按项目记录的版本安装依赖。",
+          "use": "pnpm 按文件内容建立共享存储，再将包文件链接到各个项目。冻结安装会核对依赖声明和 pnpm-lock.yaml，若需要更新锁文件，安装就会报错。",
+          "why": "同事改了 package.json 后可能忘记同步锁文件。冻结安装能提前暴露这个差异，方便先排查环境再查表单。",
+          "help": [
+            "拿一份刚检出的报名项目，检查能否按提交的锁文件安装。",
+            "在同一磁盘的多个工作坊小站之间复用内容相同的包文件。"
+          ],
+          "fit": "采用 MIT 许可的免费命令行工具，支持 Windows、macOS 和 Linux。需要兼容的运行环境或独立发行版。共享存储占用磁盘，未缓存的包需要访问软件源。已有项目切换包管理器时需团队配合。",
+          "try": "用 15 分钟在带 pnpm 锁文件的示例项目里运行 pnpm install --frozen-lockfile。将 package.json 和原锁文件复制到独立测试目录，把其中一项依赖改成不兼容的版本。在该目录重复命令，查看报错指出了哪项声明不一致。",
+          "maintenance": "2026-12-16（UTC）的默认分支提交 e67a3fb3 修复了版本号解析，使其支持数值达到 JavaScript 最大安全整数的情况。"
+        }
+      },
+      {
+        "name": "Vite",
+        "repo": "vitejs/vite",
+        "stars": 84507,
+        "approx": false,
+        "evidence": "https://github.com/vitejs/vite/commit/c88b7c42d606c79af71a43bb9275f72fdd1145ab",
+        "en": {
+          "category": "Development server and builds · HTML, CSS and JavaScript",
+          "tagline": "Compare an editable page with the production files it generates.",
+          "use": "The development server updates modules as you edit. The build command produces deployable assets, normally in dist. The preview command serves those files locally for inspection.",
+          "why": "A page can look correct during development while a logo disappears in the built version. Previewing the output gives you a second place to check the asset path.",
+          "help": [
+            "Change the signup button’s focus style and see the result as you edit.",
+            "Inspect a built confirmation page for missing images and failed asset requests."
+          ],
+          "fit": "Free MIT-licensed tool for Windows, macOS and Linux with a compatible Node.js runtime and a browser. Templates can have stricter runtime requirements. Preview is for local checks. Production hosting and the form submission service need separate setup.",
+          "try": "In 20 minutes, use a Vite starter with dev, build and preview scripts. Run pnpm dev and edit a button label and a CSS rule. Run pnpm build followed by pnpm preview. Check both changes and the logo in the preview.",
+          "maintenance": "Default branch commit c88b7c42 on 2026-12-15 (UTC) recorded the release of Vite 8.4.4."
+        },
+        "zh": {
+          "category": "开发服务器与构建 · 需要 HTML、CSS 和 JavaScript 基础",
+          "tagline": "对照正在编辑的网页和构建生成的发布文件。",
+          "use": "开发服务器会在编辑时更新模块。构建命令生成可部署的资源，默认放在 dist 目录。预览命令在本地提供这些文件，供你检查。",
+          "why": "开发时页面看着正常，构建后却可能丢失标志图片。预览构建产物时可以再检查一遍资源路径。",
+          "help": [
+            "修改报名按钮获得键盘焦点时的样式，边改边看效果。",
+            "打开构建后的确认页，检查缺失图片和加载失败的资源请求。"
+          ],
+          "fit": "采用 MIT 许可的免费工具，支持 Windows、macOS 和 Linux，需要兼容的 Node.js 和浏览器。个别模板对运行环境要求更高。预览用于本地检查，正式托管和表单提交服务需另行配置。",
+          "try": "用 20 分钟打开带 dev、build 和 preview 脚本的 Vite 示例。运行 pnpm dev，修改按钮文字和一条 CSS 规则。依次运行 pnpm build 和 pnpm preview，在预览里核对两处修改和标志图片。",
+          "maintenance": "2026-12-15（UTC）的默认分支提交 c88b7c42 记录了 Vite 8.4.4 的发布。"
+        }
+      },
+      {
+        "name": "Zod",
+        "repo": "colinhacks/zod",
+        "stars": 44570,
+        "approx": false,
+        "evidence": "https://github.com/colinhacks/zod/commit/410dd2641e460c54f039d28460948a62adfcf00e",
+        "en": {
+          "category": "Runtime validation · JavaScript or TypeScript",
+          "tagline": "Check the values that actually arrive when someone submits a form.",
+          "use": "Describe the expected fields with an object schema. In Zod 4, z.int().positive() accepts positive safe integers. Calling safeParse returns either parsed data or an error with details you can map to form fields.",
+          "why": "A numeric input can reach your code as text. A strict schema makes the team decide where to convert that text and how to report invalid entries.",
+          "help": [
+            "Show an error beside the seat count when the submitted value is zero or fractional.",
+            "Check a batch of imported registrations and record the row numbers of entries missing a required name."
+          ],
+          "fit": "Free MIT-licensed library for browser and server JavaScript. Small forms need no hosted validation service. Developers must define conversion rules. Checking that a count is positive still leaves the server responsible for checking available seats.",
+          "try": "In 15 minutes, define a seats field with z.int().positive() in a Zod 4 object. Call safeParse on objects containing 2, the string “2”, 0 and 1.5. Verify that only the numeric 2 passes and inspect the field path for each failure.",
+          "maintenance": "Default branch commit 410dd264 on 2026-12-15 (UTC) restored full issue lists for each alternative when reporting union validation errors."
+        },
+        "zh": {
+          "category": "运行时数据校验 · 需要 JavaScript 或 TypeScript 基础",
+          "tagline": "检查用户提交表单时实际传来的值。",
+          "use": "用对象模式描述各字段的要求。Zod 4 的 z.int().positive() 接受安全整数范围内的正整数。调用 safeParse 可以拿到解析后的数据，或得到能对应到表单字段的详细错误。",
+          "why": "数字输入框的值传到代码里时可能还是文本。采用严格校验后，团队需要明确在哪一步转换文本，以及怎样提示填写错误。",
+          "help": [
+            "当报名人数为零或小数时，在人数输入框旁显示错误。",
+            "批量导入报名记录时，记下遗漏必填姓名的行号。"
+          ],
+          "fit": "采用 MIT 许可的免费库，适用于浏览器和服务端 JavaScript。小表单无需托管校验服务。类型转换规则要由开发者指定。即使人数是正整数，服务端也要另外检查剩余名额。",
+          "try": "用 15 分钟在 Zod 4 对象中以 z.int().positive() 定义 seats 字段。分别把数字 2、字符串“2”、0 和 1.5 放入对象，调用 safeParse。核对是否只有数字 2 通过，再查看每次失败的字段路径。",
+          "maintenance": "2026-12-15（UTC）的默认分支提交 410dd264 恢复了联合类型校验失败时为每个候选项列出全部问题的行为。"
+        }
+      },
+      {
+        "name": "ESLint",
+        "repo": "eslint/eslint",
+        "stars": 27709,
+        "approx": false,
+        "evidence": "https://github.com/eslint/eslint/commit/7e5c8a9cb386281277ca0c871df2586fd1ba0a5e",
+        "en": {
+          "category": "Static analysis · JavaScript basics",
+          "tagline": "Find references to misspelled names before someone clicks Submit.",
+          "use": "ESLint reads source files and applies configured rules. In JavaScript, no-undef flags references to undeclared variables and no-unused-vars identifies declarations that go unused.",
+          "why": "A typo can produce two related clues. The intended name is declared but unused, and the name used in the calculation has no declaration.",
+          "help": [
+            "Catch a typo in the variable holding the number of seats before the handler runs.",
+            "Find an obsolete discount calculation left behind when a form switches to free registration."
+          ],
+          "fit": "Free MIT-licensed CLI and editor integrations for a compatible Node.js environment on Windows, macOS or Linux. Configure the globals your code can use. Rules cover selected code patterns. A successful check still leaves the actual submission flow to test.",
+          "try": "In 15 minutes, enable no-undef and no-unused-vars on a sample JavaScript module. Declare seatCount inside an exported function and return seatCout. Run pnpm exec eslint signup.js, read both messages, correct the spelling and check that they disappear.",
+          "maintenance": "Default branch commit 7e5c8a9c on 2026-12-16 (UTC) fixed how no-unused-private-class-members handles logical assignments."
+        },
+        "zh": {
+          "category": "静态分析 · 需要 JavaScript 基础",
+          "tagline": "在用户点击提交之前找出拼错的变量名。",
+          "use": "ESLint 读取源文件并执行配置的规则。检查 JavaScript 时，no-undef 标出未声明的变量引用，no-unused-vars 找出声明后却没用到的变量。",
+          "why": "一次拼写错误可能产生两条相关线索。原本要用的变量声明后没有被引用，而参与计算的名字又找不到声明。",
+          "help": [
+            "在提交函数运行前，发现存放报名人数的变量名拼错了。",
+            "表单改为免费报名后，找出遗留的闲置折扣计算。"
+          ],
+          "fit": "采用 MIT 许可的免费命令行工具，可集成到编辑器中。支持 Windows、macOS 和 Linux，需要兼容的 Node.js。应配置代码允许使用的全局变量。规则只覆盖选定的代码模式，实际提交流程仍需测试。",
+          "try": "用 15 分钟在 JavaScript 示例模块中启用 no-undef 和 no-unused-vars。在导出的函数内声明 seatCount，却返回 seatCout。运行 pnpm exec eslint signup.js，读完两条提示后修正拼写，再检查提示是否消失。",
+          "maintenance": "2026-12-16（UTC）的默认分支提交 7e5c8a9c 修复了 no-unused-private-class-members 处理逻辑赋值的方式。"
+        }
+      },
+      {
+        "name": "Prettier",
+        "repo": "prettier/prettier",
+        "stars": 52817,
+        "approx": false,
+        "evidence": "https://github.com/prettier/prettier/commit/b86d12000b6989e883fe0972f974397a5572b990",
+        "en": {
+          "category": "Code formatting · beginner with a terminal",
+          "tagline": "Apply the same formatting to a form’s code each time it changes.",
+          "use": "Prettier parses supported files and prints them using consistent layout rules. The --check flag lists formatting differences, --write rewrites the named files, and .prettierignore excludes paths.",
+          "why": "When a reviewer is checking a change to a seat limit, inconsistent indentation can bury the one number that matters. A common format makes later edits easier to inspect.",
+          "help": [
+            "Check a single signup component for formatting drift before submitting a change.",
+            "Exclude generated files from formatting so the review stays focused on the source a person edited."
+          ],
+          "fit": "The MIT-licensed formatter is free to run locally through Node.js on Windows, macOS or Linux. Match the project’s version and settings. Writing changes can touch many lines in an older file. Business rules and broken references require separate checks.",
+          "try": "In 15 minutes, take a scratch copy of signup.js and change its indentation. Run pnpm exec prettier signup.js --check, then repeat with --write. Inspect the diff and run --check again. Confirm the seat limit still has the same value.",
+          "maintenance": "Default branch commit b86d1200 on 2026-12-16 (UTC) updated the postcss-less dependency to version 9."
+        },
+        "zh": {
+          "category": "代码格式化 · 会基本终端操作即可",
+          "tagline": "每次修改表单代码后，都能按同一套规则整理版式。",
+          "use": "Prettier 解析支持的文件，再按统一规则输出。--check 列出格式差异，--write 改写指定文件，.prettierignore 可排除指定路径。",
+          "why": "审阅报名人数上限的修改时，杂乱的缩进容易淹没真正要看的那个数字。统一格式后，后续修改更容易核对。",
+          "help": [
+            "提交修改前，单独检查报名组件的格式是否偏离约定。",
+            "排除自动生成的文件，让审阅集中在手工更改的源文件上。"
+          ],
+          "fit": "采用 MIT 许可的免费格式化工具，可在 Windows、macOS 或 Linux 上通过 Node.js 本地运行。版本和配置需与项目一致。写回旧文件可能改动很多行，业务规则和错误引用还需另外检查。",
+          "try": "用 15 分钟在练习目录复制一份 signup.js 并打乱缩进。先运行 pnpm exec prettier signup.js --check，再将参数换成 --write。查看差异，再执行一次 --check，确认名额上限的数值没有变化。",
+          "maintenance": "2026-12-16（UTC）的默认分支提交 b86d1200 将 postcss-less 依赖更新到了第 9 版。"
+        }
+      }
+    ]
   }
 ];
