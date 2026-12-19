@@ -8769,5 +8769,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-19",
+    "checkedAt": "2026-12-19 12:06",
+    "pick": {
+      "en": "Which screen do you need to see? Use scrcpy to bring an Android phone onto your computer. If both computers are on your desk and you can already see both displays, Deskflow lets you share a keyboard and mouse. RustDesk lets you see and operate a second desktop from elsewhere. For streaming a game from a powerful PC to a laptop, the last two projects work together. Sunshine sends the video from the PC and Moonlight plays it on the laptop.",
+      "zh": "先看你要用哪块屏幕。想把安卓手机画面放到电脑上，用 scrcpy。两台电脑都在桌上、两块屏幕都看得见，可以用 Deskflow 共用一套键鼠。想从别处查看和操作另一台电脑的桌面，可用 RustDesk。若要在笔记本上玩台式机运行的游戏，最后两个项目要配合使用。Sunshine 在台式机上发送画面，Moonlight 在笔记本上接收播放。"
+    },
+    "note": {
+      "en": "The GitHub API returned these exact star counts between 12:05 and 12:06 Shanghai time on December 19. All five repositories were unarchived, had more than 10,000 stars and appear here for the first time. We have no December 18 snapshots for them, so daily gains cannot be calculated. We checked official documentation and default branch commits. Exercises assume installed apps and devices you control. We did not run these projects or measure latency.",
+      "zh": "12 月 19 日北京时间 12:05 至 12:06 核查，星标数为 GitHub API 当时返回的精确值。五个仓库均未归档、超过一万星，且均为本日报首次推荐。缺少这些项目 12 月 18 日的快照，无法计算日增量。功能与维护情况依据官方文档和默认分支提交核查。练习为编辑建议，假设应用已装好并使用自己的设备。本次未运行推荐项目或测试延迟。"
+    },
+    "projects": [
+      {
+        "name": "scrcpy",
+        "repo": "Genymobile/scrcpy",
+        "stars": 158517,
+        "approx": false,
+        "evidence": "https://github.com/Genymobile/scrcpy/commit/a31f44f40b2b60bd46980b29d1fd33d4c80b82ce",
+        "en": {
+          "category": "Android mirroring · basic USB setup",
+          "tagline": "Show and control an Android phone in a desktop window.",
+          "use": "Connect over USB or TCP/IP, use the computer’s keyboard and mouse to operate the phone and optionally record the display. You can limit the video dimensions or turn off audio forwarding.",
+          "why": "A phone demonstration is easier to follow when the audience can see the exact taps in the same screen share as your slides.",
+          "help": [
+            "Walk through an Android settings menu during a workshop while keeping notes open beside it.",
+            "Record a short reproduction of a layout issue on a physical phone for a developer."
+          ],
+          "fit": "Free Apache-2.0 application for Windows, macOS and Linux. Screen mirroring needs Android 5 or later, and audio forwarding needs Android 11 or later. The usual USB setup requires a data cable and USB debugging authorization. An iPhone needs a different solution.",
+          "try": "In 15 minutes, connect your Android phone by USB, authorize your computer and start scrcpy --max-size=1280 --no-audio. Open a sample note and rotate the phone. Check whether the text stays legible in both orientations at your presentation size.",
+          "maintenance": "Default branch commit a31f44f4 on 2026-12-11 (UTC) bumped the project version to 5.1."
+        },
+        "zh": {
+          "category": "安卓投屏 · 需要基本 USB 连接操作",
+          "tagline": "在电脑窗口里显示和操作安卓手机。",
+          "use": "通过 USB 或 TCP/IP 连接，用电脑键盘和鼠标操作手机，还能录制屏幕。可以限制画面尺寸或关闭声音转发。",
+          "why": "演示手机操作时，把投屏窗口和幻灯片放在同一块共享屏幕上，观众能跟着看每一步点在哪里。",
+          "help": [
+            "在工作坊里演示安卓设置菜单，旁边同时打开讲稿。",
+            "用真机录下页面排版异常的复现过程，供开发者排查。"
+          ],
+          "fit": "采用 Apache-2.0 许可的免费应用，支持 Windows、macOS 和 Linux。投屏需要 Android 5 及以上版本，转发音频需要 Android 11 及以上版本。常规 USB 连接需要数据线并授权 USB 调试。iPhone 用户需另选工具。",
+          "try": "用 15 分钟通过 USB 连接安卓手机，授权自己的电脑，运行 scrcpy --max-size=1280 --no-audio。打开一条示例笔记，旋转手机，按演示时的窗口大小检查横屏和竖屏下的文字是否都清晰。",
+          "maintenance": "2026-12-11（UTC）的默认分支提交 a31f44f4 将项目版本更新至 5.1。"
+        }
+      },
+      {
+        "name": "Deskflow",
+        "repo": "deskflow/deskflow",
+        "stars": 32682,
+        "approx": false,
+        "evidence": "https://github.com/deskflow/deskflow/commit/06016d0a37191a91cd09d0772bc89ef608a60c42",
+        "en": {
+          "category": "Shared keyboard and mouse · basic local networking",
+          "tagline": "Move the pointer between two computers as though their displays belonged to one desk setup.",
+          "use": "The computer with the keyboard and mouse sends input to another computer over the network. Arrange the screens to match their physical positions and move across an edge to switch. Clipboard sharing can carry text between them.",
+          "why": "When both screens are visible, you can keep each computer running its own applications and move between them without reaching for another keyboard.",
+          "help": [
+            "Keep a reference document on the left laptop and type notes into a desktop editor on the right.",
+            "Copy a sample color code from a design workstation and paste it into a test page on a second machine."
+          ],
+          "fit": "Free GPL-licensed software for Windows, macOS and Linux. Both computers need Deskflow, network connectivity and visible displays. Windows also needs the Visual C++ Redistributable. Deskflow shares input and clipboard data. To see a screen in another room you need video streaming.",
+          "try": "In 20 minutes, put two computers side by side and configure the keyboard computer as the server. Place the client on the matching side in the layout. Move across the shared edge, type in a blank document and copy a short test sentence back.",
+          "maintenance": "Default branch commit 06016d0a on 2026-12-14 (UTC) fixed repeated cursor locking when the pointer touched a screen edge."
+        },
+        "zh": {
+          "category": "共享键盘鼠标 · 需要局域网基础",
+          "tagline": "让鼠标指针在两台电脑的屏幕间移动，共用一套键鼠。",
+          "use": "连接键盘和鼠标的电脑通过网络把输入发送给另一台电脑。按照实际位置排列屏幕，指针移过边缘时就能切换设备。共享剪贴板还可以在两台机器间传递文本。",
+          "why": "两块屏幕都看得见时，各自运行各自的应用，切换操作对象时手不用离开键盘。",
+          "help": [
+            "在左侧笔记本上查看参考资料，在右侧台式机的编辑器里记笔记。",
+            "从设计工作站复制一个示例色号，粘贴到另一台电脑的测试页面里。"
+          ],
+          "fit": "采用 GPL 许可的免费软件，支持 Windows、macOS 和 Linux。两台电脑都需安装 Deskflow，网络互通，且屏幕都要看得见。Windows 还需 Visual C++ 运行库。它共享输入和剪贴板，若要看到另一个房间的屏幕，还需传输画面。",
+          "try": "用 20 分钟把两台电脑并排放置，将连着键盘的电脑设为服务端。在布局中把客户端放到对应一侧。指针越过相邻边缘后，在空白文档里打字，再复制一句测试文字回来。",
+          "maintenance": "2026-12-14（UTC）的默认分支提交 06016d0a 修复了指针触碰屏幕边缘时反复锁定光标的问题。"
+        }
+      },
+      {
+        "name": "RustDesk",
+        "repo": "rustdesk/rustdesk",
+        "stars": 136265,
+        "approx": false,
+        "evidence": "https://github.com/rustdesk/rustdesk/commit/15624fb6f84f6edd4fc4b2e45f3ef13e168c4383",
+        "en": {
+          "category": "Remote desktop · basic permissions setup",
+          "tagline": "View another computer’s desktop and use its applications from your current screen.",
+          "use": "Start a remote session between two devices and allow the needed display and input permissions on the receiving side. RustDesk offers a public connection service and supports running your own rendezvous and relay servers.",
+          "why": "If a long export is already running on a workstation, you can read its progress dialog from a laptop without moving the project files.",
+          "help": [
+            "Check whether a render on your own desktop has finished and read any error message.",
+            "Help a colleague who has accepted a session locate the correct print setting while they watch."
+          ],
+          "fit": "The AGPL-3.0 client is free for Windows, macOS and Linux. Server Pro has paid features. Self-hosting requires a reachable server and maintenance. Screen capture and keyboard permissions depend on the OS. A slow connection can make precise pointer work uncomfortable.",
+          "try": "In 20 minutes, use two computers you control. Request a session, accept it at the second computer and open a blank editor. Confirm that you can see the window and type a test line with input enabled. End the session and confirm it has closed on both sides.",
+          "maintenance": "Default branch commit 15624fb6 on 2026-12-18 (UTC) fixed a case where keys could remain held after a typing controller disconnected."
+        },
+        "zh": {
+          "category": "远程桌面 · 需要基本权限设置",
+          "tagline": "在当前屏幕上查看另一台电脑的桌面并操作其中的应用。",
+          "use": "在两台设备之间发起远程会话，在被控端授予所需的屏幕和输入权限。RustDesk 提供公共连接服务，也支持自己部署负责连接协调与数据中继的服务器。",
+          "why": "工作站已经在导出大型项目时，可以从笔记本查看进度窗口，省去搬动项目文件的步骤。",
+          "help": [
+            "查看自己台式机上的渲染是否完成，读出可能出现的错误提示。",
+            "在同事接受会话后，和对方一起找到正确的打印设置。"
+          ],
+          "fit": "采用 AGPL-3.0 许可的客户端可在 Windows、macOS 和 Linux 上免费使用。Server Pro 有付费功能。自托管需要可访问的服务器和日常维护。录屏与键盘权限因系统而异，网络慢时很难精细操作指针。",
+          "try": "用 20 分钟在自己的两台电脑上练习。发起会话，在第二台电脑上接受连接并打开空白编辑器。确认能看到窗口，启用输入后键入一行测试文字。结束会话，检查两端都已断开。",
+          "maintenance": "2026-12-18（UTC）的默认分支提交 15624fb6 修复了输入控制端断开后部分按键可能仍处于按下状态的问题。"
+        }
+      },
+      {
+        "name": "Sunshine",
+        "repo": "SunshineStream/Sunshine",
+        "stars": 45085,
+        "approx": false,
+        "evidence": "https://github.com/SunshineStream/Sunshine/commit/30662b32a06664afcef4a06b81cb0cbc7593e9d7",
+        "en": {
+          "category": "Streaming host · desktop and network setup",
+          "tagline": "Run an application on a desktop PC and stream its picture and sound to Moonlight.",
+          "use": "Sunshine captures the host display, encodes the stream and receives input from the client. Its web interface manages pairing and the applications available to launch. Compatible graphics hardware can encode video, with software encoding also available.",
+          "why": "The computer doing the rendering can stay at the desk. A second device can display the result while the game and its files stay on the host.",
+          "help": [
+            "Make a game installed on the desktop available to a laptop in the living room.",
+            "Add a drawing application to the host’s launch list and check that a paired client can open it."
+          ],
+          "fit": "Free GPL-3.0 host for supported Windows, Linux and macOS systems. The host must stay awake. Check capture and encoder support for the OS and GPU. Software encoding consumes CPU time. A stable wired connection is preferable for a first test.",
+          "try": "In 25 minutes, open Sunshine’s web interface on the host. On the same local network, select that host in Moonlight and enter the displayed PIN in Sunshine. Start the Desktop stream and check that pointer motion and sound reach the client before adding a game.",
+          "maintenance": "Default branch commit 30662b32 on 2026-12-17 (UTC) combined the AMD64 and ARM64 Windows installation packages in a single installer."
+        },
+        "zh": {
+          "category": "串流主机端 · 需要桌面系统与网络配置基础",
+          "tagline": "让台式机运行应用，把画面和声音传给 Moonlight。",
+          "use": "Sunshine 捕获主机画面、编码音视频流并接收客户端输入。在网页管理界面中可以配对设备、管理可启动的应用。兼容的显卡可承担视频编码，也可使用软件编码。",
+          "why": "负责渲染的电脑可以留在书桌旁。另一台设备负责显示，游戏和文件都保留在主机上。",
+          "help": [
+            "在客厅的笔记本上玩已安装在台式机上的游戏。",
+            "把绘图应用加进主机的启动列表，检查配对过的客户端能否打开它。"
+          ],
+          "fit": "采用 GPL-3.0 许可的免费主机端，支持符合要求的 Windows、Linux 和 macOS 系统。主机必须保持唤醒。要核对系统和显卡支持的画面捕获与编码方式。软件编码会占用 CPU，初次测试宜使用稳定的有线网络。",
+          "try": "用 25 分钟在主机打开 Sunshine 网页管理界面。在同一局域网的 Moonlight 中选择这台主机，把显示的配对码输入 Sunshine。启动桌面串流，确认客户端能看到指针移动并听到声音，再添加游戏。",
+          "maintenance": "2026-12-17（UTC）的默认分支提交 30662b32 把 Windows 的 AMD64 和 ARM64 安装包整合进同一个安装程序。"
+        }
+      },
+      {
+        "name": "Moonlight PC",
+        "repo": "moonlight-stream/moonlight-qt",
+        "stars": 20319,
+        "approx": false,
+        "evidence": "https://github.com/moonlight-stream/moonlight-qt/commit/ba46d3fb4d3b13bc1a71ddbb81951aba7ff9625e",
+        "en": {
+          "category": "Streaming client · beginner with a configured host",
+          "tagline": "Use a laptop or small computer as the screen and controller for a Sunshine host.",
+          "use": "The moonlight-qt client decodes the host’s video and sends keyboard, mouse or gamepad input back. It supports hardware decoding and several codecs, including H.264, HEVC and AV1 on compatible hardware.",
+          "why": "If playback stutters, changing one client setting at a time helps you find a resolution and frame rate that work on that device.",
+          "help": [
+            "Use a laptop and a gamepad to play a game running on your desktop PC.",
+            "Use direct mouse control to navigate a streamed desktop, then switch to pointer capture for a game that needs continuous mouse movement."
+          ],
+          "fit": "Free GPL-3.0 client for Windows, macOS and Linux, with builds for Raspberry Pi 4 and 5. You need a running host and a reliable network. AV1 needs a supported host GPU and a compatible client decoder. A client alone cannot run the remote game.",
+          "try": "In 20 minutes, connect to a paired host at 720p and 60 fps. Play the same short scene twice, switching only the resolution to 1080p for the second run. Compare text clarity, dropped frames and response to input, then keep the setting that works better on your network.",
+          "maintenance": "Default branch commit ba46d3fb on 2026-12-19 (UTC) added libusb to Windows, macOS and AppImage builds."
+        },
+        "zh": {
+          "category": "串流客户端 · 主机已配置时新手可用",
+          "tagline": "用笔记本或小型电脑显示 Sunshine 主机的画面并控制主机。",
+          "use": "moonlight-qt 客户端解码主机发来的视频，再把键盘、鼠标或手柄输入传回主机。支持硬件解码，兼容的设备可使用 H.264、HEVC 和 AV1 等编码格式。",
+          "why": "若播放卡顿，每次只修改一项客户端设置，有助于找到适合当前设备的分辨率和帧率。",
+          "help": [
+            "在笔记本上连接手柄，玩台式机正在运行的游戏。",
+            "浏览串流桌面时直接控制鼠标，玩需要连续转动视角的游戏时切换为指针捕获模式。"
+          ],
+          "fit": "采用 GPL-3.0 许可的免费客户端，支持 Windows、macOS 和 Linux，也提供树莓派 4 和 5 的版本。需要运行中的主机和可靠的网络。使用 AV1 需要主机显卡支持编码，客户端也要能解码。游戏由远端主机运行。",
+          "try": "用 20 分钟连接已配对的主机，先设置为 720p、60 帧每秒。重复体验同一段场景，第二次只把分辨率改为 1080p。对照文字清晰度、丢帧和操作响应，保留更适合当前网络的设置。",
+          "maintenance": "2026-12-19（UTC）的默认分支提交 ba46d3fb 为 Windows、macOS 和 AppImage 构建加入了 libusb。"
+        }
+      }
+    ]
   }
 ];
