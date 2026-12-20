@@ -8948,5 +8948,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "checkedAt": "2026-12-20 11:43",
+    "pick": {
+      "en": "A reader asks whether they can renew a book that someone else has reserved. The handbook allows one renewal, with an exception on the next line. Start with AnythingLLM to read the cited passage. If the exception is missing, inspect the retrieved passages in RAGFlow or write a small retrieval test in LlamaIndex. Dify can route an empty search to a help message. Ragas helps check whether the answer adds claims the retrieved text cannot support.",
+      "zh": "有人问，借的书已被他人预约，还能续借吗？手册写着可以续借一次，例外条件却在下一行。先用 AnythingLLM 查看回答引用的原文。如果漏掉例外，可在 RAGFlow 里检查检索到的段落，或用 LlamaIndex 写个检索测试。找不到资料时，可用 Dify 转到求助提示。最后用 Ragas 检查回答有没有添加原文无法支持的说法。"
+    },
+    "note": {
+      "en": "GitHub API counts for these five repositories were checked at 11:43 Shanghai time on December 20. The figures are exact for that check. All five were unarchived, exceeded 10,000 stars and are new to this archive. December 19 snapshots for these projects are unavailable, so daily gains cannot be calculated. We verified features and maintenance against official documentation, source files and commits. The library policy is fictional. The exercises assume working installations and configured models. We did not run the projects or benchmark their answers.",
+      "zh": "12 月 20 日北京时间 11:43 核查，星标数为 GitHub API 当时返回的五个仓库的精确值。五个项目均未归档、超过一万星，且都是本日报首次推荐。缺少这些项目 12 月 19 日的快照，无法计算日增量。功能和维护情况已对照官方文档、源文件及提交记录核实。借阅规则为虚构示例，练习时长从软件和模型配置完成后算起。本次未运行推荐项目或实测回答质量。"
+    },
+    "projects": [
+      {
+        "name": "AnythingLLM",
+        "repo": "Mintplex-Labs/anything-llm",
+        "stars": 69432,
+        "approx": false,
+        "evidence": "https://github.com/Mintplex-Labs/anything-llm/commit/f4634c2aa8dd71d0c7387972b73fdb24f6df8d78",
+        "en": {
+          "category": "Desktop document chat · beginner",
+          "tagline": "Ask a question about a handbook and open the citation beside the answer.",
+          "use": "Create a workspace, add documents to its searchable collection and choose a local or hosted language model. The chat interface lets you follow source citations back to the material it used.",
+          "why": "It gives a reader a place to check the exact wording of a rule before passing it on. A cited paragraph may contain a condition the summary left out.",
+          "help": [
+            "Look up how many times a book can be renewed and compare the answer with the policy text.",
+            "Keep a draft handbook in a separate workspace so you can ask the same question about two editions independently."
+          ],
+          "fit": "The MIT-licensed desktop app is free on Windows, macOS and Linux. Local models need disk space and memory. Hosted providers may receive document excerpts and charge for usage. Readers who need guaranteed answers still have to inspect the source.",
+          "try": "In 15 minutes, add a two-line text file to a test workspace and finish embedding it. Allow one renewal on line one and exclude reserved books on line two. Ask about a reserved book, open the citation and check whether both lines are present.",
+          "maintenance": "Default branch commit f4634c2a on 2026-12-17 (UTC) added reuse of token counts for long strings."
+        },
+        "zh": {
+          "category": "桌面文档问答 · 新手可用",
+          "tagline": "向手册提问，再打开回答旁的引文核对原文。",
+          "use": "创建工作区，把文档加入可检索的资料库，选择本地或托管语言模型。可以从聊天界面的来源引文回到回答所用的资料。",
+          "why": "转述规则前可以先核实具体措辞。即使回答引用了正确的段落，摘要也可能漏掉其中一个条件。",
+          "help": [
+            "查询一本书最多能续借几次，对照手册核实次数。",
+            "把修订草案放在独立工作区，分别向两个版本提同一个问题。"
+          ],
+          "fit": "采用 MIT 许可的桌面应用可在 Windows、macOS 和 Linux 上免费使用。本地模型需要磁盘空间和内存，托管服务商可能接收文档片段并按量收费。需要确认规则准确无误的读者仍须检查原文。",
+          "try": "用 15 分钟把两行文字加入测试工作区并完成向量化。第一行写允许续借一次，第二行写已被预约的书除外。询问已被预约的书能否续借，打开引文检查是否包含两行。",
+          "maintenance": "2026-12-17（UTC）的默认分支提交 f4634c2a 增加了对长字符串词元计数结果的复用。"
+        }
+      },
+      {
+        "name": "RAGFlow",
+        "repo": "infiniflow/ragflow",
+        "stars": 95707,
+        "approx": false,
+        "evidence": "https://github.com/infiniflow/ragflow/commit/99b71423cfb31fbd251592837c3c4bc8c7ff2cbb",
+        "en": {
+          "category": "Document processing and search · Docker or an existing instance",
+          "tagline": "See which passages a question retrieves before asking a model to write an answer.",
+          "use": "Choose how to divide a document into chunks, inspect the boundaries and run a retrieval test. You can adjust the similarity threshold and the relative weight of keyword and semantic matches.",
+          "why": "If the rule and its exception land in separate chunks, the model may receive only the rule. Looking at the actual results tells you whether to change the split or investigate the answer generation step.",
+          "help": [
+            "Check whether a table heading stays with the loan periods beneath it.",
+            "Compare a search for the exact term “reservation” with a reader’s phrasing, “another person wants this book.”"
+          ],
+          "fit": "Apache-2.0 code with a browser interface. The Docker quick start recommends 4 CPU cores, 16 GB RAM and 50 GB free disk space. Models can add hardware or API costs. A small laptop may struggle. Retrieval test settings must be applied separately to the assistant.",
+          "try": "In 25 minutes, open a parsed, enabled handbook in a test dataset. Search for the renewal exception twice, changing only the keyword weight. Record where the exception ranks and whether the surrounding rule appears with it.",
+          "maintenance": "Default branch commit 99b71423 on 2026-12-19 (UTC) reworked the memory retrieval implementation."
+        },
+        "zh": {
+          "category": "文档处理与检索 · 需要 Docker 基础或可用实例",
+          "tagline": "在模型写出答案前，先看问题实际找回了哪些段落。",
+          "use": "选择文档切分方法，检查片段边界，再运行检索测试。可以调整相似度阈值，以及关键词匹配和语义匹配各自的权重。",
+          "why": "如果规则和例外被切在两段里，模型可能只看到前半段。查看实际结果，就能判断应调整切分方式，还是继续排查生成答案的步骤。",
+          "help": [
+            "检查借阅期限表格的表头是否与下方的期限数字保留在一起。",
+            "分别用原词“预约”和读者的说法“还有别人想借这本书”试搜，比较结果。"
+          ],
+          "fit": "采用 Apache-2.0 许可，提供网页界面。官方 Docker 快速入门建议配置 4 核 CPU、16 GB 内存和 50 GB 可用磁盘空间。模型可能增加硬件或接口成本，低配置笔记本运行起来较吃力。检索测试里的参数还需单独应用到助手。",
+          "try": "用 25 分钟在测试数据集中选取已完成解析且已启用的手册。针对续借例外查两次，只改关键词权重。记录例外条款排在第几位，以及旁边有没有同时出现一般规则。",
+          "maintenance": "2026-12-19（UTC）的默认分支提交 99b71423 重构了记忆检索的实现。"
+        }
+      },
+      {
+        "name": "Dify",
+        "repo": "langgenius/dify",
+        "stars": 163360,
+        "approx": false,
+        "evidence": "https://github.com/langgenius/dify/commit/ee81c85513e5cae9a1eb2f65a6e6bd13cbd36583",
+        "en": {
+          "category": "Visual workflows · basic knowledge base setup",
+          "tagline": "Decide what a document assistant should do when a search returns nothing.",
+          "use": "In a workflow, connect a Classic Knowledge Retrieval node to an If-Else node. Test whether the result array is empty. Pass available passages to the language model as context or send a prepared response down the empty branch.",
+          "why": "An explicit fallback gives the reader a next step when the handbook contains no matching passage. A populated result still needs a relevance check.",
+          "help": [
+            "Send readers to the circulation desk when a search produces no evidence.",
+            "Pass the retrieved renewal policy to a model with instructions to quote the sentence that covers reservations."
+          ],
+          "fit": "Browser-based, with hosted plans or self-hosting. The Docker setup needs at least 2 CPU cores and 4 GiB RAM. Model usage may cost extra. Dify’s license adds conditions on multi-tenant services and frontend branding. Review those terms before offering a shared commercial service.",
+          "try": "In 25 minutes, connect a classic test knowledge base to a workflow. Route empty results to a fixed message. Try a renewal question and a question about bicycle storage. Inspect the result array and branch taken for each, including any unrelated matches.",
+          "maintenance": "Default branch commit ee81c855 on 2026-12-20 (UTC) added a filterable selection control to the Dify UI library."
+        },
+        "zh": {
+          "category": "可视化工作流 · 需要基本知识库配置经验",
+          "tagline": "为文档助手设定检索不到资料时的处理方式。",
+          "use": "在工作流中把经典知识库检索节点接到条件分支节点，检查 result 数组是否为空。有片段时将其作为上下文交给语言模型，空结果则走预先写好的回复分支。",
+          "why": "手册检索不到相关内容时，固定回复能告诉读者下一步该问谁。即使返回了片段，也要检查内容是否相关。",
+          "help": [
+            "检索结果为空时，提示读者向借还书服务台咨询。",
+            "把找到的续借规则交给模型，请它引用涉及预约的那句话。"
+          ],
+          "fit": "通过浏览器使用，可选托管方案或自行部署。Docker 部署至少需要 2 核 CPU 和 4 GiB 内存，模型调用可能另收费。Dify 许可对多租户服务和前端品牌标识另有条件，提供共享商业服务前需查阅条款。",
+          "try": "用 25 分钟将经典测试知识库接入工作流，让空结果走固定回复分支。分别询问续借和自行车停放问题。查看每次的 result 数组与实际走过的分支，留意是否搜到了无关片段。",
+          "maintenance": "2026-12-20（UTC）的默认分支提交 ee81c855 在 Dify 界面组件库中加入了可筛选的选择控件。"
+        }
+      },
+      {
+        "name": "LlamaIndex",
+        "repo": "run-llama/llama_index",
+        "stars": 53307,
+        "approx": false,
+        "evidence": "https://github.com/run-llama/llama_index/commit/7735c135639c38700e7382420c993ac47a341cd2",
+        "en": {
+          "category": "Retrieval in Python · comfortable writing short scripts",
+          "tagline": "Write a repeatable check for whether the right paragraph appears among the first few results.",
+          "use": "Load files with SimpleDirectoryReader, build a VectorStoreIndex and call its retriever directly. The similarity_top_k setting controls how many highly ranked text segments to request. You can inspect their text before generating a response.",
+          "why": "A short script lets you rerun the same questions after a handbook revision and see which passages changed rank.",
+          "help": [
+            "Check whether the reservation exception appears in the first three results for several phrasings.",
+            "Compare the original and revised handbooks in separate indexes and flag answers that point to different clauses."
+          ],
+          "fit": "Free MIT-licensed Python framework. A small in-memory index needs an embedding model. Hosted embeddings may incur fees, while a local model needs storage and RAM. Large collections need a storage plan. This route suits people who want control over the code.",
+          "try": "In 20 minutes, index four short text files with distinct policies. Run the same question with similarity_top_k set to 1 and then 3. Print each returned passage and its source filename. Note the first position at which the exception appears, or record a miss.",
+          "maintenance": "Default branch commit 7735c135 on 2026-12-16 (UTC) updated a dependency lockfile."
+        },
+        "zh": {
+          "category": "Python 检索开发 · 能编写简单脚本",
+          "tagline": "用可重复运行的测试，检查关键段落能否出现在前几条检索结果里。",
+          "use": "用 SimpleDirectoryReader 载入文件，建立 VectorStoreIndex，再直接调用检索器。similarity_top_k 控制请求返回的高排名文本片段数量，生成回答前就能查看内容。",
+          "why": "手册修订后，重新跑一遍同样的问题，就能看出哪些条款的排名发生了变化。",
+          "help": [
+            "用几种不同说法提问，检查预约例外能否进入前三条。",
+            "给原版和修订版分别建索引，找出相同问题检索到不同条款的情况。"
+          ],
+          "fit": "采用 MIT 许可的免费 Python 框架。小型内存索引需要嵌入模型。托管嵌入服务可能收费，本地模型占用磁盘和内存。大规模资料需规划存储。适合希望自行编写和控制检索逻辑的人。",
+          "try": "用 20 分钟给四个内容不同的短规则文件建索引。对同一问题先将 similarity_top_k 设为 1，再设为 3。打印每个片段的正文和源文件名，记录例外第一次出现的位置，没找到也记下来。",
+          "maintenance": "2026-12-16（UTC）的默认分支提交 7735c135 更新了依赖锁文件。"
+        }
+      },
+      {
+        "name": "Ragas",
+        "repo": "vibrantlabsai/ragas",
+        "stars": 16643,
+        "approx": false,
+        "evidence": "https://github.com/vibrantlabsai/ragas/commit/8c63f10d500c44efbf24fdb9e2920de2104c321c",
+        "en": {
+          "category": "Answer evaluation · Python and a configured evaluator",
+          "tagline": "Measure how much of a generated answer the retrieved passages actually support.",
+          "use": "The Faithfulness metric uses an evaluator to break an answer into claims and check each against the supplied context. The score is the fraction of claims supported by that context.",
+          "why": "An answer can get the renewal rule right and invent a fee in the next sentence. A claim-level check gives a reviewer a reason to examine the extra sentence.",
+          "help": [
+            "Compare two prompts on the same set of questions and look for unsupported additions.",
+            "Test a response against an old handbook and a new one to see how changing the evidence affects the score."
+          ],
+          "fit": "Free Apache-2.0 Python package. This metric needs an evaluator model, which may use paid API calls or local compute. The evaluator can make mistakes. Even a fully supported answer can repeat an outdated rule or leave out an exception.",
+          "try": "In 20 minutes, write two answers to one question using the same short passage. Add an invented fee to the second answer. Score both with Faithfulness, mark each claim by hand and investigate any disagreement with the evaluator.",
+          "maintenance": "Default branch commit 8c63f10d on 2026-11-14 (UTC) corrected the metric names shown in deprecation warnings."
+        },
+        "zh": {
+          "category": "回答评估 · 需要 Python 和已配置的评估模型",
+          "tagline": "衡量生成答案里的说法有多少能得到检索原文的支持。",
+          "use": "Faithfulness 指标用评估模型把答案拆成若干条陈述，逐条对照给定的上下文，得到有依据的陈述占全部陈述的比例。",
+          "why": "回答可能把续借规则说对了，却在下一句编出一笔费用。逐条核对能帮助审阅者发现这句多出来的话。",
+          "help": [
+            "用同一组问题比较两种提示词，查看哪种更容易增加无依据的内容。",
+            "把同一个回答分别与新旧手册对照，观察证据变动如何影响得分。"
+          ],
+          "fit": "采用 Apache-2.0 许可的免费 Python 包。该指标需要评估模型，可能产生接口费用或占用本地算力。模型判断会出错。即使每条陈述都有依据，回答仍可能沿用过期规定或漏掉例外条件。",
+          "try": "用 20 分钟根据同一段原文给一个问题写两份答案，第二份加上一笔虚构的费用。用 Faithfulness 分别打分，再手工逐条标记依据，检查人工判断与模型结果不一致的地方。",
+          "maintenance": "2026-11-14（UTC）的默认分支提交 8c63f10d 更正了弃用警告中显示的指标名称。"
+        }
+      }
+    ]
   }
 ];
