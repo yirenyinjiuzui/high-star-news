@@ -9127,5 +9127,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "checkedAt": "2026-12-21 09:03",
+    "pick": {
+      "en": "Try this in a scratch file. Write ID=A17 on two lines and Note=A17 on a third. The new ID is B24, but the note must keep the old value. Choose Notepad++ for a contiguous block on Windows or VS Code for a folder of files. In Zed you can pick individual matches. Helix lets you select by pattern, and Neovim can ask about each change. Afterward, search for A17. Only the note should match.",
+      "zh": "在练习文件里写三行，前两行都是 ID=A17，第三行是 Note=A17。把编号改为 B24，备注里的旧编号要保留。在 Windows 上改连续几行可以用 Notepad++，改一批文件可以用 VS Code。想逐个挑选匹配项，可以用 Zed。想按格式选中多处文本，可以用 Helix。希望每次替换都先确认，可以用 Neovim。改完再搜 A17，应该只剩备注这一处。"
+    },
+    "note": {
+      "en": "At 09:03 Shanghai time on December 21, the GitHub API returned the exact star counts shown for these five repositories. All five were unarchived, had over 10,000 stars and are new to this archive. No December 20 counts are available for them, so daily gains cannot be calculated. We checked official manuals, code, licenses and commits. The exercises use default bindings and sample files with the editors already installed. We did not run the editors or compare performance.",
+      "zh": "12 月 21 日北京时间 09:03 核查，表中星标数为 GitHub API 当时返回的五个仓库的精确值。五个项目均未归档、超过一万星，且都是本日报首次推荐。缺少这五个项目 12 月 20 日的星标快照，无法计算日增量。已核对官方手册、代码、许可及提交记录。练习使用默认键位和示例文件，时间从安装完成后算起。本次未运行这些编辑器，也未比较性能。"
+    },
+    "projects": [
+      {
+        "name": "Notepad++",
+        "repo": "notepad-plus-plus/notepad-plus-plus",
+        "stars": 30212,
+        "approx": false,
+        "evidence": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/1c7b23e4e52a93c0c9802e43c34e972616d5d422",
+        "en": {
+          "category": "Windows text editing · beginner",
+          "tagline": "Limit a batch replacement to the lines you highlight.",
+          "use": "In the Replace dialog, In selection confines Replace All to highlighted text. The same scope works for Count on the Find tab. Find Next can still move outside the selection.",
+          "why": "A visible boundary is useful when the live list and a historical note share a file. You can check the number of replacements against the number of rows you picked.",
+          "help": [
+            "Update a room code in this week's schedule while keeping last week's schedule below it intact.",
+            "Change the unit label in one block of a supplier export and leave the explanatory footer alone."
+          ],
+          "fit": "Good for occasional edits in a Windows desktop window. Notepad++ is free under GPLv3 with project exceptions. The exercise needs only a local text file. For scattered rows, one continuous selection could include unrelated entries.",
+          "try": "In 15 minutes, highlight just the two ID lines. Press Ctrl+H, choose Normal, enter A17 and B24 in the find and replacement boxes, and explicitly check In selection. Choose Replace All. Expect two replacements. Close the dialog and inspect the note.",
+          "maintenance": "Default branch commit 1c7b23e4 on 2026-12-19 (UTC) fixed a Style Configurator crash involving negative font sizes."
+        },
+        "zh": {
+          "category": "Windows 文本编辑 · 新手可用",
+          "tagline": "先框出要改的几行，再把批量替换限制在里面。",
+          "use": "在替换窗口勾选“选区内”，就能让“全部替换”只处理选中的文字。查找页的“计数”也支持限定选区。“查找下一个”仍可能跳到选区外。",
+          "why": "现行清单和历史备注放在同一份文件时，选区能直观标出边界。还可以把替换次数与选中的行数对照。",
+          "help": [
+            "只更新本周排班表中的房间编号，保留下方上周的排班记录。",
+            "修改供应商导出文件中某一段的单位标记，保留末尾的说明文字。"
+          ],
+          "fit": "适合偶尔用 Windows 桌面窗口修改文本的人。Notepad++ 免费，采用带项目例外条款的 GPLv3 许可，练习只需一个本地文本文件。若目标行很分散，连续选区容易夹进无关内容。",
+          "try": "用 15 分钟只选中两行 ID。按 Ctrl+H，选择普通模式，在查找框填 A17，替换框填 B24，手动确认已勾选“选区内”。点击“全部替换”，预期替换两处。关掉窗口再核对备注。",
+          "maintenance": "2026-12-19（UTC）的默认分支提交 1c7b23e4 修复了负数字号引发的样式配置器崩溃问题。"
+        }
+      },
+      {
+        "name": "Visual Studio Code",
+        "repo": "microsoft/vscode",
+        "stars": 194613,
+        "approx": false,
+        "evidence": "https://github.com/microsoft/vscode/commit/7c72ad73f2ddda8ff3036e6e7ec7d6e1e5e7295e",
+        "en": {
+          "category": "Folder search · beginner",
+          "tagline": "Preview a proposed replacement across files and decide which changes to apply.",
+          "use": "Open a folder in VS Code, expand Search and enter a replacement. Results are grouped by file. Include and exclude patterns narrow the search, and the diff shows the proposed edits. You can accept one match, one file or the full set.",
+          "why": "The filename and surrounding lines give you two clues about whether a match belongs in the update. Check both before editing a whole folder.",
+          "help": [
+            "Update a product code in current Markdown pages while excluding the archive folder.",
+            "Correct a venue in several event drafts, applying only the matches that refer to the new event."
+          ],
+          "fit": "Useful for desktop users managing several files on Windows, macOS or Linux. VS Code is free under Microsoft's product license. The Code - OSS repository uses MIT. Local search needs no extension. Ignore rules and search exclusions can hide files, so check the result list for missing names.",
+          "try": "In 20 minutes, split the two ID lines between east.txt and west.txt and add Note=A17 to west.txt. Open their folder, search for A17 with **/*.txt as the include pattern and preview B24. Apply just the two ID changes, then search again for the remaining note.",
+          "maintenance": "Default branch commit 7c72ad73 on 2026-12-20 (UTC) removed an unused futures executor from the command-line tool."
+        },
+        "zh": {
+          "category": "文件夹搜索 · 新手可用",
+          "tagline": "跨文件预览替换结果，再决定哪些修改要保留。",
+          "use": "用 VS Code 打开文件夹，展开搜索面板并输入替换文字。结果按文件分组，可用包含和排除模式缩小范围，差异视图会显示修改前后的内容。可以逐处、逐文件或一次应用全部修改。",
+          "why": "文件名和匹配行上下文都能帮助判断这一处是否该改。在整个文件夹内替换前，先对照这两条线索。",
+          "help": [
+            "更新现行 Markdown 页面中的产品编号，排除归档文件夹。",
+            "修正多份活动草稿的场地名称，只改指向新活动的那些位置。"
+          ],
+          "fit": "适合在 Windows、macOS 或 Linux 桌面管理多个文件的人。VS Code 可按微软产品许可免费使用，Code - OSS 仓库采用 MIT 许可。本地搜索无需扩展。忽略规则和搜索排除项可能隐藏文件，需检查结果中是否漏了预期文件。",
+          "try": "用 20 分钟把两行 ID 分别放进 east.txt 和 west.txt，再给 west.txt 加上 Note=A17。打开所在文件夹，搜索 A17，在包含文件框填 **/*.txt，预览替换为 B24 的结果。只应用两处 ID 修改，再搜一次确认只剩备注。",
+          "maintenance": "2026-12-20（UTC）的默认分支提交 7c72ad73 移除了命令行工具中未使用的异步任务执行器。"
+        }
+      },
+      {
+        "name": "Zed",
+        "repo": "zed-industries/zed",
+        "stars": 97323,
+        "approx": false,
+        "evidence": "https://github.com/zed-industries/zed/commit/424843ec7fd80495be12ed3d7daaa4f4dbc4dacf",
+        "en": {
+          "category": "Multiple cursors · comfortable with shortcuts",
+          "tagline": "Build a set of matches on screen, skip an exception and type the replacement once.",
+          "use": "Select Next adds another occurrence of the selected text. Its skip variant moves only the newest selection to the following match. Earlier selections stay in place, so typing changes them together.",
+          "why": "This works well when the exception is obvious to a reader but awkward to describe with a search pattern. You can inspect the selected words before typing.",
+          "help": [
+            "Change two labels in a form mockup while keeping an example of the old label between them.",
+            "Rename a workshop in the heading and closing invitation while preserving a quoted review in the middle."
+          ],
+          "fit": "Best for a few visible matches. Long files make offscreen selections easy to miss. The free editor runs on macOS, Windows and Linux. Linux needs compatible Vulkan graphics. Most code uses GPL-3.0-or-later, with marked Apache-2.0 components. Optional hosted AI may cost extra.",
+          "try": "In 15 minutes, put the note between the ID lines. Select the first A17. Press Ctrl+D to add the note's match, then Ctrl+K followed by Ctrl+D to move that second selection to the last line. On macOS use Cmd in place of Ctrl. Check both ID values are selected, then type B24.",
+          "maintenance": "Default branch commit 424843ec on 2026-12-20 (UTC) added mouse and drag selection of cells in the tabular data preview."
+        },
+        "zh": {
+          "category": "多光标编辑 · 需要熟悉快捷键",
+          "tagline": "在屏幕上挑出几处匹配，跳过例外，再一次输入新文字。",
+          "use": "“选择下一处”会把下一处相同文本加入选区。使用跳过操作时，只有最新加入的选区移到下一个匹配位置，之前选中的文字仍会保留，随后输入就能同步修改。",
+          "why": "有些例外一眼就能认出，却很难写成搜索规则。用这种方式可以在输入前逐个检查选中的词。",
+          "help": [
+            "修改表单草图里的两个标签，保留夹在中间的旧标签示例。",
+            "同时更新标题和末尾邀请语里的工作坊名称，保留中间引用的旧评价。"
+          ],
+          "fit": "适合在屏幕内挑选少量匹配项，长文件中容易漏看屏幕外的选区。免费编辑器支持 macOS、Windows 和 Linux，Linux 需有兼容 Vulkan 的图形设备和驱动。大部分代码采用 GPL-3.0-or-later，另有标明 Apache-2.0 的组件。可选的托管 AI 服务可能另行收费。",
+          "try": "用 15 分钟把备注放到两行 ID 中间。选中第一个 A17，按 Ctrl+D 加选备注中的匹配项，再依次按 Ctrl+K、Ctrl+D，把第二个选区移到最后一行。macOS 把 Ctrl 换成 Cmd。确认选中的是两行 ID 的值，再输入 B24。",
+          "maintenance": "2026-12-20（UTC）的默认分支提交 424843ec 为表格数据预览增加了鼠标点选和拖选单元格的功能。"
+        }
+      },
+      {
+        "name": "Helix",
+        "repo": "helix-editor/helix",
+        "stars": 47344,
+        "approx": false,
+        "evidence": "https://github.com/helix-editor/helix/commit/ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4",
+        "en": {
+          "category": "Terminal editing · basic regular expressions",
+          "tagline": "Select every line that fits a rule and inspect the selections before changing them.",
+          "use": "Helix applies commands to selections. In normal mode, % selects the file and s turns matches of a regular expression inside that selection into separate selections. The c command replaces their contents by entering insert mode.",
+          "why": "If the same code appears in notes, the field name and line boundaries can distinguish the records you mean. A longer ID that starts with the same characters makes a useful test case.",
+          "help": [
+            "Change standalone ID fields while keeping the old value inside comments.",
+            "Switch exact lines reading status=draft to status=ready while leaving status=draft-review untouched."
+          ],
+          "fit": "Good for repeated, consistently formatted records in a terminal on Linux, macOS or Windows. Helix is free under MPL-2.0. These commands need no language server. Unexpected spaces or indentation can prevent exact matches, and modal editing takes practice.",
+          "try": "In 20 minutes, add ID=A170 as a fourth line. In normal mode press %, then s, enter ^ID=A17$ and press Enter. Inspect the two selections. Press c, type ID=B24 and press Esc. Both Note=A17 and ID=A170 should survive unchanged.",
+          "maintenance": "Default branch commit ffcec2ed on 2026-11-30 (UTC) fixed completion handling before the editor applies a workspace edit from a language server."
+        },
+        "zh": {
+          "category": "终端编辑 · 需要一点正则表达式基础",
+          "tagline": "按规则选出符合条件的每一行，核对选区后再修改。",
+          "use": "Helix 把命令应用到选区。在普通模式按 % 选中整个文件，再按 s，可把选区内符合正则表达式的内容变成多个独立选区。按 c 会删除选中内容并进入插入模式，随后能同时输入新内容。",
+          "why": "备注里也出现同一编号时，可以用字段名和行首行尾区分目标记录。再加一个开头相同的长编号，就能检查规则会不会误选。",
+          "help": [
+            "修改独占一行的 ID 字段，保留注释中的旧值。",
+            "只把整行为 status=draft 的记录改成 status=ready，保留 status=draft-review。"
+          ],
+          "fit": "适合在 Linux、macOS 或 Windows 终端处理格式统一的重复记录。Helix 采用 MPL-2.0 许可，可免费使用，这些命令无需语言服务器。多出的空格或缩进会让精确匹配漏行，切换编辑模式也需要练习。",
+          "try": "用 20 分钟在第四行加上 ID=A170。普通模式下先按 %，再按 s，输入 ^ID=A17$ 后按回车。检查两处选区，按 c，输入 ID=B24，再按 Esc。Note=A17 和 ID=A170 应保持原样。",
+          "maintenance": "2026-11-30（UTC）的默认分支提交 ffcec2ed 修正了应用语言服务器发来的工作区修改前关闭补全菜单的逻辑。"
+        }
+      },
+      {
+        "name": "Neovim",
+        "repo": "neovim/neovim",
+        "stars": 104503,
+        "approx": false,
+        "evidence": "https://github.com/neovim/neovim/commit/5f9ac12fc2648fd38bd843e7ea34007c783dcaa6",
+        "en": {
+          "category": "Interactive substitution · basic command mode",
+          "tagline": "Approve or skip each replacement as the editor reaches it.",
+          "use": "The substitute command accepts a line range and flags. With default settings, % covers the file, g includes multiple matches on each line and c requests confirmation for each occurrence. Answer y to replace, n to skip or q to stop.",
+          "why": "Two identical strings on one line can have different meanings. The prompt gives you time to read the sentence around each match and decide which one to keep.",
+          "help": [
+            "Update the current item code on a line that also lists its previous code.",
+            "Change a person's name in your own notes while keeping the original wording in a quotation."
+          ],
+          "fit": "Useful for terminal users working through ambiguous cases on Linux, macOS or Windows. Neovim is free under Apache-2.0 with some code under the Vim license. No plugin is required. Confirming hundreds of obvious matches is tedious, and quitting leaves earlier accepted edits in place.",
+          "try": "In 15 minutes, put ID=A17 and Note=A17 on one line separated by a space, then put ID=A17 on the next. Press Esc, enter :%s/A17/B24/gc and press Enter. Answer y, n, y. Verify the note on the first line still says A17. Press u in normal mode to undo the trial.",
+          "maintenance": "Default branch commit 5f9ac12f on 2026-12-21 (UTC) fixed a scrolling loop involving concealed lines and virtual lines."
+        },
+        "zh": {
+          "category": "交互式替换 · 需要了解命令模式",
+          "tagline": "编辑器每找到一处匹配，就由你决定替换还是跳过。",
+          "use": "替换命令可以指定行范围并添加标志。默认设置下，% 指整个文件，g 包括同一行的多处匹配，c 要求逐处确认。按 y 替换，按 n 跳过，按 q 停止。",
+          "why": "同一行里的两段相同文字可能意思不同。每次确认时都可以先读上下文，再决定保留哪一处。",
+          "help": [
+            "同一行同时列出当前编号和曾用编号时，只改当前编号。",
+            "修改自己笔记中的人名，同时保留引文中的原始写法。"
+          ],
+          "fit": "适合在 Linux、macOS 或 Windows 终端逐处判断有歧义的内容。Neovim 免费，采用 Apache-2.0 许可，部分代码沿用 Vim 许可。练习无需插件。数百处明确的匹配逐一确认很费时，按 q 停止也会保留先前已接受的修改。",
+          "try": "用 15 分钟把 ID=A17 和 Note=A17 用空格隔开放在第一行，第二行写 ID=A17。按 Esc，输入 :%s/A17/B24/gc 并回车，依次回答 y、n、y。检查第一行备注是否仍为 A17。在普通模式按 u 撤销本次练习。",
+          "maintenance": "2026-12-21（UTC）的默认分支提交 5f9ac12f 修复了隐藏行与虚拟行同时出现时可能发生的滚动循环。"
+        }
+      }
+    ]
   }
 ];
