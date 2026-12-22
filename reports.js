@@ -9306,5 +9306,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "checkedAt": "2026-12-22 09:04",
+    "pick": {
+      "en": "A workshop moves from 10:00 to 10:30. Which records need to change? Grist can show the new time on every linked registration. NocoDB can track who still needs to confirm. If you are earlier in the planning process, try Formbricks to find out who can attend live. Use listmonk for people who separately requested future announcements, and Jitsi Meet to rehearse the session. Pick the exercise that matches your task. Each one works independently.",
+      "zh": "工作坊从 10:00 改到 10:30，要改多少条记录？用 Grist 可以让关联的报名记录一起显示新时间，用 NocoDB 可以跟进谁还没确认。如果还在筹备阶段，可用 Formbricks 了解谁能参加直播。自愿订阅后续活动消息的人可用 listmonk 单独管理，开场前则可用 Jitsi Meet 彩排。五个练习彼此独立，选眼下用得上的一个即可。"
+    },
+    "note": {
+      "en": "The figures are exact GitHub API star counts for these five repositories at 09:04 Shanghai time on December 22. All five were unarchived, exceeded 10,000 stars and are new to this archive. There are no December 21 snapshots for these projects, so daily gains cannot be calculated. We checked official documentation, source code, licenses and default branch commits. Exercises assume a working installation or account and fictional data. We did not run these projects, send messages or test integrations.",
+      "zh": "12 月 22 日北京时间 09:04 核查，星标数为 GitHub API 当时返回的五个仓库的精确值。五个项目均未归档、超过一万星，且都是本日报首次推荐。缺少这五个项目 12 月 21 日的快照，无法计算日增量。已核对官方文档、源代码、许可和默认分支提交。练习使用虚构数据，时长从软件或账号就绪后算起。本次未运行这些项目、发送消息或测试项目间的集成。"
+    },
+    "projects": [
+      {
+        "name": "Formbricks",
+        "repo": "formbricks/formbricks",
+        "stars": 13427,
+        "approx": false,
+        "evidence": "https://github.com/formbricks/formbricks/commit/dc08b93aa1309060457694d4632e39aa0c61fbd3",
+        "en": {
+          "category": "Link surveys · beginner",
+          "tagline": "Ask about preferred times only if someone plans to attend live.",
+          "use": "A link survey can take different paths. On the Flow tab, attach a rule to a block of questions and use Jump to to send some respondents to a later block or an ending. Questions on skipped pages remain unanswered.",
+          "why": "A blank time preference is easy to misread. Keeping the attendance answer alongside it tells you whether the person ever saw the time question.",
+          "help": [
+            "Offer a choice of morning or afternoon to live attendees while letting readers who only want notes skip that choice.",
+            "Ask first-time attendees which setup instructions they need and let returning participants go straight to topic suggestions."
+          ],
+          "fit": "Good for browser-based surveys. A shared survey link alone cannot reserve a seat. The hosted service offers a free tier. Running the AGPLv3 core yourself requires server resources such as a Docker host. Enterprise features have separate terms.",
+          "try": "In 15 minutes, make three blocks for attendance, time and topic. Under attendance, add a rule that jumps to topic for the answer “Notes only”. Preview both routes without publishing. Both should reach topic, and only the live route should show the time choices.",
+          "maintenance": "Default branch commit dc08b93a on 2026-12-21 (UTC) corrected the brand color and Prometheus port in the environment reference."
+        },
+        "zh": {
+          "category": "链接问卷 · 新手可用",
+          "tagline": "只向准备参加直播的人询问方便的时间。",
+          "use": "链接问卷可以按回答走不同路径。在流程页（Flow）给题组添加规则，用“跳转至”（Jump to）把部分答题者带到后面的题组或结束页。跳过页面里的题目会留空。",
+          "why": "时间偏好留空很容易被误读。把是否参加直播的回答放在旁边，就能判断对方有没有看到选时间的题。",
+          "help": [
+            "让直播参与者在上午和下午之间选择，只想看讲义的人可以跳过这道题。",
+            "询问首次参加的人需要哪些准备指南，让老学员直接填写选题建议。"
+          ],
+          "fit": "适合用浏览器做调查。单靠一个问卷链接无法保证留座。托管版提供免费档，自建 AGPLv3 核心版需要能运行 Docker 等服务的服务器资源。企业功能另有许可条款。",
+          "try": "用 15 分钟创建参加方式、时间、主题三个题组。在参加方式下添加规则，选“只看讲义”就跳到主题。无需发布，分别预览两条路径。两条路径都应到达主题，只有直播路径会显示时间选项。",
+          "maintenance": "2026-12-21（UTC）的默认分支提交 dc08b93a 更正了环境配置参考文档中的品牌色和 Prometheus 端口。"
+        }
+      },
+      {
+        "name": "Grist",
+        "repo": "gristlabs/grist-core",
+        "stars": 12230,
+        "approx": false,
+        "evidence": "https://github.com/gristlabs/grist-core/commit/5fecfbce4c4c482c768fa74c69facde2971fb6a7",
+        "en": {
+          "category": "Linked spreadsheets · familiar with tables",
+          "tagline": "Change a session time once and see the new label on each linked registration.",
+          "use": "A Reference column points to a row in another table. Show Column lets you choose the label people see, such as a session name and time. Grist stores the row ID, so editing the label keeps the link intact.",
+          "why": "When a session moves, you can check exactly which signups follow it. Giving each session a distinct label also makes the list easier to navigate when two groups start at the same time.",
+          "help": [
+            "Move a morning class by half an hour without retyping the time on each registration.",
+            "Link sessions to instructors so correcting the spelling of a name updates the displayed name across the schedule."
+          ],
+          "fit": "Useful for spreadsheet users willing to set up two tables. The Apache-2.0 Community edition can run in Docker with persistent storage. A desktop app and hosted plans are available, with some features sold separately. A reference alone does not enforce a seat limit.",
+          "try": "In 20 minutes, add Morning 10:00 and Afternoon 14:00 to a Sessions table. In Signups, create a Reference to Sessions and display its label. Assign two test rows to Morning and one to Afternoon. Rename Morning to Morning 10:30. Check that exactly two labels changed.",
+          "maintenance": "Default branch commit 5fecfbce on 2026-12-20 (UTC) updated the French translation through Weblate."
+        },
+        "zh": {
+          "category": "关联表格 · 熟悉基本表格操作",
+          "tagline": "改一次场次时间，让关联的报名记录一起显示新时间。",
+          "use": "引用列（Reference）指向另一张表的一条记录。“显示列”（Show Column）决定读者看到哪个标签，例如包含名称和时间的场次标签。Grist 保存的是记录编号，修改标签后关联依然有效。",
+          "why": "场次改期时，可以直接检查哪些报名记录会跟着变化。给各场次起不同的名字，也方便区分同时开课的两个小组。",
+          "help": [
+            "把上午课推迟半小时，无需在每条报名记录上重填时间。",
+            "把场次关联到讲师表，纠正一次姓名拼写，就能让课表里的相关记录显示正确的名字。"
+          ],
+          "fit": "适合愿意建两张表的电子表格用户。采用 Apache-2.0 许可的免费社区版可用 Docker 运行，需配置持久化存储。另有桌面应用和托管方案，部分功能单独收费。单靠引用列无法限制报名人数。",
+          "try": "用 20 分钟在场次表中填入“上午场 10:00”和“下午场 14:00”。在报名表创建指向场次表的引用列，显示场次标签。让两条测试记录选上午场，一条选下午场。把上午场改为“上午场 10:30”，检查是否恰好有两条标签变化。",
+          "maintenance": "2026-12-20（UTC）的默认分支提交 5fecfbce 通过 Weblate 更新了法语翻译。"
+        }
+      },
+      {
+        "name": "NocoDB",
+        "repo": "nocodb/nocodb",
+        "stars": 65779,
+        "approx": false,
+        "evidence": "https://github.com/nocodb/nocodb/commit/0a7ef2153282a24d0eb72dd97329552f0d07fa8c",
+        "en": {
+          "category": "Registration board · beginner",
+          "tagline": "Move a registration card to update its status in the underlying table.",
+          "use": "Create a single-select field for status and use it to group a Kanban view into columns. With edit access, dragging a card to another column changes that record. A grid view of the same table shows the updated value.",
+          "why": "The board makes unresolved requests easy to spot, while the grid lets you check the details. Both views use the same records, so there is only one roster to maintain.",
+          "help": [
+            "After a time change, move registrations from Awaiting reply to Confirmed as people respond.",
+            "Keep a separate Waitlist column and review the grid before assigning a newly available place."
+          ],
+          "fit": "Suitable for coordinators who can edit a shared table. Moving a card cannot by itself verify an available seat. A cloud free tier is available. A local trial can use Docker and SQLite. The Sustainable Use License limits use to internal business, personal or noncommercial purposes and restricts redistribution.",
+          "try": "In 20 minutes, make three fictional registrations in the grid. Add a Status field with Awaiting reply, Confirmed and Waitlist. Start all three in Awaiting reply. Group a Kanban view by Status and move one card to Confirmed. Return to the grid and check that one status changed and all three rows remain.",
+          "maintenance": "Default branch commit 0a7ef215 on 2026-12-19 (UTC) merged a fix for thousands separators in the fill handle."
+        },
+        "zh": {
+          "category": "报名看板 · 新手可用",
+          "tagline": "拖动一张报名卡片，就能更新底表里对应的状态。",
+          "use": "创建一个状态单选字段，用它给看板分列。有编辑权限时，把卡片拖到另一列会修改对应记录。打开同一张表的网格视图，就能看到更新后的值。",
+          "why": "看板便于发现还有哪些请求没处理，网格适合核对细节。两个视图共用一组记录，只需维护一份名单。",
+          "help": [
+            "时间变更后，按参与者的回复把报名卡片从“待回复”移到“已确认”。",
+            "单列“候补”名单，出现空位后先回网格核对，再分配名额。"
+          ],
+          "fit": "适合有共享表格编辑权限的协调人员。拖动卡片本身无法核实是否还有空位。云端有免费档，本地试用可用 Docker 和 SQLite。Sustainable Use License 将使用范围限定为企业内部、个人或非商业用途，并限制再分发。",
+          "try": "用 20 分钟在网格中新建三条虚构报名记录。添加状态单选字段，选项为“待回复”“已确认”“候补”。先将三条都设为“待回复”，再建一个按状态分列的看板，拖一张卡到“已确认”。回到网格，确认只有一条状态变化，三条记录都还在。",
+          "maintenance": "2026-12-19（UTC）的默认分支提交 0a7ef215 合并了填充柄处理千位分隔符的修复。"
+        }
+      },
+      {
+        "name": "listmonk",
+        "repo": "knadh/listmonk",
+        "stars": 24792,
+        "approx": false,
+        "evidence": "https://github.com/knadh/listmonk/commit/1c53af73702547ed11ece6f0fa71cc7aab85772d",
+        "en": {
+          "category": "Mailing lists · self-hosting experience",
+          "tagline": "Keep future workshop announcements separate from the attendance roster.",
+          "use": "listmonk groups subscribers into lists and lets you choose which lists a campaign targets. With double opt-in, ordinary campaigns for that list only include confirmed subscriptions. A draft can be previewed before sending.",
+          "why": "Someone who booked a place may have no interest in future events. A separate subscription list makes that distinction visible when you review the audience for a draft.",
+          "help": [
+            "Prepare a monthly workshop digest for readers who asked for updates, leaving the event roster out of the import.",
+            "Keep organizer bulletins on a separate list and check the selected audience before scheduling a message."
+          ],
+          "fit": "Best for a team that already runs services. The free AGPLv3 application needs PostgreSQL and a host for the binary or Docker stack. Real delivery needs a configured backend such as SMTP, which may cost extra. For a one-off reminder the setup may be excessive.",
+          "try": "In 20 minutes on a test instance, create two empty lists called Future workshops and Organizers. Set the first to double opt-in. Draft a newsletter targeting only Future workshops, open its preview and check the audience again. Leave it as a draft without importing addresses or sending anything.",
+          "maintenance": "Default branch commit 1c53af73 on 2026-12-18 (UTC) made list subscriptions available on the subscriber object during campaign delivery."
+        },
+        "zh": {
+          "category": "邮件订阅管理 · 需要自建服务经验",
+          "tagline": "把后续工作坊的消息订阅名单与本次活动报名表分开管理。",
+          "use": "listmonk 将订阅者分到不同名单，可为每次邮件活动选择目标名单。名单启用双重确认后，面向这份名单的常规邮件只发给已确认订阅的人。发送前可以预览草稿。",
+          "why": "报名参加一次活动的人未必想继续收消息。单独维护订阅名单，在审核草稿收件范围时就能看清这一区别。",
+          "help": [
+            "为主动订阅的读者准备工作坊月报，保留活动报名表，不把它导入订阅系统。",
+            "为组织者简报单建名单，在安排发送时间之前核对所选收件范围。"
+          ],
+          "fit": "适合已有服务运维经验的团队。采用 AGPLv3 许可的免费应用需要 PostgreSQL 和能运行二进制程序或 Docker 服务的主机。实际投递还需配置 SMTP 等发送服务，可能另收费。只发一次提醒时，搭建成本可能过高。",
+          "try": "用 20 分钟在测试实例新建“后续工作坊”和“组织者”两份空名单。给前者启用双重确认。起草一份只面向“后续工作坊”的简报，预览正文并再次核对收件范围。保留草稿，不导入地址，也不发送。",
+          "maintenance": "2026-12-18（UTC）的默认分支提交 1c53af73 让邮件投递过程中的订阅者对象包含所属名单的订阅信息。"
+        }
+      },
+      {
+        "name": "Jitsi Meet",
+        "repo": "jitsi/jitsi-meet",
+        "stars": 30459,
+        "approx": false,
+        "evidence": "https://github.com/jitsi/jitsi-meet/commit/5e2d80459c1afde227b2bb80845f8a09a86bd993",
+        "en": {
+          "category": "Video workshops · beginner",
+          "tagline": "Rehearse a screen share and the handoff to audience questions in a browser.",
+          "use": "Jitsi Meet offers browser meetings and mobile apps. Presenters can share content, participants can raise a hand, and the group can use chat or polls to collect questions and responses.",
+          "why": "The audience view is worth checking before a demonstration. Slides that look clear on a laptop can be hard to read on a phone, especially when a large application window is shared.",
+          "help": [
+            "Check a sample slide on a second device and enlarge the text if the labels are hard to read.",
+            "Have a second participant raise a hand during the demo and check where the presenter sees the signal."
+          ],
+          "fit": "Good for live sessions with a reliable connection. The free meet.jit.si service requires the meeting creator to sign in. The Apache-2.0 project also supports self-hosting with Debian packages or Docker, which needs server capacity and bandwidth. A live demo is a poor fit for intermittent access.",
+          "try": "In 15 minutes, open a test meeting on a computer and join from a second device with its microphone and speaker muted. Share a slide containing only sample text. Check the smallest line on the second screen, raise a hand there, then stop sharing and verify the slide disappears.",
+          "maintenance": "Default branch commit 5e2d8045 on 2026-12-22 (UTC) fixed a delay-related bug that could restart a stopped shared video."
+        },
+        "zh": {
+          "category": "视频工作坊 · 新手可用",
+          "tagline": "在浏览器里彩排屏幕共享，以及从演示切换到观众提问的过程。",
+          "use": "Jitsi Meet 提供浏览器会议和移动应用。主讲人能共享内容，参与者可以举手，大家还能通过聊天或投票收集问题和反馈。",
+          "why": "演示前值得从观众端看一遍。笔记本上清楚的幻灯片到了手机上可能很难读，尤其是共享大型应用窗口时。",
+          "help": [
+            "在第二台设备上查看样例幻灯片，如果图表标签难以辨认，就放大文字。",
+            "演示时请第二位参与者举手，检查主讲人能在哪里看到提示。"
+          ],
+          "fit": "适合网络稳定的直播活动。免费公共服务 meet.jit.si 要求会议创建者登录。采用 Apache-2.0 许可的项目也能用 Debian 软件包或 Docker 自建，需要服务器资源和带宽。连接时断时续时不适合依靠实时演示。",
+          "try": "用 15 分钟在电脑上开一场测试会议，第二台设备关闭麦克风和扬声器后加入。共享一页只含示例文字的幻灯片，在第二块屏幕上检查最小的一行字并举手。最后停止共享，确认观众端已看不到幻灯片。",
+          "maintenance": "2026-12-22（UTC）的默认分支提交 5e2d8045 修复了延迟返回的消息可能让已停止的共享视频重新播放的问题。"
+        }
+      }
+    ]
   }
 ];
