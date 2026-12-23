@@ -9485,5 +9485,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-23 08:59",
+    "pick": {
+      "en": "How many bikes will people rent at 8 a.m.? In UCI’s Bike Sharing hour.csv, casual plus registered already equals the answer, cnt. Leave both counts out. Use only hr, weekday, workingday and mnth as inputs. Sort by dteday and hr, train through September 2012, validate in October and save November and December for one final test. Start with AutoGluon to compare models. Try XGBoost for early stopping, LightGBM for tree size or CatBoost for category labels. Use SHAP to inspect a particular forecast.",
+      "zh": "早上八点会有多少人次租车？在 UCI 共享单车数据集的 hour.csv 中，临时用户租借量 casual 加上注册用户租借量 registered 就是答案 cnt。排除这两列，只用小时 hr、星期 weekday、是否工作日 workingday 和月份 mnth 作为输入。按日期 dteday 和小时 hr 排序，用截至 2012 年 9 月的数据训练，10 月验证，11 月和 12 月留到最后测试一次。先用 AutoGluon 比较模型，再按需要用 XGBoost 练习提前停止训练，用 LightGBM 调整树的大小，用 CatBoost 处理类别，或用 SHAP 查看某一次预测的依据。"
+    },
+    "note": {
+      "en": "Dataset for the exercise: H. Fanaee-T, Bike Sharing (2013), UCI Machine Learning Repository, CC BY 4.0, https://doi.org/10.24432/C5W894. GitHub API star counts are exact for the five repositories at 08:59 Shanghai time on December 23. All five were unarchived and new to this archive. CatBoost is the only exception to the 10,000-star guideline because it lets learners compare categorical and numeric inputs directly. We lack December 22 counts for these projects, so daily gains cannot be calculated. We checked official documentation, code, licenses and commits. Exercises assume installed packages and prepared data. We did not run benchmarks or train models.",
+      "zh": "练习数据来源为 H. Fanaee-T 于 2013 年发布在 UCI 机器学习数据仓库的 Bike Sharing 数据集，采用 CC BY 4.0 许可，https://doi.org/10.24432/C5W894 。星标数为 12 月 23 日北京时间 08:59 核查时 GitHub API 返回的五个仓库的精确值。五个项目均未归档，且都是本日报首次推荐。只有 CatBoost 不到一万星，因它方便学习者直接比较类别输入与数值输入而破例入选。缺少这五个项目 12 月 22 日的快照，无法计算日增量。已核对官方文档、代码、许可和提交记录。练习时长从安装和数据准备完成后算起。本次未实测性能或训练模型。"
+    },
+    "projects": [
+      {
+        "name": "AutoGluon",
+        "repo": "autogluon/autogluon",
+        "stars": 10875,
+        "approx": false,
+        "evidence": "https://github.com/autogluon/autogluon/commit/077daa65e5da73b69166ce459c5be3da8d7f0355",
+        "en": {
+          "category": "Automated model comparison · basic Python and tables",
+          "tagline": "Give several models the same rental records and compare their errors alongside prediction time.",
+          "use": "TabularPredictor takes a table and the name of its target column. Its leaderboard reports validation scores, training time and prediction time. The default scoring format flips the sign of mean absolute error (MAE) so a larger score ranks higher.",
+          "why": "MAE tells you how far a forecast misses by on average, in rentals per hour. In the default ranking, a hypothetical score of −12 beats −18. The corresponding errors are 12 and 18 rentals.",
+          "help": [
+            "Compare two candidates with similar validation errors and see which takes less time to predict the same batch.",
+            "Check whether the best model improves on a simple forecast using the training average for each hour and workday flag."
+          ],
+          "fit": "Good for a first comparison on Windows, macOS or Linux. The Apache-2.0 Python package is free to run locally. Multiple models need RAM and disk space for saved files. A very short budget can leave few candidates to compare.",
+          "try": "In 25 minutes, set label='cnt', problem_type='regression' and eval_metric='mean_absolute_error'. Fit the training table with presets='medium_quality', tuning_data set to October and time_limit=120 seconds. Call leaderboard() and compare score_val with pred_time_val. Keep the last two months out of this ranking.",
+          "maintenance": "Default branch commit 077daa65 on 2026-12-22 (UTC) fixed repeated identical shuffles when estimating time series feature importance."
+        },
+        "zh": {
+          "category": "自动比较模型 · 需要基础 Python 和表格知识",
+          "tagline": "把相同的租车记录交给多个模型，同时比较误差和预测耗时。",
+          "use": "TabularPredictor 接收表格和目标列名，排行榜会列出验证得分、训练时间和预测时间。默认评分格式会把平均绝对误差（MAE）取负，让分数越高的模型排在越前面。",
+          "why": "MAE 表示每小时租借量的预测平均偏差多少人次。假设默认排行榜显示 −12 和 −18，前者更好，对应的误差分别是 12 和 18 人次。",
+          "help": [
+            "两个模型的验证误差接近时，比较它们对同一批数据做预测的耗时。",
+            "先用训练数据按小时和是否工作日分组求平均，再检查排名第一的模型能否超过这个简单预测方法。"
+          ],
+          "fit": "适合在 Windows、macOS 或 Linux 上初次比较模型的人。采用 Apache-2.0 许可的 Python 包可在本地免费运行。保存多个模型需要内存和磁盘空间，时间预算过短可能只来得及训练少数模型。",
+          "try": "用 25 分钟设置 label='cnt'、problem_type='regression' 和 eval_metric='mean_absolute_error'。训练时指定 presets='medium_quality'，将 10 月数据传给 tuning_data，设置 time_limit=120，单位为秒。调用 leaderboard()，对照 score_val 和 pred_time_val。最后两个月的数据留到最终测试。",
+          "maintenance": "2026-12-22（UTC）的默认分支提交 077daa65 修复了估算时间序列特征重要性时多次打乱数据却得到相同顺序的问题。"
+        }
+      },
+      {
+        "name": "XGBoost",
+        "repo": "dmlc/xgboost",
+        "stars": 29141,
+        "approx": false,
+        "evidence": "https://github.com/dmlc/xgboost/commit/f8af6f745a7a18201aaf0f93c03ca7cb72f4a7a5",
+        "en": {
+          "category": "Boosted trees · familiar with Python model training",
+          "tagline": "Watch the validation error to decide when to stop adding trees.",
+          "use": "XGBRegressor builds trees in sequence. Set early_stopping_rounds on the estimator and pass a separate evaluation set to fit. With early stopping, the scikit-learn interface uses best_iteration for prediction.",
+          "why": "You can distinguish the last round trained from the round that gave the best validation score. The extra rounds allow time for a possible improvement.",
+          "help": [
+            "Identify when training error keeps falling while October error begins to rise.",
+            "Check whether a larger round limit helps when training reaches the current limit before early stopping can trigger."
+          ],
+          "fit": "Useful for Python users who can keep validation and test rows separate. The Apache-2.0 library has no local license fee. CPU training with the histogram method is enough for this small table. Without a separate validation period, the stopping point says little about future performance.",
+          "try": "In 20 minutes, set tree_method='hist', n_estimators=300, eval_metric='mae' and early_stopping_rounds=15. Pass training and October pairs to eval_set in that order. Inspect evals_result() and compare the length of the October curve with best_iteration + 1, since round indices start at zero.",
+          "maintenance": "Default branch commit f8af6f74 on 2026-12-22 (UTC) suppressed warnings from the sphinx-llm documentation tool."
+        },
+        "zh": {
+          "category": "梯度提升树 · 需要了解 Python 模型训练",
+          "tagline": "观察验证误差，决定什么时候停止添加新树。",
+          "use": "XGBRegressor 依次训练多棵树。在模型上设置 early_stopping_rounds，再给 fit 传入独立的评估数据。启用提前停止后，scikit-learn 接口会在预测时使用 best_iteration 指定的最佳轮次。",
+          "why": "实际训练结束的轮次可能晚于验证得分最好的轮次。多训练几轮，是为了给模型继续改善的机会。",
+          "help": [
+            "查看训练误差仍在下降时，10 月的验证误差从哪一轮开始上升。",
+            "如果训练触及轮数上限时还没触发提前停止，可以检查调高上限是否有帮助。"
+          ],
+          "fit": "适合能把验证数据和测试数据分开的 Python 用户。采用 Apache-2.0 许可，本地使用无需许可费。这张小表用 CPU 和直方图算法即可训练。缺少独立验证时段时，停止轮次很难说明未来表现。",
+          "try": "用 20 分钟设置 tree_method='hist'、n_estimators=300、eval_metric='mae' 和 early_stopping_rounds=15。把训练集和 10 月验证集各自的输入与目标值配对，按这个顺序传入 eval_set。查看 evals_result()，将 10 月误差曲线的长度与 best_iteration + 1 比较，因为轮次编号从零开始。",
+          "maintenance": "2026-12-22（UTC）的默认分支提交 f8af6f74 消除了文档工具 sphinx-llm 产生的警告。"
+        }
+      },
+      {
+        "name": "LightGBM",
+        "repo": "lightgbm-org/LightGBM",
+        "stars": 19114,
+        "approx": false,
+        "evidence": "https://github.com/lightgbm-org/LightGBM/commit/cb69ca3e41bd68336eac76bc87e9a854455db515",
+        "en": {
+          "category": "Tree complexity · basic Python regression",
+          "tagline": "Change how finely a tree can divide hours into groups with different rental demand.",
+          "use": "LightGBM grows a tree by splitting the leaf with the greatest gain. In LGBMRegressor, num_leaves caps the leaves in each tree and min_child_samples sets the minimum sample count for a leaf.",
+          "why": "A small group of unusual hours may fit the training data closely and generalize poorly. Comparing two leaf limits on the same month makes that trade-off visible.",
+          "help": [
+            "Check whether extra leaves reduce error during weekday commuting hours but increase it on weekends.",
+            "Raise the minimum leaf size in a separate trial to see how predictions change for rarely observed hour and month combinations."
+          ],
+          "fit": "Good for controlled experiments with Python on a local CPU. The MIT-licensed package is free and needs memory for the dataset and histograms. Larger trees can overfit, and the leaf limit alone cannot tell you how deep a branch will grow.",
+          "try": "In 20 minutes, fit two LGBMRegressor models with 100 trees each and num_leaves set to 7 and 31. Keep the other settings fixed. Compare training and October MAE for both. If only training improves, record that result before trying a new setting.",
+          "maintenance": "Default branch commit cb69ca3e on 2026-12-21 (UTC) added PyArrow and Polars support to the Python Dataset.add_features_from() method."
+        },
+        "zh": {
+          "category": "决策树复杂度 · 需要基础 Python 回归知识",
+          "tagline": "调整一棵树能把不同租借需求的时段分得多细。",
+          "use": "LightGBM 优先分裂能带来最大增益的叶子。在 LGBMRegressor 中，num_leaves 限制每棵树的叶子数，min_child_samples 设定每个叶子的最少样本数。",
+          "why": "少数特殊时段可能在训练数据上拟合得很准，换到新月份就不再准确。在同一个验证月份比较两种叶子数上限，可以看清这一取舍。",
+          "help": [
+            "检查增加叶子后，工作日通勤时段的误差是否变小，周末误差是否反而增大。",
+            "单独做一次提高每个叶子最少样本数的实验，观察少见的小时与月份组合的预测变化。"
+          ],
+          "fit": "适合用 Python 在本地 CPU 上做对照实验。软件包采用 MIT 许可，可免费使用，数据集和直方图需要内存。树过大可能过拟合，单看叶子数上限也无法确定某条分支会长多深。",
+          "try": "用 20 分钟训练两个 LGBMRegressor 模型，各用 100 棵树，num_leaves 分别设为 7 和 31。保持其余设置相同，对比两个模型在训练集和 10 月验证集上的 MAE。如果只有训练误差下降，先记下结果，再试其他设置。",
+          "maintenance": "2026-12-21（UTC）的默认分支提交 cb69ca3e 让 Python 的 Dataset.add_features_from() 方法支持 PyArrow 和 Polars 数据。"
+        }
+      },
+      {
+        "name": "CatBoost",
+        "repo": "catboost/catboost",
+        "stars": 9261,
+        "approx": false,
+        "evidence": "https://github.com/catboost/catboost/commit/42bebbefdc5995e96f27095367d15ff18b87fb40",
+        "en": {
+          "category": "Categorical features · comfortable with DataFrames",
+          "tagline": "Compare treating a weekday as a category with treating it as a number.",
+          "use": "CatBoostRegressor accepts a mix of numerical and categorical columns. Pass the categorical column indices through cat_features. CatBoost handles their encoding during training, so you can keep the original category labels in the input table.",
+          "why": "The weekday codes are labels. A split on a numeric threshold can only separate consecutive codes in one step. Declaring categories gives the model other ways to group days. This experiment is why we included a project below 10,000 stars.",
+          "help": [
+            "Check whether a categorical weekday improves the forecast for Saturday mornings.",
+            "On a station-level dataset, use station names as categories without giving them an arbitrary numerical order."
+          ],
+          "fit": "Good for mixed tables in Python. The Apache-2.0 library is free to run on a CPU. High-cardinality fields can require more memory. With only a few categories, the numeric version may work just as well, so measure both.",
+          "try": "In 25 minutes, order the columns as hr, weekday, workingday, mnth. Fit a numeric baseline. In copies of both feature tables, convert weekday to strings, then fit again with cat_features=[1]. Keep the iteration count and random seed fixed. Compare October MAE and the errors at 8 a.m.",
+          "maintenance": "Default branch commit 42bebbef on 2026-12-21 (UTC) added Pool.set_label to the Python interface."
+        },
+        "zh": {
+          "category": "类别特征 · 需要熟悉数据表操作",
+          "tagline": "把星期分别当作类别和数字，比较两种输入方式。",
+          "use": "CatBoostRegressor 能同时接收数值列和类别列。通过 cat_features 指定类别列的位置，CatBoost 会在训练时处理编码，输入表里可以保留原始类别标签。",
+          "why": "星期编号是标签。用单个数值阈值切分时，一次只能按编号顺序划开。声明为类别后，模型可以用其他方式给不同日期分组。正是为了演示这个区别，本期破例纳入这一未满一万星的项目。",
+          "help": [
+            "检查把星期作为类别后，周六上午的租借量预测是否更准。",
+            "换用按站点记录的数据时，可以直接把站名当作类别，避免人为给站点排出数字顺序。"
+          ],
+          "fit": "适合用 Python 处理混合类型表格。采用 Apache-2.0 许可，可在 CPU 上免费运行。类别取值很多时可能需要更多内存。类别少时，直接用数字的表现也可能一样好，需要实际比较。",
+          "try": "用 25 分钟按 hr、weekday、workingday、mnth 排列各列，先训练一个全数值模型。在训练和验证输入表的副本中都把 weekday 转为字符串，再用 cat_features=[1] 训练一次。保持迭代次数和随机种子相同，比较 10 月的整体 MAE 和早上八点的误差。",
+          "maintenance": "2026-12-21（UTC）的默认分支提交 42bebbef 为 Python 接口增加了 Pool.set_label 方法。"
+        }
+      },
+      {
+        "name": "SHAP",
+        "repo": "shap/shap",
+        "stars": 25941,
+        "approx": false,
+        "evidence": "https://github.com/shap/shap/commit/f2ce12ae88a83ce8d90ee20082f0ec0e6ba3d603",
+        "en": {
+          "category": "Prediction explanations · a fitted tree model and Python",
+          "tagline": "See how a model arrived at one unusually high or low forecast.",
+          "use": "TreeExplainer computes feature contributions for supported tree models. A waterfall plot for one row starts at a reference value and shows how positive and negative contributions add up to the model output.",
+          "why": "A forecast can be close to the observed count for surprising reasons. Looking at the contributions for one hour can reveal which inputs are worth checking in the source table.",
+          "help": [
+            "Compare two 8 a.m. forecasts and inspect how much the workday flag contributes in each case.",
+            "For a large October error, inspect the strongest contribution and check that the corresponding calendar field was entered correctly."
+          ],
+          "fit": "Useful after fitting a compatible model in Python. SHAP uses the MIT license. This small example needs a CPU, a plotting library and a few rows. Explaining a large batch can consume more memory. A contribution describes the model and cannot establish a cause of demand.",
+          "try": "In 15 minutes, take a fitted squared-error XGBoost regressor and select two October input rows. Run explainer = shap.TreeExplainer(model), then values = explainer(rows). Plot shap.plots.waterfall(values[0]). Check that the base value plus the contributions agrees with the first prediction within rounding, then inspect the second row.",
+          "maintenance": "Default branch commit f2ce12ae on 2026-12-13 (UTC) aligned TreeExplainer background data with the input type expected by the model."
+        },
+        "zh": {
+          "category": "预测解释 · 需要 Python 和已训练的树模型",
+          "tagline": "查看模型怎样得出某一次异常偏高或偏低的预测。",
+          "use": "TreeExplainer 能为支持的树模型计算各特征的贡献。单条记录的瀑布图从基准值开始，显示正负贡献如何相加得到模型输出。",
+          "why": "即使预测接近实际租借量，模型依赖的因素也可能出乎意料。查看一个小时的贡献分布，可以判断哪些输入值得回到原始表格核对。",
+          "help": [
+            "对比两次早上八点的预测，查看是否工作日这个字段分别贡献了多少。",
+            "找出 10 月误差较大的一个时段，查看贡献最大的特征，核对相应的日历字段有没有填错。"
+          ],
+          "fit": "适合已在 Python 中训练好兼容模型的人。SHAP 采用 MIT 许可，可免费使用。这个小练习只需 CPU、绘图库和少量记录，批量解释大量数据会占用更多内存。特征贡献描述的是模型行为，无法证明需求变化的原因。",
+          "try": "用 15 分钟做一次核对。准备一个以平方误差为目标的 XGBoost 回归模型，从 10 月数据中选两行输入，记作 rows。运行 explainer = shap.TreeExplainer(model)，再运行 values = explainer(rows)。用 shap.plots.waterfall(values[0]) 绘图。允许少量舍入误差，核对基准值加各项贡献是否等于第一行预测，再看第二行。",
+          "maintenance": "2026-12-13（UTC）的默认分支提交 f2ce12ae 让 TreeExplainer 的背景数据类型与模型预期的输入类型保持一致。"
+        }
+      }
+    ]
   }
 ];
