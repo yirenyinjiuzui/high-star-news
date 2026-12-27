@@ -9664,5 +9664,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "checkedAt": "2026-12-27 13:48",
+    "pick": {
+      "en": "Make a practice folder with Inbox and Archive inside. Put a few similarly named notes in each. Try Yazi to read a note before opening it, superfile to see both lists at once, ranger to bookmark a frequent destination or nnn to switch folders on a narrow screen. If you want to see where the space went, start with Broot. Each exercise works on its own.",
+      "zh": "在练习目录里建两个文件夹 Inbox 和 Archive，各放几份名字相近的笔记。想先看内容可以用 Yazi，想并排看两份清单可以用 superfile，常去的目录可以用 ranger 保存为书签，窄屏下切换目录可以用 nnn。想查空间花在哪儿，先试 Broot。每个练习都可以单独做。"
+    },
+    "note": {
+      "en": "Checked at 13:48 Shanghai time on December 27. GitHub’s public pages showed rounded counts for these five repositories. The nnn page was indexed a day earlier. The December 26 readings were more precise, so we cannot calculate exact daily changes. All five exceed 10,000 stars and are new to this archive. We checked official guides, key bindings and commits. Exercises assume default settings and installed tools. We did not run the programs.",
+      "zh": "12 月 27 日北京时间 13:48 核查。五个仓库的星标数均为 GitHub 公开页面显示的约数，其中 nnn 页面为前一天抓取。12 月 26 日的读数精度更高，无法据此计算准确日增量。五个项目均超过一万星，都是本日报首次推荐。已核对官方说明、键位和提交记录。练习从安装完成后算起，使用默认设置。本次未运行这些软件。"
+    },
+    "projects": [
+      {
+        "name": "Yazi",
+        "repo": "sxyazi/yazi",
+        "stars": 44300,
+        "approx": true,
+        "evidence": "https://github.com/sxyazi/yazi/commit/1c46bfbb6a39db1364c96661c47e79a1b739abf0",
+        "en": {
+          "category": "File previews · basic terminal navigation",
+          "tagline": "Read the section that distinguishes two drafts while keeping the file list visible.",
+          "use": "Filter names in the current folder with f. Highlight a text file and scroll its preview with uppercase J and K.",
+          "why": "When drafts share the same introduction, a paragraph near the end may be the quickest clue to the version you want.",
+          "help": [
+            "Find the meeting notes that contain the revised deadline.",
+            "Check the column headings in two text exports before importing one."
+          ],
+          "fit": "Free under MIT for Windows, macOS and Linux. A terminal is enough for plain text. Image support varies by terminal and some formats need extra tools. Use a dedicated viewer for page layout.",
+          "try": "In 15 minutes, put a different closing line in two long notes. Filter for part of their names, move between them and use J to find each ending. Use K to return to the heading.",
+          "maintenance": "Commit 1c46bfbb on December 24 added the ya url command and configurable output formats."
+        },
+        "zh": {
+          "category": "文件预览 · 会用终端浏览目录",
+          "tagline": "保留文件列表，直接预览能区分两份草稿的段落。",
+          "use": "按 f 筛选当前目录的文件名。定位到文本文件后，按大写 J 和 K 上下滚动预览。",
+          "why": "草稿开头一样时，末尾一段常常更能说明哪份是需要的版本。",
+          "help": [
+            "找出写有新截止日期的会议笔记。",
+            "导入前先核对两个文本导出文件的列名。"
+          ],
+          "fit": "采用 MIT 许可，可在 Windows、macOS 和 Linux 免费使用。纯文本只需终端，图片支持取决于终端，部分格式需要额外工具。核对页面排版更适合用专用阅读器。",
+          "try": "用 15 分钟给两份长笔记写上不同的末行。按文件名片段筛选，在两份笔记之间切换，按 J 找到各自的结尾，再按 K 回到标题。",
+          "maintenance": "12 月 24 日的提交 1c46bfbb 增加了 ya url 命令和可配置的输出格式。"
+        }
+      },
+      {
+        "name": "superfile",
+        "repo": "yorukot/superfile",
+        "stars": 24300,
+        "approx": true,
+        "evidence": "https://github.com/yorukot/superfile/commit/8c80d8a85f8954701991de84d733358edc6c5c2d",
+        "en": {
+          "category": "Side-by-side folders · beginner",
+          "tagline": "Keep two directories visible while checking an archive.",
+          "use": "Uppercase N opens another file panel at the current path. Tab switches focus and w closes the focused panel.",
+          "why": "Seeing both paths and filenames together helps you spot missing items before copying anything.",
+          "help": [
+            "Compare delivery filenames against an archive.",
+            "Check whether every photo folder has a matching folder of captions."
+          ],
+          "fit": "Free under MIT on Windows, macOS and Linux. Use a wide terminal. Matching filenames alone cannot establish identical contents.",
+          "try": "In 15 minutes, press N in the practice folder. Enter Inbox in one panel and Archive in the other. Use Tab to compare three names, note any gaps and close one panel with w.",
+          "maintenance": "Commit 8c80d8a8 on December 22 added on-demand folder size calculations in the file panel."
+        },
+        "zh": {
+          "category": "并排浏览 · 新手可用",
+          "tagline": "核对归档时同时查看两个目录。",
+          "use": "按大写 N 在当前路径新开文件面板，按 Tab 切换焦点，按 w 关闭当前面板。",
+          "why": "同时看到两边的路径和文件名，复制之前就能发现可能缺少的文件。",
+          "help": [
+            "对照交付清单和存档中的文件名。",
+            "检查每个照片目录是否都有同名的说明文字目录。"
+          ],
+          "fit": "采用 MIT 许可，可在 Windows、macOS 和 Linux 免费使用。适合宽屏终端。仅凭同名无法确认内容相同。",
+          "try": "用 15 分钟在练习目录按 N。两个面板分别进入 Inbox 和 Archive。用 Tab 切换并核对三个文件名，记下缺项后按 w 关闭一个面板。",
+          "maintenance": "12 月 22 日的提交 8c80d8a8 让文件面板可以按需计算目录大小。"
+        }
+      },
+      {
+        "name": "ranger",
+        "repo": "ranger/ranger",
+        "stars": 17500,
+        "approx": true,
+        "evidence": "https://github.com/ranger/ranger/commit/4bd20bb023bcbaddb03a5bf6680817fc8a68d9e8",
+        "en": {
+          "category": "Directory bookmarks · keyboard users",
+          "tagline": "Jump back to a deeply nested folder with two keystrokes.",
+          "use": "Press m followed by a letter to bookmark the current directory. An apostrophe followed by that letter returns to it. The default configuration saves bookmarks immediately.",
+          "why": "A short key is useful when the same destination appears in several tasks throughout the week.",
+          "help": [
+            "Jump back to the current semester’s notes after reading an older syllabus.",
+            "Return to the export directory after inspecting source images."
+          ],
+          "fit": "Free under GPLv3. A Unix terminal with Python and curses is a good fit. Rich previews may require helpers. Bookmarks need updating when a directory moves.",
+          "try": "In 15 minutes, check the bookmark list with m. Pick an unused letter such as a. In Archive press ma, visit Inbox, then press 'a to return. Remove the practice bookmark with uma.",
+          "maintenance": "The November 26 merge 4bd20bb0 added an EditorConfig file for contributors."
+        },
+        "zh": {
+          "category": "目录书签 · 适合键盘操作",
+          "tagline": "用两个按键回到多层目录中的常用位置。",
+          "use": "在当前目录按 m 再按一个字母保存书签。按英文单引号再按该字母就能返回。默认配置会立即保存书签。",
+          "why": "一周内不同任务反复用到同一个目录时，可以省去逐层查找的步骤。",
+          "help": [
+            "看完旧课程大纲后跳回本学期的笔记目录。",
+            "查看原始图片后返回导出目录。"
+          ],
+          "fit": "采用 GPLv3 许可，可免费使用。适合有 Python 和 curses 的 Unix 终端。复杂预览可能需要辅助工具，目录移动后要更新书签。",
+          "try": "用 15 分钟按 m 查看书签，选一个空闲字母，例如 a。在 Archive 按 ma，去 Inbox 后按 'a 返回。最后用 uma 移除练习书签。",
+          "maintenance": "11 月 26 日合并的提交 4bd20bb0 增加了供贡献者使用的 EditorConfig 文件。"
+        }
+      },
+      {
+        "name": "nnn",
+        "repo": "jarun/nnn",
+        "stars": 22200,
+        "approx": true,
+        "evidence": "https://github.com/jarun/nnn/commit/7efba9c2114b79bc4d977f1bd339a0727160a3b6",
+        "en": {
+          "category": "Directory switching · basic terminal skills",
+          "tagline": "Switch between folders while giving the active list the full terminal width.",
+          "use": "Number keys 1 through 8 select contexts. A new context starts with the previous one’s state. Its directory can then change independently.",
+          "why": "A single list leaves room for long names on small screens. The context indicator helps you check which location you are viewing.",
+          "help": [
+            "Keep incoming files in one context and finished exports in another.",
+            "Use a third context for reference material while working over a remote shell."
+          ],
+          "fit": "Free under BSD-2-Clause on Linux, macOS, WSL and Termux. A text terminal suffices. Comparing two lists simultaneously is awkward in this layout.",
+          "try": "In 15 minutes, open Inbox in context 1. Press 2 and navigate to Archive. Alternate between 1 and 2, checking the active number and path each time. Try a third location with 3.",
+          "maintenance": "Merge 7efba9c addressed waiting for Enter on big-endian systems."
+        },
+        "zh": {
+          "category": "目录切换 · 需要基础终端操作",
+          "tagline": "来回切换文件夹，让当前清单占满终端宽度。",
+          "use": "数字键 1 到 8 可切换工作区。新工作区会复制前一个工作区的状态，之后可以独立切换目录。",
+          "why": "小屏幕只显示一份清单，能给长文件名留出更多空间。工作区编号能帮助确认当前位置。",
+          "help": [
+            "一个工作区查看新文件，另一个查看已完成的导出文件。",
+            "通过远程终端工作时，在第三个工作区保留参考资料。"
+          ],
+          "fit": "采用 BSD-2-Clause 许可，在 Linux、macOS、WSL 和 Termux 上可免费使用，只需文本终端。需要同时对比两份清单时不太方便。",
+          "try": "用 15 分钟在工作区 1 打开 Inbox。按 2 后进入 Archive，轮流按 1 和 2，每次核对当前编号和路径。再按 3 尝试第三个位置。",
+          "maintenance": "合并提交 7efba9c 修正了大端序系统中等待回车键的处理。"
+        }
+      },
+      {
+        "name": "Broot",
+        "repo": "Canop/broot",
+        "stars": 13300,
+        "approx": true,
+        "evidence": "https://github.com/Canop/broot/commit/fa597e3ed62eca965e573c7db3bbb989b4947e7d",
+        "en": {
+          "category": "Disk usage · basic command line",
+          "tagline": "Follow the largest branches of a folder tree to find what occupies space.",
+          "use": "The -w option emphasizes large files and directories. Broot computes sizes in the background while you navigate the tree.",
+          "why": "A folder containing many small exports can outweigh a single large file. Looking at folder totals helps decide where to investigate first.",
+          "help": [
+            "Find the largest month in a photo archive.",
+            "Check whether intermediate renders take more space than the final video."
+          ],
+          "fit": "Free under MIT on Linux, macOS and Windows. Scanning a large tree takes disk reads and time. Wait for totals to settle. Size cannot tell you whether a file is disposable.",
+          "try": "In 20 minutes, add a sample image to Archive and a few text notes to Inbox. Run broot -w in the parent folder. Let the totals settle, open the larger branch and identify the file contributing most of its size.",
+          "maintenance": "Commit fa597e3e fixed broken links in the README and project website."
+        },
+        "zh": {
+          "category": "磁盘占用 · 会用基本命令行",
+          "tagline": "沿着目录树中占用较大的分支找到占空间的文件。",
+          "use": "使用 -w 选项突出显示大文件和大目录。浏览目录树时，Broot 会在后台计算大小。",
+          "why": "许多小导出文件加起来可能比单个大文件更占空间。比较目录总量可以确定从哪儿开始检查。",
+          "help": [
+            "找出照片存档里占用空间最多的月份。",
+            "比较中间渲染文件与成片的空间占用。"
+          ],
+          "fit": "采用 MIT 许可，可在 Linux、macOS 和 Windows 免费使用。扫描大型目录需要时间和磁盘读取，需等待总量稳定。文件大小无法说明它是否可以删除。",
+          "try": "用 20 分钟在 Archive 放一张示例图片，在 Inbox 放几份文本笔记。进入共同的上级目录运行 broot -w。等总量稳定后打开较大的分支，找出占用最多的文件。",
+          "maintenance": "提交 fa597e3e 修复了 README 和项目网站中的失效链接。"
+        }
+      }
+    ]
   }
 ];
