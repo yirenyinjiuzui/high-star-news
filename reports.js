@@ -9843,5 +9843,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "checkedAt": "2026-12-28 14:35",
+    "pick": {
+      "en": "Design a toolbar for a reading list. Try Lucide for matching line weights, Tabler for a bookmark that changes when saved, or Heroicons for a tiny search button. Font Awesome Free is useful when a download symbol also appears in a document. Use Simple Icons when the destination is a specific brand. Keep the action label visible in each sketch.",
+      "zh": "给阅读清单设计一排工具按钮。想统一线条粗细可以试 Lucide，想用书签形状区分收藏状态可以试 Tabler，小尺寸搜索按钮可选 Heroicons。下载符号还要放进文档时，可以看看 Font Awesome Free。链接指向特定品牌时，再查 Simple Icons。每张草图都保留操作文字。"
+    },
+    "note": {
+      "en": "Exact GitHub API readings for these five repositories were collected from 14:34 to 14:35 Shanghai time on December 28. All five were unarchived, above 10,000 stars and new to this archive. We have no December 27 readings for them, so daily gains cannot be calculated. We checked official files, licenses and default branch commits. The dates for Heroicons and Font Awesome are older. These exercises use static artwork and do not assume frequent releases. We did not run the libraries.",
+      "zh": "12 月 28 日北京时间 14:34 至 14:35 从 GitHub API 取得这五个仓库的精确星标数。五个项目均未归档、超过一万星，且是首次推荐。缺少这些项目 12 月 27 日的读数，无法计算日增量。已核对官方文件、许可和默认分支提交。Heroicons 和 Font Awesome 的提交时间较早，练习使用静态图标，不依赖频繁更新。本次未运行这些库。"
+    },
+    "projects": [
+      {
+        "name": "Lucide",
+        "repo": "lucide-icons/lucide",
+        "stars": 26810,
+        "approx": false,
+        "evidence": "https://github.com/lucide-icons/lucide/commit/d12716834ef2abe45c351e72f023ab69b6738fe2",
+        "en": {
+          "category": "Line icons · basic SVG editing",
+          "tagline": "Give a row of actions a consistent stroke weight.",
+          "use": "The search SVG uses a 24-unit grid, a stroke width of 2 and currentColor. Inline SVG can inherit the surrounding text color. You can adjust the stroke width separately.",
+          "why": "Changing one attribute lets you compare line weights while keeping the size and label fixed.",
+          "help": [
+            "Match a search icon to a light typeface.",
+            "Check whether a filter symbol stays distinct on a dark toolbar."
+          ],
+          "fit": "Free SVGs work in browsers and vector editors. Keep the ISC notice and the MIT terms for listed Feather derivatives. Thin lines can disappear at small sizes. Plain SVG needs no framework.",
+          "try": "In 15 minutes, place two copies of Search beside identical labels. Set the stroke widths to 1.5 and 2. Compare them at 24 and 16 pixels on both backgrounds.",
+          "maintenance": "On 2026-12-24 (UTC), commit d1271683 added direct links to the icon drawer and fixed a demo link."
+        },
+        "zh": {
+          "category": "线条图标 · 需要基础 SVG 编辑能力",
+          "tagline": "统一一排操作按钮的线条粗细。",
+          "use": "搜索图标采用 24 单位网格，描边宽度为 2，颜色使用 currentColor。内联 SVG 可以继承周围的文字颜色，也可以单独调节描边宽度。",
+          "why": "只改一个属性，就能在尺寸和文字相同的情况下比较线条粗细。",
+          "help": [
+            "给细字重的标题搭配搜索图标。",
+            "检查深色工具栏上的筛选符号能否看清。"
+          ],
+          "fit": "免费 SVG 可在浏览器和矢量编辑器中使用，无需框架。保留 ISC 声明，列出的 Feather 衍生图标还涉及 MIT 条款。小尺寸下细线可能看不清。",
+          "try": "用 15 分钟在两份相同的文字旁放置搜索图标，描边宽度分别设为 1.5 和 2。在深浅背景上分别以 24 和 16 像素查看。",
+          "maintenance": "2026-12-24（UTC）的提交 d1271683 为图标详情面板增加了直达链接，并修复了演示链接。"
+        }
+      },
+      {
+        "name": "Tabler Icons",
+        "repo": "tabler/tabler-icons",
+        "stars": 23141,
+        "approx": false,
+        "evidence": "https://github.com/tabler/tabler-icons/commit/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621",
+        "en": {
+          "category": "State indicators · beginner",
+          "tagline": "Show whether a reader has saved an article.",
+          "use": "The outline and filled folders both contain bookmark.svg on a 24-unit grid. Switching the asset changes the interior while keeping the same space in the layout.",
+          "why": "A change in shape gives readers another cue when both states use the same color.",
+          "help": [
+            "Pair the outline bookmark with Save and the filled one with Saved.",
+            "Check whether saved entries remain recognizable in a grayscale printout."
+          ],
+          "fit": "Free under MIT. A browser or SVG editor is enough. The filled set has fewer designs, so verify both files exist before planning a toggle.",
+          "try": "In 15 minutes, duplicate an article row and swap the bookmark variant and label. Use one color. Check that the text stays aligned and ask which row looks saved.",
+          "maintenance": "On 2026-12-24 (UTC), commit 169bd1f5 merged a release update."
+        },
+        "zh": {
+          "category": "状态图标 · 新手可用",
+          "tagline": "让读者看出文章是否已经收藏。",
+          "use": "线框和实心目录中都有基于 24 单位网格的 bookmark.svg。切换文件可以改变图标内部的填充，同时保持布局占位一致。",
+          "why": "即使两个状态用同一种颜色，形状变化也能提供额外提示。",
+          "help": [
+            "用空心书签搭配“收藏”，实心书签搭配“已收藏”。",
+            "检查灰度打印后还能否辨认已收藏条目。"
+          ],
+          "fit": "采用 MIT 许可，免费使用，浏览器或 SVG 编辑器即可。实心款的种类较少，设计切换按钮前先确认两种文件都存在。",
+          "try": "用 15 分钟复制一行文章，换上另一款书签和对应文字。统一颜色，检查文字是否对齐，再判断哪行看起来已收藏。",
+          "maintenance": "2026-12-24（UTC）的提交 169bd1f5 合并了一次版本发布更新。"
+        }
+      },
+      {
+        "name": "Heroicons",
+        "repo": "tailwindlabs/heroicons",
+        "stars": 23979,
+        "approx": false,
+        "evidence": "https://github.com/tailwindlabs/heroicons/commit/616b7a4dbbf3d011760af8066262cd5c6b3868f3",
+        "en": {
+          "category": "Small controls · beginner",
+          "tagline": "Choose a magnifier drawn for a compact search field.",
+          "use": "Heroicons provides solid icons on 16, 20 and 24 unit grids plus 24 unit outlines. You can copy SVGs or import components for React and Vue.",
+          "why": "The smaller drawing gives you a way to check how much detail survives at the final display size.",
+          "help": [
+            "Place a magnifier inside a narrow mobile search field.",
+            "Try a 20 pixel arrow beside a short pagination label."
+          ],
+          "fit": "Free under MIT. Use a browser and an SVG editor for the exercise. The 16 and 20 sets are solid, which limits choices for a strictly outline design.",
+          "try": "In 15 minutes, display the 16 and 24 solid magnifiers at the same 16 pixel width. At normal zoom, compare the opening in the circle and the angle of the handle.",
+          "maintenance": "On 2026-05-12 (UTC), commit 616b7a4d updated the repository’s OIDC configuration."
+        },
+        "zh": {
+          "category": "小尺寸控件 · 新手可用",
+          "tagline": "为紧凑的搜索框选择专门按小尺寸绘制的放大镜。",
+          "use": "Heroicons 提供 16、20 和 24 单位网格的实心图标，以及 24 单位的线框图标。可复制 SVG，也可在 React 和 Vue 中导入组件。",
+          "why": "用小尺寸专用图稿做对照，可以判断实际显示时还保留了多少细节。",
+          "help": [
+            "在手机窄搜索框内放一个放大镜。",
+            "在简短的翻页文字旁试用 20 像素箭头。"
+          ],
+          "fit": "采用 MIT 许可，可免费使用，练习只需浏览器和 SVG 编辑器。16 和 20 系列为实心款，纯线框设计的选择有限。",
+          "try": "用 15 分钟把 16 和 24 两款实心放大镜都显示为 16 像素宽。以正常缩放比例比较圆环内部的空隙和手柄角度。",
+          "maintenance": "2026-05-12（UTC）的提交 616b7a4d 更新了仓库的 OIDC 配置。"
+        }
+      },
+      {
+        "name": "Font Awesome Free",
+        "repo": "FortAwesome/Font-Awesome",
+        "stars": 77104,
+        "approx": false,
+        "evidence": "https://github.com/FortAwesome/Font-Awesome/commit/14c65a3747d0f3b751f15831fc719236aea8729d",
+        "en": {
+          "category": "Web and document icons · beginner",
+          "tagline": "Reuse a familiar download symbol in a web page and its companion guide.",
+          "use": "The Free distribution includes individual SVGs and font files. The solid download SVG includes an attribution comment. Desktop fonts provide another option for applications that accept installed fonts.",
+          "why": "Choosing the format early helps you keep the symbol and its credits with the document when sharing it.",
+          "help": [
+            "Place a download arrow beside the format and file size on a reading list.",
+            "Use the same arrow in a PDF handout so readers can find the corresponding control."
+          ],
+          "fit": "The Free edition works in browsers and compatible desktop tools. SVG icons use CC BY 4.0, fonts use SIL OFL 1.1 and code uses MIT. Keep attribution. Pro assets require separate access.",
+          "try": "In 20 minutes, place the Free download SVG beside a PDF label in a sample guide. Export one page and check the arrow at normal zoom. Include a source and license credit if export removes the original comment.",
+          "maintenance": "On 2026-07-15 (UTC), commit 14c65a37 released version 7.3.1."
+        },
+        "zh": {
+          "category": "网页与文档图标 · 新手可用",
+          "tagline": "在网页和配套指南中复用同一款下载符号。",
+          "use": "免费版包含独立 SVG 和字体文件。实心下载图标的 SVG 含署名注释，支持安装字体的应用也可选桌面字体。",
+          "why": "提前选定格式，分享文档时更容易把符号和署名一起保留下来。",
+          "help": [
+            "在阅读清单的格式和文件大小旁放下载箭头。",
+            "在 PDF 讲义里用同款箭头帮助读者找到对应按钮。"
+          ],
+          "fit": "免费版适用于浏览器和兼容的桌面工具。SVG 图标采用 CC BY 4.0，字体采用 SIL OFL 1.1，代码采用 MIT。需保留署名，Pro 素材需另行取得使用权限。",
+          "try": "用 20 分钟在示例指南的 PDF 标签旁放置免费版下载图标。导出一页，以正常比例检查箭头。如果导出时原注释丢失，补上来源和许可说明。",
+          "maintenance": "2026-07-15（UTC）的提交 14c65a37 发布了 7.3.1 版。"
+        }
+      },
+      {
+        "name": "Simple Icons",
+        "repo": "simple-icons/simple-icons",
+        "stars": 26428,
+        "approx": false,
+        "evidence": "https://github.com/simple-icons/simple-icons/commit/bdb4f106a53f2468024038146b41b590200caa87",
+        "en": {
+          "category": "Brand links · beginner",
+          "tagline": "Identify the service a link opens with a recognizable brand mark.",
+          "use": "The catalog provides brand SVGs. Its package also exposes metadata such as the title and hexadecimal color, which can help match an icon to a service name.",
+          "why": "A brand mark can help readers distinguish a link to a project repository from a link to its manual. The adjacent text still needs to describe the destination.",
+          "help": [
+            "Label the source repository in a tutorial footer.",
+            "Check a resource directory for a service that has changed its logo."
+          ],
+          "fit": "The catalog is free to browse and SVGs need only a browser. The repository’s CC0 dedication does not clear third-party rights. Check each brand’s rules. Generic actions such as saving need a different symbol.",
+          "try": "In 15 minutes, look up a service used in a sample reading list. Compare the catalog entry with the brand’s official guidance. Sketch the link with its full text and check that it still makes sense with the icon hidden.",
+          "maintenance": "On 2026-12-27 (UTC), commit bdb4f106 bumped the version to 16.42.0."
+        },
+        "zh": {
+          "category": "品牌链接 · 新手可用",
+          "tagline": "用熟悉的品牌标志提示链接会打开哪个服务。",
+          "use": "目录提供品牌 SVG，软件包还包含名称、十六进制颜色值等信息，便于核对标志和服务名称。",
+          "why": "品牌标志可以帮助读者区分项目仓库和使用手册的链接。旁边的文字仍要说明去向。",
+          "help": [
+            "在教程页脚标明源码仓库的入口。",
+            "检查资源目录中的服务是否已经更换标志。"
+          ],
+          "fit": "目录可免费浏览，查看 SVG 只需浏览器。仓库的 CC0 声明不涵盖第三方权利，需核对各品牌规则。保存等通用操作则适合用其他符号。",
+          "try": "用 15 分钟查找示例阅读清单中的一个服务，对照品牌官方指南核对目录条目。画出带完整文字的链接，隐藏图标后检查文字能否独立说明去向。",
+          "maintenance": "2026-12-27（UTC）的提交 bdb4f106 将版本号更新至 16.42.0。"
+        }
+      }
+    ]
   }
 ];
