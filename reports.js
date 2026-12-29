@@ -10022,5 +10022,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "checkedAt": "2026-12-29 09:05",
+    "pick": {
+      "en": "Try finding 6 in [2, 4, 7, 9]. It is missing, yet it has a perfectly good insertion index of 2, counting from zero. Trace the search in Hello Algo, then compare two Python functions or try JavaScript’s findIndex. For a different kind of practice, use Rustlings to read compiler feedback or Learn Git Branching to see where a commit goes.",
+      "zh": "试着在 [2, 4, 7, 9] 里找 6。它不在数组里，但按从零开始的下标计算，插入位置是 2。先跟着《Hello 算法》推演查找过程，再对照两个 Python 函数或试试 JavaScript 的 findIndex。想换种练习，可以用 Rustlings 解读编译器提示，或用 Learn Git Branching 看提交落在哪条分支上。"
+    },
+    "note": {
+      "en": "GitHub API counts for these five repositories were checked at 09:05 Shanghai time on December 29. The figures are exact for that check. All five were unarchived, above 10,000 stars and new to this archive. We lack December 28 counts for them, so daily gains cannot be calculated. We reviewed official lessons, repository files and default branch commits. The JavaScript tutorial’s latest commit dates to July. Exercises assume any required tools are installed. We did not run the projects.",
+      "zh": "12 月 29 日北京时间 09:05 核查，星标数是 GitHub API 当时返回的五个仓库的精确值。五个项目均未归档、超过一万星，且都是首次推荐。缺少这五个项目 12 月 28 日的读数，无法计算日增量。已核对官方课程、仓库文件和默认分支提交。JavaScript 教程最近一次提交在 7 月。练习从所需工具安装完成后算起，本次未运行推荐项目。"
+    },
+    "projects": [
+      {
+        "name": "Hello Algo",
+        "repo": "krahets/hello-algo",
+        "stars": 133656,
+        "approx": false,
+        "evidence": "https://github.com/krahets/hello-algo/commit/9cad5e3eeb49aeaf53689736dcfe5295791cbb7e",
+        "en": {
+          "category": "Visual algorithms · beginner",
+          "tagline": "Follow a binary search one comparison at a time.",
+          "use": "The illustrated chapter shows how the middle value of a sorted array determines which half remains. Related chapters cover insertion points and boundaries.",
+          "why": "Writing down the surviving interval makes it easier to spot a loop that keeps testing the same index.",
+          "help": [
+            "Trace a lookup for the first number in a sorted list.",
+            "Explain why a missing value eventually leaves an empty search interval."
+          ],
+          "fit": "Free in a browser under CC BY-NC-SA 4.0. Paper is enough for tracing. This search assumes sorted input. Commercial reuse needs separate consideration.",
+          "try": "In 15 minutes, draw four boxes for 2, 4, 7 and 9. Search for 6 with inclusive bounds and round the midpoint down. Cross out each discarded range. Repeat with 7 and mark where the two searches diverge.",
+          "maintenance": "On 2026-12-28 (UTC), commit 9cad5e3e added local reading progress to the book navigation."
+        },
+        "zh": {
+          "category": "算法图解 · 适合入门",
+          "tagline": "逐次比较，跟着图解走完二分查找。",
+          "use": "图解章节展示如何用有序数组的中间值判断保留哪一半。相邻章节还讲解插入点和边界查找。",
+          "why": "把每轮剩余的区间写下来，更容易发现循环为什么反复检查同一个下标。",
+          "help": [
+            "推演查找有序列表第一个数的过程。",
+            "解释目标缺失时，查找区间为什么最终会变空。"
+          ],
+          "fit": "浏览器可免费阅读，采用 CC BY-NC-SA 4.0 许可，纸笔即可推演。这种查找要求输入有序，商业复用需另行核实授权。",
+          "try": "用 15 分钟画四个格子，填入 2、4、7、9。用左右端点都包含的区间查找 6，中点向下取整，每次划掉排除的范围。再找 7，标出两次查找从哪一步开始不同。",
+          "maintenance": "2026-12-28（UTC）的提交 9cad5e3e 在书籍导航中增加了本地阅读进度。"
+        }
+      },
+      {
+        "name": "The Algorithms — Python",
+        "repo": "TheAlgorithms/Python",
+        "stars": 227049,
+        "approx": false,
+        "evidence": "https://github.com/TheAlgorithms/Python/commit/9059f70e80e3be3c987b9e7c20d63f5053b0d440",
+        "en": {
+          "category": "Python source reading · basic loops",
+          "tagline": "Compare an exact lookup with a search for an insertion point.",
+          "use": "The file searches/binary_search.py includes binary_search and bisect_left with examples. The first returns −1 on a miss. The second returns the first position where the value could go while preserving order.",
+          "why": "In Python, using −1 as a list index reads the last item. A missed lookup can quietly produce a plausible but wrong answer.",
+          "help": [
+            "Check a product code before indexing a sorted catalog.",
+            "Find where a new score belongs when several existing scores are equal."
+          ],
+          "fit": "Free under MIT. A browser is enough to read the examples. Local doctests require compatible Python. These teaching implementations assume sorted input and need review before production use.",
+          "try": "In 20 minutes, trace both functions for 6 in [2, 4, 7, 9]. Expect −1 and 2 respectively. Repeat with 12 and explain why the insertion position of 4 is outside the valid list indices.",
+          "maintenance": "On 2026-12-08 (UTC), commit 9059f70e corrected a missing-value check to compare with −1."
+        },
+        "zh": {
+          "category": "Python 源码阅读 · 需要理解循环",
+          "tagline": "对照精确查找和插入点查找。",
+          "use": "文件 searches/binary_search.py 给出了 binary_search 和 bisect_left 及其示例。前者找不到时返回 −1，后者返回保持有序的最左插入位置。",
+          "why": "Python 用 −1 作列表下标会读到最后一项。查找失败时若直接使用返回值，可能得到看似合理的错误答案。",
+          "help": [
+            "在有序目录中先确认商品编号存在，再按下标取值。",
+            "已有多个相同分数时，确定新分数应插入的位置。"
+          ],
+          "fit": "采用 MIT 许可，浏览器即可免费阅读示例。本地运行文档测试需要兼容的 Python。这些教学实现要求输入有序，用于生产前需要审查。",
+          "try": "用 20 分钟推演两个函数在 [2, 4, 7, 9] 中查找 6 的过程，预期分别得到 −1 和 2。再换成 12，解释为什么插入位置 4 超出了可读取的列表下标范围。",
+          "maintenance": "2026-12-08（UTC）的提交 9059f70e 修正了查找失败时的判断，改为与 −1 比较。"
+        }
+      },
+      {
+        "name": "The Modern JavaScript Tutorial",
+        "repo": "javascript-tutorial/en.javascript.info",
+        "stars": 25560,
+        "approx": false,
+        "evidence": "https://github.com/javascript-tutorial/en.javascript.info/commit/20208769e528337949e946f526534d61d38bac47",
+        "en": {
+          "category": "JavaScript arrays · basic functions",
+          "tagline": "Choose whether a search should return an item or its position.",
+          "use": "The array methods chapter compares find, findIndex and findLastIndex. A callback tests each candidate. A failed find returns undefined, while findIndex returns −1.",
+          "why": "A match at position zero and a missing match behave differently in a truthiness check. An explicit comparison with −1 avoids confusing them.",
+          "help": [
+            "Return the first article matching a title for display.",
+            "Locate the last repeated entry before highlighting its row."
+          ],
+          "fit": "Free to read in a browser. The console can run small examples. The repository requests permission for reuse beyond reading, so check LICENSE.md before republishing. These methods can scan the whole array.",
+          "try": "In 15 minutes, set a = [2, 4, 7, 9] in a browser console. Compare a.find(x => x === 6) and a.findIndex(x => x === 6). Replace 6 with 2 and check that the index is zero.",
+          "maintenance": "On 2026-07-25 (UTC), commit 20208769 merged a correction converting prompt input to numbers with unary plus."
+        },
+        "zh": {
+          "category": "JavaScript 数组 · 需要基础函数知识",
+          "tagline": "按实际需要选择返回元素还是返回位置。",
+          "use": "数组方法章节比较了 find、findIndex 和 findLastIndex。回调函数逐项判断，找不到时 find 返回 undefined，findIndex 返回 −1。",
+          "why": "下标 0 在条件判断中为假，未找到时的 −1 却为真。显式与 −1 比较能避免混淆。",
+          "help": [
+            "返回第一篇标题匹配的文章用于展示。",
+            "定位最后一条重复记录，再高亮对应行。"
+          ],
+          "fit": "浏览器可免费阅读，控制台能运行小示例。仓库要求阅读之外的复用先获得许可，转载前应查阅 LICENSE.md。这些方法可能扫描整个数组。",
+          "try": "用 15 分钟在浏览器控制台设定 a = [2, 4, 7, 9]。比较 a.find(x => x === 6) 和 a.findIndex(x => x === 6)。把 6 换成 2，确认下标为零。",
+          "maintenance": "2026-07-25（UTC）的提交 20208769 合并了一项修正，使用一元加号将输入框中的内容转换为数字。"
+        }
+      },
+      {
+        "name": "Rustlings",
+        "repo": "rust-lang/rustlings",
+        "stars": 65200,
+        "approx": false,
+        "evidence": "https://github.com/rust-lang/rustlings/commit/1781f2c5539c70f67d6e77bb1cd0b212fd7f62d1",
+        "en": {
+          "category": "Rust exercises · basic terminal skills",
+          "tagline": "Fix one short program and see what the compiler says next.",
+          "use": "Watch mode checks exercises as you edit. TODO markers identify work to do, and h requests a hint for the current exercise.",
+          "why": "Changing one line at a time lets you connect a diagnostic to the edit that resolved it.",
+          "help": [
+            "Practice declaring a variable before using it.",
+            "Compare an immutable binding with one that permits reassignment."
+          ],
+          "fit": "Free under MIT. Local practice needs the Rust toolchain, an editor and terminal, plus disk space for builds. The exercises assume some reading alongside them.",
+          "try": "In 20 minutes, open a variables exercise in watch mode. Read the first diagnostic, predict a fix and save one change. Ask for a hint with h if needed. Explain the result before moving on.",
+          "maintenance": "On 2026-12-28 (UTC), commit 1781f2c5 updated dependencies after a Serde version was withdrawn."
+        },
+        "zh": {
+          "category": "Rust 练习 · 需要基础终端操作",
+          "tagline": "修好一小段程序，观察编译器接下来给出什么反馈。",
+          "use": "监视模式会在编辑时检查练习。TODO 标出待完成内容，按 h 可查看当前题目的提示。",
+          "why": "每次只改一行，便于把一条报错和解决它的修改对应起来。",
+          "help": [
+            "练习先声明变量再使用。",
+            "比较不可变绑定和允许重新赋值的绑定。"
+          ],
+          "fit": "采用 MIT 许可，可免费使用。本地练习需要 Rust 工具链、编辑器、终端和编译所需磁盘空间。适合配合教材学习，单靠练习难以系统掌握概念。",
+          "try": "用 20 分钟在监视模式打开一道变量题。读第一条报错，预测修复方法，改一处并保存。需要时按 h 看提示，能解释结果后再继续。",
+          "maintenance": "2026-12-28（UTC）的提交 1781f2c5 在一个 Serde 版本被撤回后更新了依赖。"
+        }
+      },
+      {
+        "name": "Learn Git Branching",
+        "repo": "pcottle/learnGitBranching",
+        "stars": 34364,
+        "approx": false,
+        "evidence": "https://github.com/pcottle/learnGitBranching/commit/e9dd356ad3ba5670e369e82ac72a3c60b02daaa3",
+        "en": {
+          "category": "Git diagrams · beginner",
+          "tagline": "Watch a branch label move when you make a commit.",
+          "use": "The browser sandbox draws commits and branch pointers after each simulated command. Guided levels provide a target graph, and undo reverses the last sandbox command.",
+          "why": "The diagram shows why creating a branch and switching to it are separate operations.",
+          "help": [
+            "Predict which branch advances when you commit after creating a branch.",
+            "Compare a feature branch with its starting point before learning to merge."
+          ],
+          "fit": "The MIT project runs free in a browser without a local checkout. It models Git history. File conflicts and real remote permissions need separate practice.",
+          "try": "In 15 minutes, enter git branch notes in the sandbox. Check the current branch, run git checkout notes and then git commit. Find the label that moved. Enter undo and inspect the graph again.",
+          "maintenance": "On 2026-12-28 (UTC), commit e9dd356a merged an Underscore dependency update."
+        },
+        "zh": {
+          "category": "Git 图解 · 适合入门",
+          "tagline": "观察提交后分支标签移到了哪里。",
+          "use": "浏览器沙盒在每次模拟命令后绘出提交和分支指针。引导关卡提供目标图，undo 可以撤销上一次沙盒操作。",
+          "why": "从图中可以直接看出创建分支和切换分支是两个操作。",
+          "help": [
+            "预测创建新分支后直接提交会让哪条分支前进。",
+            "学习合并之前，先对照功能分支和它的起点。"
+          ],
+          "fit": "项目采用 MIT 许可，浏览器可免费使用，无需本地仓库。模拟重点是 Git 历史，文件冲突和真实远程权限需要另外练习。",
+          "try": "用 15 分钟在沙盒输入 git branch notes，核对当前分支，再依次运行 git checkout notes 和 git commit。找出移动的标签，输入 undo 后再看一次提交图。",
+          "maintenance": "2026-12-28（UTC）的提交 e9dd356a 合并了 Underscore 依赖更新。"
+        }
+      }
+    ]
   }
 ];
