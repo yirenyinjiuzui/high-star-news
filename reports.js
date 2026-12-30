@@ -10201,5 +10201,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "checkedAt": "2026-12-30 13:45",
+    "pick": {
+      "en": "Start with a public tutorial you want to revisit. Dark Reader adjusts the page colors, Vimium opens references from the keyboard, and SingleFile keeps a copy for offline reading. If the tutorial links to code, Refined GitHub can copy a link to the exact revision you read. For repeated forms, try Bitwarden’s identity feature with fictional details. Each exercise stands alone.",
+      "zh": "找一篇想重读的公开教程。用 Dark Reader 调整配色，用 Vimium 通过键盘打开参考链接，再用 SingleFile 留一份离线副本。如果教程引用了代码，可用 Refined GitHub 复制指向所读版本的链接。经常填表的人还可以用虚构资料试试 Bitwarden 的身份信息功能。每项练习都能单独完成。"
+    },
+    "note": {
+      "en": "GitHub API counts for the five repositories were checked at 13:45 Shanghai time on December 30. These are exact readings for that check. All five were unarchived, exceeded 10,000 stars and are new to this archive. Bitwarden’s count covers its clients repository. No December 29 snapshot exists for these projects, so daily gains cannot be calculated. We checked official documentation, repository files and default branch commits. The exercises assume installed extensions. We did not run them.",
+      "zh": "12 月 30 日北京时间 13:45 核查，星标数是 GitHub API 当时返回的五个仓库的精确值。五个项目均未归档、超过一万星，且是首次推荐。Bitwarden 的星标数对应整个客户端仓库。缺少这些项目 12 月 29 日的快照，无法计算日增量。已核对官方文档、仓库文件和默认分支提交。练习从安装完成后算起，本次未运行这些扩展。"
+    },
+    "projects": [
+      {
+        "name": "Dark Reader",
+        "repo": "darkreader/darkreader",
+        "stars": 22730,
+        "approx": false,
+        "evidence": "https://github.com/darkreader/darkreader/commit/0dc472b0562f22992725e96945bed7336754bb74",
+        "en": {
+          "category": "Reading preferences · beginner",
+          "tagline": "Give a bright tutorial a darker background and tune its contrast.",
+          "use": "The extension generates a dark theme for a page. Adjust brightness, contrast and sepia, or choose which domains use the theme.",
+          "why": "A setting that works for paragraphs can make a diagram hard to read. Site controls let you keep a useful setting elsewhere.",
+          "help": [
+            "Check whether inline code remains distinct from surrounding prose.",
+            "Exclude a chart dashboard whose series colors need to stay as published."
+          ],
+          "fit": "Free on desktop Firefox and Chrome under MIT. No separate server is needed. For color-sensitive work, check the original page with the extension off.",
+          "try": "In 15 minutes, find a tutorial with a diagram and code. Toggle the theme and change only contrast. Compare link text, code punctuation and the chart legend. Exclude the site if any labels become unclear.",
+          "maintenance": "On 2026-12-29 (UTC), commit 0dc472b0 restored a link check for Firefox."
+        },
+        "zh": {
+          "category": "阅读偏好 · 新手可用",
+          "tagline": "把明亮的教程页面换成深色背景，再微调对比度。",
+          "use": "扩展为网页生成深色主题。可以调整亮度、对比度和棕褐色滤镜，也可以指定哪些域名启用主题。",
+          "why": "适合读正文的配色可能让图表难以辨认。单独设置站点，就能在其他页面继续使用喜欢的配色。",
+          "help": [
+            "查看行内代码和周围文字是否仍容易区分。",
+            "把需要保留原始曲线颜色的数据看板加入排除列表。"
+          ],
+          "fit": "采用 MIT 许可，桌面 Firefox 和 Chrome 可免费使用，无需自建服务器。需要核对颜色时，应关闭扩展查看原页。",
+          "try": "用 15 分钟找一篇带图表和代码的教程。切换主题后只调对比度，比较链接文字、代码标点和图例。若有标签看不清，就排除该站点。",
+          "maintenance": "2026-12-29（UTC）的提交 0dc472b0 恢复了 Firefox 的一项链接检查。"
+        }
+      },
+      {
+        "name": "Vimium",
+        "repo": "philc/vimium",
+        "stars": 27200,
+        "approx": false,
+        "evidence": "https://github.com/philc/vimium/commit/e66c09c256da535eab0f292ac92a733d80ce68c1",
+        "en": {
+          "category": "Keyboard navigation · a few shortcuts",
+          "tagline": "Open a footnote in another tab without moving the pointer.",
+          "use": "Press f to show letter hints for links and type a hint to follow it. Uppercase F opens the chosen link in a new tab. Use j and k to scroll and gg to return to the top.",
+          "why": "You can gather references while keeping your place in a long article. The hints also identify small link targets.",
+          "help": [
+            "Open two citations from a research summary for later comparison.",
+            "Return to the contents at the top of a long manual."
+          ],
+          "fit": "Free MIT extension for Chrome and Firefox. A keyboard and an ordinary webpage suffice. Browser settings pages can restrict extensions, and sites with their own shortcuts may need exclusions.",
+          "try": "In 15 minutes, click outside any text field on a public article. Press F and type the letters beside a citation. Confirm the article remains available. Return to it, scroll with j and k, then press gg.",
+          "maintenance": "On 2026-11-27 (UTC), commit e66c09c2 added a Firefox development command to the build script."
+        },
+        "zh": {
+          "category": "键盘导航 · 需记几个快捷键",
+          "tagline": "不用移动鼠标，就能在新标签页打开脚注。",
+          "use": "按 f 显示链接的字母提示，键入对应字母即可访问。大写 F 会在新标签页打开所选链接。按 j 和 k 滚动，按 gg 回到页首。",
+          "why": "阅读长文时可以保留原来的阅读位置，顺手收集参考资料。字母提示也能帮你定位很小的链接。",
+          "help": [
+            "从研究摘要中打开两条引文，稍后对照阅读。",
+            "快速回到长手册页首的目录。"
+          ],
+          "fit": "Chrome 和 Firefox 上可免费使用，采用 MIT 许可。只需键盘和普通网页。浏览器设置页可能限制扩展，有自定义快捷键的站点可能需要单独排除。",
+          "try": "用 15 分钟在公开文章的输入框外点击一下。按大写 F，键入引文旁的字母，确认原文仍在。回到原文，按 j 和 k 滚动，再按 gg 返回页首。",
+          "maintenance": "2026-11-27（UTC）的提交 e66c09c2 在构建脚本中增加了 Firefox 开发命令。"
+        }
+      },
+      {
+        "name": "SingleFile",
+        "repo": "gildas-lormeau/SingleFile",
+        "stars": 23304,
+        "approx": false,
+        "evidence": "https://github.com/gildas-lormeau/SingleFile/commit/2271dc2bb200e86ba5b63a8f30461f5ab044b82a",
+        "en": {
+          "category": "Offline reading · beginner",
+          "tagline": "Save a page and its resources in one HTML file.",
+          "use": "The toolbar button saves the current page. The context menu can also capture selected content. Open the saved HTML in a browser to read it offline.",
+          "why": "Keeping text, images and styles together makes a saved guide easier to move between folders.",
+          "help": [
+            "Pack a tutorial for a train journey with unreliable reception.",
+            "Save just the relevant section of a long public reference page for a study folder."
+          ],
+          "fit": "Free under AGPLv3 on Chrome and Firefox. Allow disk space for embedded images. Live searches, streaming media and content that never loaded may be missing from the copy.",
+          "try": "In 20 minutes, scroll through a short illustrated guide until its images load. Clear any text selection and use the toolbar button. Open the downloaded file offline and check the first image, last paragraph and a table.",
+          "maintenance": "On 2026-12-30 (UTC), commit 2271dc2b added cancellation of a save when leaving its page in Safari."
+        },
+        "zh": {
+          "category": "离线阅读 · 新手可用",
+          "tagline": "把网页和相关资源保存在一个 HTML 文件里。",
+          "use": "工具栏按钮可保存当前网页，右键菜单还能只保存选中的内容。用浏览器打开保存的 HTML 即可离线阅读。",
+          "why": "文字、图片和样式放在一起，移动指南时就不用分别整理资源文件夹。",
+          "help": [
+            "为网络不稳定的火车旅程准备一份离线教程。",
+            "从很长的公开参考页面中只保存需要的章节，放进学习目录。"
+          ],
+          "fit": "采用 AGPLv3 许可，Chrome 和 Firefox 可免费使用。内嵌图片需要磁盘空间，实时搜索、流媒体和未加载的内容可能无法保留。",
+          "try": "用 20 分钟浏览一篇带插图和表格的短指南，等图片加载完成。取消文字选区，点击工具栏按钮。离线打开下载文件，检查首张图、末段文字和表格。",
+          "maintenance": "2026-12-30（UTC）的提交 2271dc2b 增加了在 Safari 离开页面时取消保存的处理。"
+        }
+      },
+      {
+        "name": "Refined GitHub",
+        "repo": "refined-github/refined-github",
+        "stars": 32693,
+        "approx": false,
+        "evidence": "https://github.com/refined-github/refined-github/commit/2f8da48da159755a8c7484a960dc44fadb62ec7e",
+        "en": {
+          "category": "Source references · basic GitHub familiarity",
+          "tagline": "Copy a link that points to the exact file revision you reviewed.",
+          "use": "On a GitHub file page, the copy-on-y feature extends the y shortcut by copying the permanent URL to the clipboard. The URL identifies a commit instead of following the branch tip.",
+          "why": "A moving branch can make yesterday’s notes confusing. A permanent link lets a reader inspect the version behind your observation.",
+          "help": [
+            "Cite the precise example used in a programming lesson.",
+            "Keep the old configuration file handy while comparing it with a newer revision."
+          ],
+          "fit": "Free MIT extension for Chrome and Firefox. It needs access to GitHub pages and the clipboard feature must work. A link still requires access to the repository.",
+          "try": "In 15 minutes, open a public README as a file on the default branch. With copy-on-y enabled, press y outside any input. Paste into a local note and find the commit ID after /blob/. Reopen the link and verify a sentence.",
+          "maintenance": "On 2026-12-29 (UTC), commit 2f8da48d removed the jump-to-conversation-close-event feature."
+        },
+        "zh": {
+          "category": "源码引用 · 需要了解 GitHub 基本操作",
+          "tagline": "复制准确指向所读文件版本的链接。",
+          "use": "在 GitHub 文件页，copy-on-y 功能扩展了 y 快捷键，会把永久链接复制到剪贴板。链接中使用具体提交编号，分支更新后仍指向原版本。",
+          "why": "分支内容变化后，旧笔记可能难以理解。永久链接方便读者核对当时的依据。",
+          "help": [
+            "在编程笔记中引用课程使用的具体示例。",
+            "对照新版配置时，随时回看旧版配置文件。"
+          ],
+          "fit": "采用 MIT 许可，Chrome 和 Firefox 可免费使用。扩展需要访问 GitHub 页面，复制功能依赖剪贴板可用。打开链接仍需具备仓库访问权限。",
+          "try": "用 15 分钟从公开仓库默认分支进入 README 文件页。启用 copy-on-y 后，在输入框外按 y。粘贴到本地笔记，在 /blob/ 后查找提交编号，再打开链接核对其中一句话。",
+          "maintenance": "2026-12-29（UTC）的提交 2f8da48d 移除了 jump-to-conversation-close-event 功能。"
+        }
+      },
+      {
+        "name": "Bitwarden",
+        "repo": "bitwarden/clients",
+        "stars": 14567,
+        "approx": false,
+        "evidence": "https://github.com/bitwarden/clients/commit/a9d6ae8c7e4a0f08c4c8fc8f09b36e6c13b49d4b",
+        "en": {
+          "category": "Form filling · vault setup required",
+          "tagline": "Reuse a contact profile when a form asks for the same details again.",
+          "use": "An Identity item stores contact fields. Enable identity suggestions in the browser extension and select a profile to fill matching fields on a form.",
+          "why": "Choosing a named profile gives you a chance to check which details belong on the current form. Field mapping still needs review.",
+          "help": [
+            "Keep work and personal contact details in separately named entries.",
+            "Fill a sample event form and inspect which name and address fields were recognized."
+          ],
+          "fit": "Chrome and Firefox users need a vault. The free plan supports identities, with paid plans available. The clients repository defaults to GPLv3 with separately licensed Bitwarden code. Unusual field labels may cause omissions.",
+          "try": "In 15 minutes, create a fictional identity in a test vault. Enable identity suggestions and try a practice form you control. Check each field against the entry, including any blank fields. Leave the form unsubmitted.",
+          "maintenance": "On 2026-12-29 (UTC), commit a9d6ae8c updated a GitHub Actions dependency."
+        },
+        "zh": {
+          "category": "表单填写 · 需先设置密码库",
+          "tagline": "遇到反复填写的联系方式时，可以复用一份个人资料。",
+          "use": "身份信息条目能保存联系字段。在浏览器扩展中启用身份信息建议，选择一份资料后即可填入表单中匹配的字段。",
+          "why": "选用有明确名称的资料，方便确认当前表单该用哪套信息。字段对应关系仍需自己核对。",
+          "help": [
+            "分别为工作和个人联系方式建立名称不同的条目。",
+            "填写活动示例表单，检查哪些姓名和地址字段能被识别。"
+          ],
+          "fit": "Chrome 和 Firefox 用户需要先设置密码库。免费方案支持身份信息，另有付费方案。客户端仓库默认采用 GPLv3，部分代码另用 Bitwarden 许可。特殊字段名可能导致漏填。",
+          "try": "用 15 分钟在测试密码库创建一份虚构身份资料。启用身份信息建议，在自己控制的练习表单中试填。逐项与条目核对，包括空白字段，练习结束时无需提交。",
+          "maintenance": "2026-12-29（UTC）的提交 a9d6ae8c 更新了一项 GitHub Actions 依赖。"
+        }
+      }
+    ]
   }
 ];
