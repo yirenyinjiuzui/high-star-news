@@ -10380,5 +10380,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "checkedAt": "2026-12-31 14:47–14:48",
+    "pick": {
+      "en": "A team closes for December 31 and January 1. The calendar entry ends on January 2, the weekly report puts both days in 2026, and a colleague in London sees Shanghai midnight at 16:00 on December 31. All three can be correct. Try FullCalendar for the display, date-fns for week labels, Day.js for input checks, Luxon for meeting times or Pendulum for monthly exports.",
+      "zh": "团队在 12 月 31 日和 1 月 1 日放假。日历的结束日期填 1 月 2 日，周报把这两天都归到 2026 年，伦敦同事看到的上海元旦零点则是当地 12 月 31 日 16:00。这三种结果都可以成立。用 FullCalendar 检查日历显示，用 date-fns 核对周标签，用 Day.js 校验输入，用 Luxon 换算会议时间，或用 Pendulum 划分月度导出范围。"
+    },
+    "note": {
+      "en": "Exact GitHub API counts for these five repositories were collected between 14:47 and 14:48 Shanghai time on December 31. All were unarchived and new to this archive. Pendulum is the sole exception to the 10,000-star guideline because it gives Python users a way to reproduce the same month boundary in a reporting script. No December 30 readings are available for these projects, so daily gains cannot be calculated. We checked official docs, source and commits. Luxon’s latest default branch commit was in August. Exercises assume installed packages. We verified the ISO week examples separately with Python’s standard library and did not run the featured projects.",
+      "zh": "12 月 31 日北京时间 14:47 至 14:48 从 GitHub API 取得五个仓库的精确星标数。五个仓库均未归档且首次入选。只有 Pendulum 未满一万星，因它便于 Python 用户在报表脚本中复现同一个跨月边界而破例入选。缺少这些项目 12 月 30 日的读数，无法计算日增量。已核对官方文档、源码和提交记录。Luxon 默认分支最近一次提交在 8 月。练习从安装完成后算起。ISO 周示例另用 Python 标准库核实，本次未运行推荐项目。"
+    },
+    "projects": [
+      {
+        "name": "FullCalendar",
+        "repo": "fullcalendar/fullcalendar",
+        "stars": 20864,
+        "approx": false,
+        "evidence": "https://github.com/fullcalendar/fullcalendar/commit/d61a2e1ce2cf227856ce9b1a37a4b1b60213d922",
+        "en": {
+          "category": "Web calendars · basic JavaScript",
+          "tagline": "Display a two-day closure that crosses New Year’s Eve.",
+          "use": "An all-day event includes its start date and excludes its end date. The month grid renders the dates covered by that interval.",
+          "why": "The grid makes a missing final day easy to see before a schedule goes public.",
+          "help": [
+            "Show both days of an office closure across two month views.",
+            "Translate a form’s inclusive last day into the next calendar date for the event end."
+          ],
+          "fit": "Good for browser interfaces with a JavaScript setup. Standard is free under MIT. Premium plugins have separate terms. A simple date calculation needs no calendar component.",
+          "try": "In 20 minutes, add an event with allDay set to true, start set to 2026-12-31 and end set to 2027-01-02. Check both months. Change the end to January 1 and see which day disappears.",
+          "maintenance": "On 2026-12-17 (UTC), commit d61a2e1c updated the dependency lockfile and build configuration."
+        },
+        "zh": {
+          "category": "网页日历 · 需要基础 JavaScript",
+          "tagline": "在日历上完整显示跨年的两天假期。",
+          "use": "全天事件包含开始日期，结束日期当天不计入。月视图会显示区间覆盖的日期。",
+          "why": "发布排班表前，直接看月历就容易发现最后一天有没有漏掉。",
+          "help": [
+            "切换两个月的视图，核对办公室跨年放假的两天。",
+            "把表单中包含在内的最后一天换算成次日，作为事件结束日期。"
+          ],
+          "fit": "适合已有 JavaScript 环境的浏览器界面。标准版采用 MIT 许可，可免费使用。高级插件另有条款。只做日期运算时无需引入日历组件。",
+          "try": "用 20 分钟新建事件，设置 allDay 为 true，start 为 2026-12-31，end 为 2027-01-02。检查两个月的视图，再把结束日期改为 1 月 1 日，观察哪一天消失了。",
+          "maintenance": "2026-12-17（UTC）的提交 d61a2e1c 更新了依赖锁文件和构建配置。"
+        }
+      },
+      {
+        "name": "date-fns",
+        "repo": "date-fns/date-fns",
+        "stars": 36675,
+        "approx": false,
+        "evidence": "https://github.com/date-fns/date-fns/commit/a9739fb3e5384a810e90d7376446f6d84ecc5029",
+        "en": {
+          "category": "Weekly reporting · basic JavaScript",
+          "tagline": "Give the first days of January the correct ISO week label.",
+          "use": "Pair getISOWeekYear with getISOWeek on the same date. ISO weeks begin on Monday, and the week containing January 4 is week one.",
+          "why": "Combining the calendar year with an ISO week number can split a single week into two report groups.",
+          "help": [
+            "Keep December 31 and January 1 in the same weekly timesheet.",
+            "Generate sortable archive labels by padding the week number to two digits."
+          ],
+          "fit": "Free MIT functions for Node.js and browsers. Use a consistent local date context. A business calendar that starts weeks on Sunday may require different rules.",
+          "try": "In 15 minutes, call both functions on new Date(2027, 0, 1) and new Date(2027, 0, 4). January is month zero here. Expect 2026-W53 and 2027-W01. Compare with getFullYear() on the first date.",
+          "maintenance": "On 2026-10-23 (UTC), commit a9739fb3 fixed development exports for functional programming and locale modules."
+        },
+        "zh": {
+          "category": "周报分组 · 需要基础 JavaScript",
+          "tagline": "给一月初的日期标上正确的 ISO 周次。",
+          "use": "对同一日期配合使用 getISOWeekYear 和 getISOWeek。ISO 周从周一开始，包含 1 月 4 日的那周为第一周。",
+          "why": "如果把公历年份直接拼到 ISO 周数前面，可能把同一周拆成两组。",
+          "help": [
+            "让 12 月 31 日和 1 月 1 日出现在同一份周工时表中。",
+            "将周数补齐两位，生成便于排序的归档标签。"
+          ],
+          "fit": "采用 MIT 许可，可在 Node.js 和浏览器中免费使用。需保持本地日期口径一致。若业务规定周日为一周的开始，应另选规则。",
+          "try": "用 15 分钟对 new Date(2027, 0, 1) 和 new Date(2027, 0, 4) 分别调用两个函数。这里一月的月份编号为 0。预期得到 2026-W53 和 2027-W01。对第一个日期再调用 getFullYear() 作比较。",
+          "maintenance": "2026-10-23（UTC）的提交 a9739fb3 修复了函数式编程和本地化模块在开发环境中的导出问题。"
+        }
+      },
+      {
+        "name": "Day.js",
+        "repo": "iamkun/dayjs",
+        "stars": 48608,
+        "approx": false,
+        "evidence": "https://github.com/iamkun/dayjs/commit/64ab52953f8146a8d45f6cff90b0e3fe4e2a0111",
+        "en": {
+          "category": "Date validation · basic JavaScript",
+          "tagline": "Catch a nonexistent February date before importing a schedule.",
+          "use": "Enable CustomParseFormat, then pass the expected format and true to the parser. Strict validation checks both the date and its written form.",
+          "why": "A permissive parser can roll an extra day into March. A rejected row gives the author a chance to correct it.",
+          "help": [
+            "Flag February 29 in a non-leap year.",
+            "Find slash-separated dates in a file that requires hyphens."
+          ],
+          "fit": "Free under MIT in browsers and Node.js. The plugin must be loaded. A valid date can still fall outside a booking window.",
+          "try": "In 15 minutes, enable the plugin with dayjs.extend(customParseFormat). Try dayjs(value, 'YYYY-MM-DD', true).isValid() with 2027-02-29, 2028-02-29 and 2028/02/29. Only the middle value should pass.",
+          "maintenance": "On 2026-12-30 (UTC), commit 64ab5295 updated the documentation."
+        },
+        "zh": {
+          "category": "日期校验 · 需要基础 JavaScript",
+          "tagline": "导入日程前找出并不存在的二月日期。",
+          "use": "启用 CustomParseFormat 插件，解析时传入预期格式和 true。严格校验会同时检查日期是否存在、写法是否符合要求。",
+          "why": "宽松解析可能把多出来的一天顺延到三月。标出错误行能让填表人有机会纠正。",
+          "help": [
+            "标记平年出现的 2 月 29 日。",
+            "找出要求使用连字符的文件中混入的斜杠日期。"
+          ],
+          "fit": "采用 MIT 许可，浏览器和 Node.js 均可免费使用，需要加载插件。合法日期仍可能超出预约期限。",
+          "try": "用 15 分钟通过 dayjs.extend(customParseFormat) 启用插件。给 dayjs(value, 'YYYY-MM-DD', true).isValid() 依次传入 2027-02-29、2028-02-29 和 2028/02/29。预期只有中间一项通过。",
+          "maintenance": "2026-12-30（UTC）的提交 64ab5295 更新了文档。"
+        }
+      },
+      {
+        "name": "Luxon",
+        "repo": "moment/luxon",
+        "stars": 16458,
+        "approx": false,
+        "evidence": "https://github.com/moment/luxon/commit/f427515a38f6a671f8de663e6bcc040ed81f114e",
+        "en": {
+          "category": "Time zones · JavaScript date handling",
+          "tagline": "Show the same meeting in two cities even when their calendars show different years.",
+          "use": "Create a DateTime with an explicit zone. By default setZone changes the local representation while preserving the instant. Compare toMillis() to check that property.",
+          "why": "A matching timestamp catches an accidental reschedule when someone copies the same clock reading into a different zone.",
+          "help": [
+            "Show a Shanghai countdown in a London calendar.",
+            "Check a meeting invitation after switching the viewer’s time zone."
+          ],
+          "fit": "Free MIT library for browsers and Node.js with Intl and time zone support. A fixed offset can be misleading for recurring meetings across daylight saving changes.",
+          "try": "In 20 minutes, create DateTime.fromISO('2027-01-01T00:00', {zone:'Asia/Shanghai'}). Call setZone('Europe/London') on the result. Expect December 31 at 16:00 in London. Confirm both toMillis() values match.",
+          "maintenance": "On 2026-08-09 (UTC), commit f427515a reworked duration conversion and normalization."
+        },
+        "zh": {
+          "category": "时区换算 · 需要掌握 JavaScript 日期处理",
+          "tagline": "同一次会议在两座城市显示的年份可以不同。",
+          "use": "指定时区创建 DateTime。默认情况下，setZone 改变当地显示方式，同时保留同一时刻。可用 toMillis() 检查这一点。",
+          "why": "对照时间戳，可以发现把相同钟点直接抄到另一个时区造成的意外改期。",
+          "help": [
+            "在伦敦日历里显示上海的跨年倒计时。",
+            "切换查看者的时区后核对会议邀请。"
+          ],
+          "fit": "采用 MIT 许可，可在支持 Intl 和时区数据的浏览器及 Node.js 中免费使用。跨越夏令时变化的重复会议若只用固定时差，可能算错。",
+          "try": "用 20 分钟创建 DateTime.fromISO('2027-01-01T00:00', {zone:'Asia/Shanghai'})，对结果调用 setZone('Europe/London')。伦敦应显示 12 月 31 日 16:00。确认两个对象的 toMillis() 值相等。",
+          "maintenance": "2026-08-09（UTC）的提交 f427515a 调整了时长换算和规范化逻辑。"
+        }
+      },
+      {
+        "name": "Pendulum",
+        "repo": "python-pendulum/pendulum",
+        "stars": 6691,
+        "approx": false,
+        "evidence": "https://github.com/python-pendulum/pendulum/commit/74e7b19cba01de22b8cc44612143243aff4d0813",
+        "en": {
+          "category": "Monthly exports · basic Python",
+          "tagline": "Give every record at midnight exactly one reporting month.",
+          "use": "Use start_of('month') on a zoned date, then add(months=1) to get the next boundary. Include timestamps at the start and exclude those at the next boundary.",
+          "why": "This avoids guessing the last representable fraction of a second. Adjacent monthly exports can share the same cutoff.",
+          "help": [
+            "Keep a New Year’s midnight order out of December’s export.",
+            "Convert UTC logs to the reporting zone with in_timezone before assigning a month."
+          ],
+          "fit": "Free under MIT in a Python environment. Choose the reporting zone first. If a source timestamp has no zone information, establish its meaning before conversion.",
+          "try": "In 20 minutes, create pendulum.datetime(2026, 12, 15, tz='Asia/Shanghai'). Derive both month boundaries. Test local records at December 31 at 23:59 and January 1 at 00:00 using start <= timestamp < end. Only the first belongs in December.",
+          "maintenance": "On 2026-12-04 (UTC), commit 74e7b19c added free-threaded Python wheels for Windows x86-64 and macOS arm64."
+        },
+        "zh": {
+          "category": "月度导出 · 需要基础 Python",
+          "tagline": "让零点的每条记录只归入一个报表月份。",
+          "use": "对带时区的日期调用 start_of('month')，再用 add(months=1) 求下月起点。纳入起点时刻，排除下月起点。",
+          "why": "这样无需猜测系统能表示的最后一秒有多少位小数，相邻两个月可以共用同一个分界时刻。",
+          "help": [
+            "让元旦零点的订单只进入一月报表。",
+            "先用 in_timezone 将 UTC 日志转换到报表时区，再判断所属月份。"
+          ],
+          "fit": "采用 MIT 许可，在 Python 环境中可免费使用。需先确定报表时区。源时间戳缺少时区时，先核实它代表哪里的时间。",
+          "try": "用 20 分钟创建 pendulum.datetime(2026, 12, 15, tz='Asia/Shanghai')，算出本月和下月起点。用 start <= timestamp < end 检查当地 12 月 31 日 23:59 和 1 月 1 日 00:00 两条记录。只有第一条应归入十二月。",
+          "maintenance": "2026-12-04（UTC）的提交 74e7b19c 增加了适用于 Windows x86-64 和 macOS arm64 的自由线程版 Python 预编译包。"
+        }
+      }
+    ]
   }
 ];
