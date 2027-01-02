@@ -10559,5 +10559,184 @@ window.REPORTS = [
         }
       }
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "checkedAt": "2027-01-02 08:56–08:57",
+    "pick": {
+      "en": "Start with a reading list of three books. Give two the status unread and one the status done. Click can restrict a filter to those two words. Typer can turn a function parameter into a limit on the number of results. Choose either for a first command. Try Textual if you want to browse rows, Poetry when you need a package, and pipx to check that the installed command works outside the project.",
+      "zh": "准备一份三本书的阅读清单，两本标为 unread，一本标为 done。用 Click 可以把筛选条件限定为这两个词，用 Typer 可以通过函数参数限制显示条数。写第一条命令时任选其一即可。想逐行浏览就试 Textual，需要打包时用 Poetry，最后用 pipx 检查安装后的命令能否在项目目录外运行。"
+    },
+    "note": {
+      "en": "Exact GitHub API counts for these five repositories were collected between 08:56 and 08:57 Shanghai time on January 2, 2027. All five were unarchived, exceeded 10,000 stars and are new to this archive. No January 1 readings are available for them, so daily gains cannot be calculated. We checked official documentation, source files and default branch commits. The exercises assume a working Python setup and the relevant tools installed. We did not run the projects.",
+      "zh": "2027 年 1 月 2 日北京时间 08:56 至 08:57 从 GitHub API 取得五个仓库的精确星标数。五个项目均未归档、超过一万星，且都是首次推荐。缺少这些项目 1 月 1 日的读数，无法计算日增量。已核对官方文档、源文件和默认分支提交。练习从 Python 环境和相应工具安装完成后算起。本次未运行推荐项目。"
+    },
+    "projects": [
+      {
+        "name": "Click",
+        "repo": "pallets/click",
+        "stars": 17904,
+        "approx": false,
+        "evidence": "https://github.com/pallets/click/commit/fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+        "en": {
+          "category": "Command options · basic Python",
+          "tagline": "Give a command a short list of accepted values and a useful error for typos.",
+          "use": "Use click.command() to mark a function as a command and click.option() to declare a flag that takes a value. A Choice type checks the input before the function runs.",
+          "why": "A misspelled filter can otherwise look like a successful search with no matches. An explicit error tells the reader what to fix.",
+          "help": [
+            "Restrict a reading list filter to unread and done.",
+            "Let an export command accept only csv or json and show the choices in its help."
+          ],
+          "fit": "Free under BSD-3-Clause. A Python interpreter and terminal suffice. Good for explicit rules, though a fixed list is awkward when users invent new tags every day.",
+          "try": "In 20 minutes, add a --status option with type=click.Choice(['unread', 'done']) to a function that filters the three books. Call the decorated function at the script entry point. Try --help, then --status unread and --status unred. Expect two books for the valid spelling and an error for the typo.",
+          "maintenance": "On 2026-12-26 (UTC), commit fb0a8e1a reorganized tests."
+        },
+        "zh": {
+          "category": "命令选项 · 需要基础 Python",
+          "tagline": "给命令规定可接受的选项值，拼写错误时提示如何修正。",
+          "use": "用 click.command() 标记命令函数，用 click.option() 声明带值的选项。Choice 类型在函数运行前检查输入。",
+          "why": "筛选条件拼错时，空结果容易让人以为没有匹配项。明确报错能指出需要修改的地方。",
+          "help": [
+            "把阅读状态限定为 unread 和 done。",
+            "让导出命令只接受 csv 或 json，并在帮助中列出选项。"
+          ],
+          "fit": "采用 BSD-3-Clause 许可，可免费使用，只需 Python 解释器和终端。适合规则明确的命令，用户每天自创标签时固定列表不太方便。",
+          "try": "用 20 分钟给筛选三本书的函数添加 --status 选项，设置 type=click.Choice(['unread', 'done'])。在脚本入口调用装饰后的函数。依次试 --help、--status unread 和 --status unred。正确拼写应返回两本书，拼错应报错。",
+          "maintenance": "2026-12-26（UTC）的提交 fb0a8e1a 重新整理了测试。"
+        }
+      },
+      {
+        "name": "Typer",
+        "repo": "fastapi/typer",
+        "stars": 20655,
+        "approx": false,
+        "evidence": "https://github.com/fastapi/typer/commit/a5823002313021dc32e2848a6e69e5703dbd82da",
+        "en": {
+          "category": "Function to command · Python type hints",
+          "tagline": "Expose an existing function as a terminal command using its parameter types.",
+          "use": "typer.run(main) uses the function signature to build a command. A parameter such as limit: int = 2 becomes an integer option with a default and generated help.",
+          "why": "The default is visible beside the Python code that uses it. Changing the signature also changes the command interface.",
+          "help": [
+            "Print just the first two books when no limit is given.",
+            "Reject a word such as three where a numeric result count is expected."
+          ],
+          "fit": "Free MIT package for Python terminals. Useful if you already use annotations. An integer type alone still accepts negative values, so define a minimum if needed.",
+          "try": "In 15 minutes, define main(limit: int = 2) to print the first limit entries, then call typer.run(main). Compare the default output with --limit 1. Try --limit three and check that the command reports a type error.",
+          "maintenance": "On 2026-12-31 (UTC), commit a5823002 updated the release notes."
+        },
+        "zh": {
+          "category": "函数转命令 · 需要了解 Python 类型标注",
+          "tagline": "利用函数参数类型，把已有函数变成终端命令。",
+          "use": "typer.run(main) 根据函数签名构建命令。像 limit: int = 2 这样的参数会变成带默认值和自动帮助的整数选项。",
+          "why": "默认值就在使用它的代码旁边，修改函数签名也会改变命令接口。",
+          "help": [
+            "没有指定数量时只打印前两本书。",
+            "在要求输入数字的地方拒绝 three 这样的单词。"
+          ],
+          "fit": "采用 MIT 许可，在 Python 终端环境中可免费使用。适合习惯类型标注的人。整数类型本身也接受负数，如有需要应另设下限。",
+          "try": "用 15 分钟定义 main(limit: int = 2)，让它打印前 limit 条记录，再调用 typer.run(main)。比较默认输出与 --limit 1 的结果。试试 --limit three，查看命令是否提示类型错误。",
+          "maintenance": "2026-12-31（UTC）的提交 a5823002 更新了版本说明。"
+        }
+      },
+      {
+        "name": "Textual",
+        "repo": "Textualize/textual",
+        "stars": 37988,
+        "approx": false,
+        "evidence": "https://github.com/Textualize/textual/commit/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18",
+        "en": {
+          "category": "Interactive tables · Python classes",
+          "tagline": "Browse books with a movable row cursor in a terminal.",
+          "use": "DataTable accepts column labels and rows of values. Set cursor_type to 'row' to highlight the entire record.",
+          "why": "A highlight connects a long title to the status at the other end of its row.",
+          "help": [
+            "Review unread books without printing the list repeatedly.",
+            "Compare authors when two titles look alike."
+          ],
+          "fit": "Free MIT framework for Python on Windows, macOS and Linux. Use an interactive terminal. Plain line output is simpler for pipelines.",
+          "try": "In 25 minutes, adapt the official DataTable example. Add Title and Status with add_columns, pass three tuples to add_rows and choose row mode. Move down twice and check the highlighted status in a narrow window.",
+          "maintenance": "On 2026-12-14 (UTC), commit f69e7d78 revised the project’s AI contribution guidelines."
+        },
+        "zh": {
+          "category": "交互表格 · 需要了解 Python 类",
+          "tagline": "在终端里用行光标浏览书目。",
+          "use": "DataTable 接收列名和多行数据。将 cursor_type 设为 'row' 即可高亮整条记录。",
+          "why": "整行高亮方便将长书名和行末的状态对应起来。",
+          "help": [
+            "逐项浏览未读书目，无需反复打印清单。",
+            "书名相近时对照作者。"
+          ],
+          "fit": "采用 MIT 许可，在 Windows、macOS 和 Linux 的 Python 环境中可免费使用。需要交互终端，命令管道用逐行输出更简单。",
+          "try": "用 25 分钟改写官方 DataTable 示例。用 add_columns 添加 Title 和 Status，用 add_rows 传入三个元组，选择整行模式。向下移动两次，在窄窗口里核对高亮行的状态。",
+          "maintenance": "2026-12-14（UTC）的提交 f69e7d78 修订了项目的 AI 辅助贡献指南。"
+        }
+      },
+      {
+        "name": "Poetry",
+        "repo": "python-poetry/poetry",
+        "stars": 34475,
+        "approx": false,
+        "evidence": "https://github.com/python-poetry/poetry/commit/c34e254620676198104a2d78991eae701efbed95",
+        "en": {
+          "category": "Packaging · Python project basics",
+          "tagline": "Build a wheel that includes a named terminal command.",
+          "use": "Poetry resolves dependencies, records versions in a lock file and builds Python packages from pyproject.toml.",
+          "why": "Inspecting the wheel shows whether the command definition and the module it calls travel together.",
+          "help": [
+            "Check that the reading list module is included.",
+            "Spot an incorrect entry point before distributing a tool."
+          ],
+          "fit": "Free under MIT. Allow disk space for Python environments and builds. Installing the wheel alone does not apply the development lock file.",
+          "try": "In 25 minutes, use a sample package with a zero-argument main function in shelf_demo/cli.py. Under [project.scripts] add shelf-demo = 'shelf_demo.cli:main'. Run poetry build -f wheel. Open the wheel in dist as a ZIP and check cli.py and entry_points.txt.",
+          "maintenance": "On 2027-01-01 (UTC), commit c34e2546 fixed version constraints for dependencies from direct sources."
+        },
+        "zh": {
+          "category": "打包 · 需要 Python 项目基础",
+          "tagline": "构建一个包含终端命令入口的 wheel。",
+          "use": "Poetry 解析依赖，用锁文件记录版本，并根据 pyproject.toml 构建 Python 包。",
+          "why": "查看 wheel 可以确认命令定义和它调用的模块是否一起打包。",
+          "help": [
+            "核实阅读清单模块是否已经包含在内。",
+            "分发前找出写错的命令入口。"
+          ],
+          "fit": "采用 MIT 许可，免费使用。需要为 Python 环境和构建产物留出空间。单独安装 wheel 不会自动应用开发锁文件。",
+          "try": "用 25 分钟准备示例包，在 shelf_demo/cli.py 中定义无参 main 函数。在 [project.scripts] 下写入 shelf-demo = 'shelf_demo.cli:main'。运行 poetry build -f wheel。按 ZIP 格式打开 dist 中的 wheel，核对 cli.py 和 entry_points.txt。",
+          "maintenance": "2027-01-01（UTC）的提交 c34e2546 修复了直接指定来源的依赖项的版本约束处理。"
+        }
+      },
+      {
+        "name": "pipx",
+        "repo": "pypa/pipx",
+        "stars": 13084,
+        "approx": false,
+        "evidence": "https://github.com/pypa/pipx/commit/0804e40807c333b5fac3a3432747054ae26eed91",
+        "en": {
+          "category": "Installing applications · basic terminal skills",
+          "tagline": "Run a packaged command outside its source folder.",
+          "use": "pipx installs an application in a dedicated virtual environment and exposes its commands through PATH. Use pipx list to inspect them.",
+          "why": "Running from another directory can reveal a dependency on a local file missing from the package.",
+          "help": [
+            "Verify that shelf-demo appears under the expected package.",
+            "Keep two tools with conflicting dependency versions in separate environments."
+          ],
+          "fit": "Free under MIT on Windows, macOS and Linux. Requires Python, disk space per environment and a configured PATH. Libraries imported by your code belong in the project environment.",
+          "try": "In 20 minutes, run pipx install followed by the path to your own wheel in a fresh test environment. Check pipx list. Run shelf-demo from an empty folder and verify the output. Remove the test installation with pipx uninstall shelf-demo.",
+          "maintenance": "On 2026-12-19 (UTC), commit 0804e408 released version 1.22.0."
+        },
+        "zh": {
+          "category": "安装应用 · 需要基本终端操作",
+          "tagline": "在源码目录之外运行打包好的命令。",
+          "use": "pipx 把应用装进独立虚拟环境，通过 PATH 提供命令。用 pipx list 可以查看这些命令。",
+          "why": "换到其他目录运行，能帮助发现程序依赖了未打包的本地文件。",
+          "help": [
+            "确认 shelf-demo 出现在预期的包名下。",
+            "让两个依赖版本冲突的工具使用各自的环境。"
+          ],
+          "fit": "采用 MIT 许可，Windows、macOS 和 Linux 上可免费使用。需要 Python、各环境的磁盘空间和正确的 PATH 配置。自己代码要导入的库适合装在项目环境里。",
+          "try": "用 20 分钟在全新测试环境中执行 pipx install，后接自己构建的 wheel 路径。检查 pipx list，在空文件夹运行 shelf-demo 并核对输出，再用 pipx uninstall shelf-demo 移除本次测试安装。",
+          "maintenance": "2026-12-19（UTC）的提交 0804e408 发布了 1.22.0 版。"
+        }
+      }
+    ]
   }
 ];
